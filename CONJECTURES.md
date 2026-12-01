@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **11 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **12 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -426,3 +426,31 @@ Let $q = p^r$ ($p$ prime, $r \ge 1$) be a prime power, let $\mathbb{F}_q$ denote
 - **Closest relatives**: Korten–Pitassi–Impagliazzo (`ECCC TR25-030` / FOCS 2025, Sec. 6.3, `Def. 18`, `Lem. 17`, `Goal 1`, `Thm. 5(2)`, and `Thm. 6(2)` natural-proofs barrier); Guruswami–Lyu–Yuan ([`arXiv:2507.22265v1`](https://arxiv.org/abs/2507.22265), SODA 2026, $S \ge \tilde{\Omega}(m^{2/(t-1)})$ vanishing as $t \to \infty$); Alon–Goldreich–Håstad–Peralta (`[AGHP92]`); Li–Zhong (`ECCC TR26-261`, univariate $I_N$ in $\mathsf{AC}^0_d$); Koucký–Loff–Molli–Saks (STOC 2026, data-structure natural proofs).
 - **Most likely counterexample mechanism**: A non-obvious algebraic compression modulo a fixed small odd prime $p$ (such as $p = 3$ or $p = 5$ in the untested intermediate regimes $(n=5, p=5)$ or $(n \ge 6, p \in \{3,5,7\})$) that couples the characteristic-$2$ inversion structure of $\mathbb{F}_{2^{2n}}$ (e.g., via intermediate subfields $\mathbb{F}_{2^k}$, Frobenius orbits, or multiplicative/Zech-logarithm characters) with a nontrivial predicate $\phi : \mathbb{F}_p \to \{0,1\}$ to realize $\mathrm{TrInv}_n$ at $\operatorname{r-rank}_p \le O(N^\alpha)$ for some $\alpha < 2/3$ (possibly as low as $O_p(\log N)$ or $O(N^{1/(p-1)})$, matching the collapse of $\mathrm{IP}_n$ and $\mathrm{Disj}_n$).
 
+---
+
+### 12. [`proof-complexity-roabp-cancel-rank-r1`](conjectures/proof-complexity-roabp-cancel-rank-r1/CONJECTURE.md): Boolean-Ideal Cancellation Rank for Non-Linear roABP-IPS
+
+- **Arena**: Proof Complexity (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Whenever a Boolean-vanishing polynomial $C_0 \in I_{\mathrm{bool}, m} := \langle x_1^2 - x_1, \dots, x_m^2 - x_m, y_1^2 - y_1, \dots, y_m^2 - y_m \rangle \subset \mathbb{Q}[\mathbf{x}, \mathbf{y}]$ satisfies $1 - C_0 = Q \cdot f_{m,\beta}$ for $f_{m,\beta}(\mathbf{x}, \mathbf{y}) := \sum_{i=1}^m x_i y_i - \beta$ ($\beta \ge m + 1$), the formal bilinear coefficient matrix rank $\operatorname{rk}_{\mathbf{x}|\mathbf{y}}(C_0)$ across the cut $(\mathbf{x} \mid \mathbf{y})$ is at least $2^m$.
+2. **Why it matters**: Via constant-term extraction in $y_{\mathrm{ax}}$ and an `AFSV16` ([`arXiv:1511.07136`](https://arxiv.org/abs/1511.07136)) $r = 10$ read-2 oblivious ABP block partition, this bound implies an unconditional $w \ge 2^{n/110}$ width lower bound for arbitrary-order **non-linear** $\mathrm{roABP}\text{-}\mathsf{IPS}$ refutations of the explicit quadratic system $\{F_n = 0\} \cup \{x_r^2 - x_r = 0\} \cup \{t_{i,j}^2 - t_{i,j} = 0\}$ over $\mathbb{Q}$ (with $F_n(\mathbf{x}, \mathbf{t}) := \sum_{1 \le i < j \le 2n} t_{i,j} x_i x_j - \beta$), extending Behera–Limaye–Ramanathan–Srinivasan ([`arXiv:2506.16397v1`](https://arxiv.org/abs/2506.16397)) and Chatterjee–Ghosal–Mukhopadhyay–Sinhababu ([`arXiv:2507.09515v2`](https://arxiv.org/abs/2507.09515)) beyond $\mathsf{IPS}_{\mathrm{LIN}}$ / $\mathsf{IPS}_{\mathrm{LIN}'}$ and bypassing `FSTW21` ([`arXiv:1606.05050`](https://arxiv.org/abs/1606.05050), Corollary 7.3) non-$\mathrm{roABP}$ placeholder-axiom limitations.
+
+#### Exact Formal Statement
+
+Let $m \ge 1$ be an integer, let $\mathbf{x} = (x_1, \dots, x_m)$ and $\mathbf{y} = (y_1, \dots, y_m)$ be disjoint tuples of $m$ variables each, and let $\beta \in \mathbb{Z}$ satisfy $\beta \ge m + 1$. Define the quadratic polynomial
+$$f_{m,\beta}(\mathbf{x}, \mathbf{y}) := \sum_{i=1}^m x_i y_i - \beta \in \mathbb{Q}[\mathbf{x}, \mathbf{y}],$$
+and let
+$$I_{\mathrm{bool}, m} := \langle x_1^2 - x_1, \dots, x_m^2 - x_m,\; y_1^2 - y_1, \dots, y_m^2 - y_m \rangle \subset \mathbb{Q}[\mathbf{x}, \mathbf{y}]$$
+be the Boolean-cube vanishing ideal. For any polynomial $P \in \mathbb{Q}[\mathbf{x}, \mathbf{y}]$, let $\operatorname{rk}_{\mathbf{x}|\mathbf{y}}(P)$ denote its **formal bilinear coefficient matrix rank** across the cut $(\mathbf{x} \mid \mathbf{y})$ (equivalently, the minimum $r \ge 0$ such that $P(\mathbf{x}, \mathbf{y}) = \sum_{s=1}^r A_s(\mathbf{x}) B_s(\mathbf{y})$ identically in $\mathbb{Q}[\mathbf{x}, \mathbf{y}]$).
+
+> **Conjecture (`proof-complexity-roabp-cancel-rank-r1`)**
+>
+> For every integer $m \ge 1$, every integer $\beta \ge m + 1$, and every pair of polynomials $C_0, Q \in \mathbb{Q}[\mathbf{x}, \mathbf{y}]$ satisfying
+> $$C_0 \in I_{\mathrm{bool}, m} \qquad \text{and} \qquad 1 - C_0 = Q \cdot f_{m,\beta} \quad\text{in }\mathbb{Q}[\mathbf{x}, \mathbf{y}],$$
+> the formal bilinear coefficient matrix rank satisfies
+> $$\operatorname{rk}_{\mathbf{x}|\mathbf{y}}(C_0) \;\ge\; 2^m.$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Forbes–Shpilka–Tzameret–Wigderson (`FSTW21`, [`arXiv:1606.05050`](https://arxiv.org/abs/1606.05050) / ToC 2021, `Lem. 5.7`, `Cor. 5.8`, `Cor. 7.3` placeholder-axiom multiples); Alekseev–Filmus–Smirnov–Volkovich (`AFSV16`, [`arXiv:1511.07136`](https://arxiv.org/abs/1511.07136), `thm:read-k-eval-dim`); Behera–Limaye–Ramanathan–Srinivasan (`BLRS25`, [`arXiv:2506.16397v1`](https://arxiv.org/abs/2506.16397), `thm:lbd-roabp`, `thm:roabp-lbd-any-order-positive-char`); Chatterjee–Ghosal–Mukhopadhyay–Sinhababu (`CGMS25`, [`arXiv:2507.09515v2`](https://arxiv.org/abs/2507.09515), `thm:sum-roabp-ips-lb`, `thm:formula-ips-up`); Dawar–Grädel–Kullmann–Pago ([`arXiv:2504.16820v1`](https://arxiv.org/abs/2504.16820) / MFCS 2025, symmetric general-circuit $\mathsf{IPS}_{\mathsf{LIN}}$ refutation); `HLT24` ([`arXiv:2412.20114v1`](https://arxiv.org/abs/2412.20114)) and `EGLT25` ([`arXiv:2506.17210v1`](https://arxiv.org/abs/2506.17210)) on functional lower bound limitations.
+- **Most likely counterexample mechanism**: Because off-cube $I_{\mathbf{x}} \otimes I_{\mathbf{y}}$ cross-terms already beat both the diagonal minimum ($5 < 6$) and the Boolean-projection floor ($2 + 2 = 4 < 5$) via a symmetric 2-orbit rational witness at $m = 2$, an unconstrained high-degree asymmetric off-cube factorization $1 - C_0 = Q \cdot f_{m,\beta}$ with $C_0 \in I_{\mathrm{bool}, m}$ could exploit higher-power $I_{\mathbf{x}} \otimes I_{\mathbf{y}}$ cross-terms at $m \ge 3$ (or $d_H \ge 7$ at $m = 2$, beyond bounded degree-truncated searches) to achieve $\operatorname{rk}_{\mathbf{x}|\mathbf{y}}(C_0) < 2^m$ (or $2^{o(m)}$).

@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **10 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **11 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -394,3 +394,35 @@ Let $q = p^r$ ($p$ prime, $r \ge 1$) be a prime power, let $\mathbb{F}_q$ denote
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Derksen–Viola (`ECCC TR22-132`, Lemma 12) and Cohen–Goldgraber ([`arXiv:2602.10030v2`](https://arxiv.org/abs/2602.10030) / `ECCC TR26-016` rev. 1, Lemma 2.10 & Theorem 5.2, $O(d^2/\sqrt{q})$ and $q = \Omega((d\log d)^4/\varepsilon^2)$ PRG); Cafure–Matera ([`arXiv:math/0405302`](https://arxiv.org/abs/math/0405302), Theorem 5.2, single-fiber Lang–Weil ceiling); Deligne (1974), Katz (1999), and Forey–Fresán–Kowalski ([`arXiv:2506.18299v2`](https://arxiv.org/abs/2506.18299)); Chattopadhyay–Hatami–Lee–Lovett–Tal–Viola ([`arXiv:2609.28839v2`](https://arxiv.org/abs/2609.28839)) and Cohen (`ECCC TR26-243`) on $\mathbb{F}_2$-polynomial PRGs.
 - **Most likely counterexample mechanism**: Unconditionally proved for $d \in \{1, 2\}$, diagonal Fermat, and Artin–Schreier families, while bounded by $\frac{1}{2} d^{3/2} / \sqrt{q} + O(d/q)$ for separated and homogeneous square-free bivariate polynomials; the sharpest falsification target lies in the $\sqrt{d}$ gap—either a non-Fermat homogeneous bivariate curve $x^d P(y/x)$ whose multiplicative character sums have $\Omega(d\sqrt{q})$ modulus with dispersed phases spreading coset deviations evenly across $\Omega(d)$ cosets to yield $d_{\mathrm{TV}} = \Theta(d^{3/2}/\sqrt{q})$, or a non-homogeneous / wildly ramified ($p \mid d$) polynomial whose collision $3$-fold creates excess weight-$4$ cohomology.
+
+---
+
+### 11. [`non-relativizing-trinv-rrank-r1`](conjectures/non-relativizing-trinv-rrank-r1/CONJECTURE.md): Two-Thirds Polynomial Replacement-Rank Lower Bound for the Explicit Trace-of-Inverse Matrix
+
+- **Arena**: Non-Relativizing Structural Bridges (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: For every $n \ge 2$ ($N := 2^n$) and every prime $p \ge 2$ with $p^2 \le N$, the explicit $N \times N^4$ Alon–Goldreich–Håstad–Peralta (`[AGHP92]`) trace-of-inverse Boolean matrix $\mathrm{TrInv}_n[x, (a, b)] := \operatorname{Tr}_{\mathbb{F}_{2^{2n}}/\mathbb{F}_2}(a \cdot \mathrm{inv}(\iota(x) + b))$ over the canonical dyadic field tower $\mathbb{F}_{2^{2n}}$ has $\mathbb{F}_p$-replacement rank $\operatorname{r-rank}_p(\mathrm{TrInv}_n) \ge N^{2/3}$ (equivalently $(\operatorname{r-rank}_p(\mathrm{TrInv}_n))^3 \ge N^2$).
+2. **Why it matters**: Resolving this concrete finite-field matrix inequality answers Korten–Pitassi–Impagliazzo's (`ECCC TR25-030` / FOCS 2025, `Definition 18`, p. 42) open existential challenge for `Goal 1` at $M = N^4$ with $\varepsilon = 2/3$, yielding $\Omega_t(N^{2/3})$ bit-probe data-structure space lower bounds and—via `TR25-030` `Theorem 5(2)`—an $\mathsf{FP}^{\mathsf{NP}}$ algorithm for polynomial-stretch $\mathsf{NC}^0$ Range Avoidance (an open problem of `[RSW22]`).
+
+#### Exact Formal Statement
+
+1. **Replacement rank over $\mathbb{F}_p$** (`ECCC TR25-030` Definition 18, p. 42): Let $p$ be a prime and let $F \in \{0, 1\}^{N \times M}$ be a Boolean matrix. The *replacement rank of $F$ over $\mathbb{F}_p$*, denoted $\operatorname{r-rank}_p(F)$, is the least integer $r \ge 0$ for which there exist a matrix $\tilde{F} \in \mathbb{F}_p^{N \times M}$ of matrix rank $\operatorname{rank}_{\mathbb{F}_p}(\tilde{F}) \le r$ over $\mathbb{F}_p$ and a predicate $\phi : \mathbb{F}_p \to \{0, 1\}$ such that
+   $$F(x, y) \;=\; \phi\bigl(\tilde{F}(x, y)\bigr) \qquad \text{for all } (x, y) \in [N] \times [M].$$
+
+2. **Canonical dyadic field tower $\mathbb{F}_{2^{2n}}$**: For every integer $n \ge 1$, let $f_{2n}(t) = t^{2n} + \sum_{i=0}^{2n-1} c_i t^i \in \mathbb{F}_2[t]$ be the unique monic irreducible polynomial of degree $2n$ minimizing $\sum_{i=0}^{2n-1} c_i 2^i$ (for instance: $f_4(t) = t^4 + t + 1$, $f_6(t) = t^6 + t + 1$, $f_8(t) = t^8 + t^4 + t^3 + t + 1$, $f_{10}(t) = t^{10} + t^3 + 1$). Identify
+   $$\mathbb{F}_{2^{2n}} \;:=\; \mathbb{F}_2[t] / \bigl(f_{2n}(t)\bigr),$$
+   equipped with the canonical embedding $\iota : \{0, 1\}^n \hookrightarrow \mathbb{F}_{2^{2n}}$, $\iota(x_0, \dots, x_{n-1}) := \sum_{i=0}^{n-1} x_i t^i \pmod{f_{2n}(t)}$, and the absolute field trace $\operatorname{Tr}_{\mathbb{F}_{2^{2n}}/\mathbb{F}_2}(z) := \sum_{j=0}^{2n-1} z^{2^j} \in \mathbb{F}_2 \cong \{0, 1\}$.
+
+3. **Trace-of-Inverse matrix $\mathrm{TrInv}_n$** (after `[AGHP92]`): Define $\mathrm{inv} : \mathbb{F}_{2^{2n}} \to \mathbb{F}_{2^{2n}}$ by $\mathrm{inv}(z) := z^{-1}$ for $z \neq 0$ and $\mathrm{inv}(0) := 0$. For each integer $n \ge 2$, set $N := 2^n$ and $M := N^4 = 2^{4n}$. Define the Boolean matrix $\mathrm{TrInv}_n \in \{0, 1\}^{\{0, 1\}^n \times \mathbb{F}_{2^{2n}}^2}$ of dimensions $N \times N^4$ by
+   $$\mathrm{TrInv}_n\bigl[x, (a, b)\bigr] \;:=\; \operatorname{Tr}_{\mathbb{F}_{2^{2n}}/\mathbb{F}_2}\!\Bigl(a \cdot \mathrm{inv}\bigl(\iota(x) + b\bigr)\Bigr) \;\in\; \{0, 1\},$$
+   for all $x \in \{0, 1\}^n$ and $(a, b) \in \mathbb{F}_{2^{2n}} \times \mathbb{F}_{2^{2n}}$.
+
+> **Conjecture (`non-relativizing-trinv-rrank-r1`).** *For every integer $n \ge 2$ (setting $N := 2^n$) and every prime $p \ge 2$ satisfying $p^2 \le N$,*
+> $$\bigl(\operatorname{r-rank}_p(\mathrm{TrInv}_n)\bigr)^3 \;\ge\; N^2$$
+> *(equivalently, $\operatorname{r-rank}_p(\mathrm{TrInv}_n) \ge N^{2/3}$ for all $n \ge 2$ and all primes $p \le \sqrt{N}$).*
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Korten–Pitassi–Impagliazzo (`ECCC TR25-030` / FOCS 2025, Sec. 6.3, `Def. 18`, `Lem. 17`, `Goal 1`, `Thm. 5(2)`, and `Thm. 6(2)` natural-proofs barrier); Guruswami–Lyu–Yuan ([`arXiv:2507.22265v1`](https://arxiv.org/abs/2507.22265), SODA 2026, $S \ge \tilde{\Omega}(m^{2/(t-1)})$ vanishing as $t \to \infty$); Alon–Goldreich–Håstad–Peralta (`[AGHP92]`); Li–Zhong (`ECCC TR26-261`, univariate $I_N$ in $\mathsf{AC}^0_d$); Koucký–Loff–Molli–Saks (STOC 2026, data-structure natural proofs).
+- **Most likely counterexample mechanism**: A non-obvious algebraic compression modulo a fixed small odd prime $p$ (such as $p = 3$ or $p = 5$ in the untested intermediate regimes $(n=5, p=5)$ or $(n \ge 6, p \in \{3,5,7\})$) that couples the characteristic-$2$ inversion structure of $\mathbb{F}_{2^{2n}}$ (e.g., via intermediate subfields $\mathbb{F}_{2^k}$, Frobenius orbits, or multiplicative/Zech-logarithm characters) with a nontrivial predicate $\phi : \mathbb{F}_p \to \{0,1\}$ to realize $\mathrm{TrInv}_n$ at $\operatorname{r-rank}_p \le O(N^\alpha)$ for some $\alpha < 2/3$ (possibly as low as $O_p(\log N)$ or $O(N^{1/(p-1)})$, matching the collapse of $\mathrm{IP}_n$ and $\mathrm{Disj}_n$).
+

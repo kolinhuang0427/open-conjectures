@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **9 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **10 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -359,3 +359,38 @@ Let $N \ge 1$ be an integer, and let $[N] := \{1, \dots, N\}$. All matrices belo
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Hambardzumyan–Myasnikov–Riazanov–Shirley–Shraibman ([`arXiv:2602.23503v1`](https://arxiv.org/abs/2602.23503) / `ECCC TR26-030`, $\operatorname{br}^{\mathbb{R}} \le (\operatorname{spiky}^{\mathbb{R}})^{O(\operatorname{spiky}^{\mathbb{R}})}$ and Open Problems 1.5 & 1.11); Hambardzumyan–Hatami–Hatami (`ECCC TR21-066`, $\gamma_2 \le 2^{2\,\operatorname{br}^{\mathbb{R}}}$ and Conjecture III); Beke–Goh–Hatami–Jaffe–Naylor ([`arXiv:2607.14316v3`](https://arxiv.org/abs/2607.14316)) and Carenini ([`arXiv:2609.27951v1`](https://arxiv.org/abs/2609.27951)) on the converse $\operatorname{br}^{\mathbb{R}} \le 2^{O(\gamma_2^4)}$.
 - **Most likely counterexample mechanism**: Exponent $\alpha = 2$ is critical (every $\alpha < 2$ is refuted by the Boolean Cayley determinant family $M_{d, p}$). Any counterexample with $\operatorname{spiky}^{\mathbb{R}}(M) = r$ must satisfy $N > r^4$ and $\sum_{t=1}^r \|S_t\|_\infty > r^2$ — most plausibly via a non-blocky real spiky compression of $M_{d, p}$ beating the subspace-lattice bound $r(d, p)$ by more than $p^{d/4}$, or an alternative subgroup/matroid lattice whose eigenvalues align to exceed $r^2$.
+
+---
+
+### 10. [`algorithmic-method-small-field-prg-r1`](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md): Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields
+
+- **Arena**: Algorithmic Method & Circuit Lower Bounds (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Any $n$-variate polynomial $f \in \mathbb{F}_q[x_1, \dots, x_n]$ of total degree at most $d$ that is indecomposable over $\mathbb{F}_q$ (cannot be written as $g \circ h$ with univariate $\deg(g) \ge 2$) has output distribution within total variation distance at most $4d/\sqrt{q}$ of uniform on $\mathbb{F}_q$.
+2. **Why it matters**: This linear-in-$d$ bound sharpens Derksen–Viola (`ECCC TR22-132`, Lemma 12) and Cohen–Goldgraber ([`arXiv:2602.10030v2`](https://arxiv.org/abs/2602.10030), Lemma 2.10) by a full factor of $d$, lowering the field-size threshold for explicit optimal-seed ($s = O(d \log n + \log q)$) arbitrary-characteristic polynomial PRGs and deterministic `CAPP` quadratically from $q = \Omega((d \log d)^4 / \varepsilon^2)$ down to $q = \Omega((d \log_2(2d))^2 / \varepsilon^2)$, and proving $8d/\sqrt{q}$ bias bounds for arbitrary balanced predicates including characteristic-$2$ field trace $\operatorname{Tr}_{q \to 2}(f)$.
+
+#### Exact Formal Statement
+
+Let $q = p^r$ ($p$ prime, $r \ge 1$) be a prime power, let $\mathbb{F}_q$ denote the finite field of order $q$, and let $n \ge 1$ and $d \ge 1$ be integers.
+
+1. **Polynomial ring and total degree:**
+   Let $\mathbb{F}_q[x_1, \dots, x_n]$ denote the ring of formal polynomials in $n$ indeterminates over $\mathbb{F}_q$. For a nonzero polynomial $f \in \mathbb{F}_q[x_1, \dots, x_n]$, its *total degree* $\deg(f)$ is the maximum sum of exponents $i_1 + \dots + i_n$ over all monomials $x_1^{i_1} \cdots x_n^{i_n}$ appearing in $f$ with nonzero coefficient.
+
+2. **Indecomposable polynomials (`arXiv:2602.10030v2`, `Definition 2.7`):**
+   A non-constant polynomial $f \in \mathbb{F}_q[x_1, \dots, x_n]$ is said to be *decomposable over $\mathbb{F}_q$* if there exist a polynomial $h \in \mathbb{F}_q[x_1, \dots, x_n]$ and a univariate polynomial $g \in \mathbb{F}_q[z]$ with $\deg(g) \ge 2$ such that $f = g \circ h$ (as formal polynomials in $\mathbb{F}_q[x_1, \dots, x_n]$). Otherwise, $f$ is said to be *indecomposable over $\mathbb{F}_q$*.
+
+   *(Equivalent characterizations from [`arXiv:2602.10030v2`](https://arxiv.org/abs/2602.10030): by `Lemma 2.8` — citing Bodin–Dèbes–Najib 2009 `Theorem 4.2` for $n \ge 2$ — $f$ is indecomposable over $\mathbb{F}_q$ iff $f$ is indecomposable over $\overline{\mathbb{F}_q}$; by `Lemma 2.9` — citing Chèze–Najib 2010 `Lemma 7` — $f$ is indecomposable over $\overline{\mathbb{F}_q}$ iff $f(\mathbf{x}) - t$ is irreducible in $\overline{\mathbb{F}_q(t)}[\mathbf{x}]$, where $t$ is a new formal indeterminate. For $n = 1$, every univariate polynomial of degree $\ge 2$ is decomposable over both $\mathbb{F}_q$ and $\overline{\mathbb{F}_q}$ via $h(x) = x$ and $g = f$, so only degree-$1$ univariate polynomials $a x + b$ ($a \neq 0$) are indecomposable.)*
+
+3. **Output distribution and total variation distance:**
+   Let $\mathbf{U}_{\mathbb{F}_q^n}$ and $\mathbf{U}_{\mathbb{F}_q}$ denote the uniform distributions on $\mathbb{F}_q^n$ and $\mathbb{F}_q$, respectively. For any $f \in \mathbb{F}_q[x_1, \dots, x_n]$ and $\alpha \in \mathbb{F}_q$, let $N_\alpha(f) := \bigl|\{\mathbf{x} \in \mathbb{F}_q^n : f(\mathbf{x}) = \alpha\}\bigr|$. The *total variation distance* (statistical distance) between $f(\mathbf{U}_{\mathbb{F}_q^n})$ and $\mathbf{U}_{\mathbb{F}_q}$ is
+   $$d_{\mathrm{TV}}\!\left(f(\mathbf{U}_{\mathbb{F}_q^n}),\; \mathbf{U}_{\mathbb{F}_q}\right) \;:=\; \frac{1}{2} \sum_{\alpha \in \mathbb{F}_q} \left|\Pr_{\mathbf{x} \sim \mathbf{U}_{\mathbb{F}_q^n}}\bigl[f(\mathbf{x}) = \alpha\bigr] - \frac{1}{q}\right| \;=\; \frac{1}{2 q^n} \sum_{\alpha \in \mathbb{F}_q} \bigl|N_\alpha(f) - q^{n-1}\bigr|.$$
+
+> **Conjecture (`algorithmic-method-small-field-prg-r1`)**
+>
+> For every prime power $q$, every integer $n \ge 1$, every integer $d \ge 1$, and every polynomial $f \in \mathbb{F}_q[x_1, \dots, x_n]$ of total degree at most $d$ that is indecomposable over $\mathbb{F}_q$,
+> $$d_{\mathrm{TV}}\!\left(f(\mathbf{U}_{\mathbb{F}_q^n}),\; \mathbf{U}_{\mathbb{F}_q}\right) \;\le\; \frac{4 \, d}{\sqrt{q}}.$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Derksen–Viola (`ECCC TR22-132`, Lemma 12) and Cohen–Goldgraber ([`arXiv:2602.10030v2`](https://arxiv.org/abs/2602.10030) / `ECCC TR26-016` rev. 1, Lemma 2.10 & Theorem 5.2, $O(d^2/\sqrt{q})$ and $q = \Omega((d\log d)^4/\varepsilon^2)$ PRG); Cafure–Matera ([`arXiv:math/0405302`](https://arxiv.org/abs/math/0405302), Theorem 5.2, single-fiber Lang–Weil ceiling); Deligne (1974), Katz (1999), and Forey–Fresán–Kowalski ([`arXiv:2506.18299v2`](https://arxiv.org/abs/2506.18299)); Chattopadhyay–Hatami–Lee–Lovett–Tal–Viola ([`arXiv:2609.28839v2`](https://arxiv.org/abs/2609.28839)) and Cohen (`ECCC TR26-243`) on $\mathbb{F}_2$-polynomial PRGs.
+- **Most likely counterexample mechanism**: Unconditionally proved for $d \in \{1, 2\}$, diagonal Fermat, and Artin–Schreier families, while bounded by $\frac{1}{2} d^{3/2} / \sqrt{q} + O(d/q)$ for separated and homogeneous square-free bivariate polynomials; the sharpest falsification target lies in the $\sqrt{d}$ gap—either a non-Fermat homogeneous bivariate curve $x^d P(y/x)$ whose multiplicative character sums have $\Omega(d\sqrt{q})$ modulus with dispersed phases spreading coset deviations evenly across $\Omega(d)$ cosets to yield $d_{\mathrm{TV}} = \Theta(d^{3/2}/\sqrt{q})$, or a non-homogeneous / wildly ramified ($p \mid d$) polynomial whose collision $3$-fold creates excess weight-$4$ cohomology.

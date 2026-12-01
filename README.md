@@ -1,0 +1,21 @@
+# Open Conjectures
+
+A curated collection of precise, falsifiable open mathematical conjectures in computational complexity theory targeting concrete stepping-stone problems toward $\mathsf{P} \neq \mathsf{NP}$.
+
+> **Note:** Every statement in this repository is an **unproved conjecture** and has not undergone external peer review. Each entry includes exact formal definitions, boundary calibrations (nearest known true and false regimes), and open questions.
+
+See [`CONJECTURES.md`](CONJECTURES.md) for all conjectures in a single document, or browse individual statements below.
+
+## Conjectures
+
+| # | Slug | Conjecture | Arena | Rung |
+|---|---|---|---|---|
+| 1 | [`algebraic-gct-waring-edeg-r1`](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md) | Quadratic Waring Error-Degree Bound for Border Waring Rank | Algebraic Complexity & GCT | Rung 1 |
+| 2 | [`communication-krw-polyaspect-krw-r1`](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md) | Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound | Communication Complexity & KRW | Rung 1 |
+| 3 | [`algorithmic-method-sm-heavy-quotient-r1`](conjectures/algorithmic-method-sm-heavy-quotient-r1/CONJECTURE.md) | Integer Heavy-Split Quotient Closure for Set-Multilinear Modulo-2 Identities | Algorithmic Method & Circuit Lower Bounds | Rung 1 |
+| 4 | [`proof-complexity-bitphp-advice-ns2-r1`](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md) | Advice-Robust $\mathbb{F}_2$-Nullstellensatz Degree Lower Bound for the Bit Pigeonhole Principle | Proof Complexity | Rung 1 |
+| 5 | [`algorithmic-method-poly6-fourier-r1`](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md) | Quadratic-in-Degree Fourier Growth for Degree-$d$ Polynomials Modulo 6 | Algorithmic Method & Circuit Lower Bounds | Rung 1 |
+| 6 | [`algebraic-gct-chow-edeg-r2`](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) | Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering | Algebraic Complexity & GCT | Rung 2 |
+| 7 | [`rigidity-tensors-disjointness-vol-r1`](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) | Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices | Matrix Rigidity & Linear Circuits | Rung 1 |
+| 8 | [`magnification-meta-nonadaptive-mkp-r2`](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) | Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs | Hardness Magnification & Meta-Complexity | Rung 2 |
+| 9 | [`rigidity-tensors-spiky-rank-r1`](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) | Quadratic $\gamma_2$-Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices | Matrix Rigidity & Linear Circuits | Rung 1 |

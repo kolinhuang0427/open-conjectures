@@ -1,0 +1,361 @@
+# Open Conjectures
+
+This document collects the full formal statements of all **9 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+
+> **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
+
+---
+
+### 1. [`algebraic-gct-waring-edeg-r1`](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md): Quadratic Waring Error-Degree Bound for Border Waring Rank
+
+- **Arena**: Algebraic Complexity & GCT (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Any degree-$d$ homogeneous complex polynomial $f$ that can be approximated arbitrarily closely as a limit of sums of $r$ $d$-th powers of linear forms ($\underline{\mathrm{WR}}(f) \le r$) can in fact be approximated by a polynomial perturbation $f + \sum_{j=1}^k \varepsilon^j f_j$ of $\varepsilon$-degree at most $(r-1)(d-1)$ that has exact Waring rank at most $r$ for all but finitely many $\varepsilon \in \mathbb{C}$.
+2. **Why it matters**: By Lagrange interpolation, this quadratic curve-degree bound immediately yields $\mathrm{WR}_{\mathbb{C}}(f) \le r^2 d$, collapsing border depth-3 powering circuits to exact depth-3 powering circuits ($\overline{\Sigma\wedge\Sigma} = \Sigma\wedge\Sigma$, Forbes's conjecture), resolving Dutta–Lysikov ([`arXiv:2510.13049v1`](https://arxiv.org/abs/2510.13049)) Open Question 4, and strictly improving Shpilka's ([`arXiv:2502.03150v1`](https://arxiv.org/abs/2502.03150)) bound $d \cdot r^{10\sqrt{r}}$.
+
+#### Exact Formal Statement
+
+Work over the complex numbers $\mathbb{C}$. Let $\mathbf{x} = (x_1, \dots, x_n)$ be formal indeterminates ($n \ge 1$), and for each integer $d \ge 1$ let $\mathbb{C}[\mathbf{x}]_d$ denote the $\mathbb{C}$-vector space of homogeneous polynomials of total degree $d$.
+
+1. **Waring rank**: For $g \in \mathbb{C}[\mathbf{x}]_d$, its *Waring rank* (symmetric tensor rank) over $\mathbb{C}$ is
+   $$\mathrm{WR}_{\mathbb{C}}(g) := \min\left\{ r \in \mathbb{Z}_{\ge 0} : \exists\, \ell_1, \dots, \ell_r \in \mathbb{C}[\mathbf{x}]_1 \text{ such that } g = \sum_{i=1}^r \ell_i^d \right\},$$
+   with the convention $\mathrm{WR}_{\mathbb{C}}(0) = 0$. (Over $\mathbb{C}$, scalar coefficients $c_i \ell_i^d$ are absorbed into $\ell_i$ via $c_i^{1/d}$.)
+
+2. **Border Waring rank**: For $f \in \mathbb{C}[\mathbf{x}]_d$, its *border Waring rank* is
+   $$\underline{\mathrm{WR}}(f) := \min\left\{ r \in \mathbb{Z}_{\ge 0} : f \in \overline{\left\{ g \in \mathbb{C}[\mathbf{x}]_d : \mathrm{WR}_{\mathbb{C}}(g) \le r \right\}} \right\},$$
+   where the overline denotes the Zariski closure (equivalently, Euclidean closure) in $\mathbb{C}[\mathbf{x}]_d$.
+
+3. **Rank-budgeted Waring error degree**: For $f \in \mathbb{C}[\mathbf{x}]_d$ and any integer rank budget $r \ge \underline{\mathrm{WR}}(f)$ with $r \ge 1$, the *rank-$r$ Waring error degree* of $f$ is
+   $$\operatorname{e-deg}_{\mathrm{WR}}(f; r) := \min\left\{ k \in \mathbb{Z}_{\ge 0} : \exists\, f_1, \dots, f_k \in \mathbb{C}[\mathbf{x}]_d \text{ s.t. } \forall_{\text{a.e.}}\varepsilon \in \mathbb{C},\; \mathrm{WR}_{\mathbb{C}}\!\left(f + \sum_{j=1}^k \varepsilon^j f_j\right) \le r \right\},$$
+   where "$\forall_{\text{a.e.}} \varepsilon \in \mathbb{C}$" means for all $\varepsilon \in \mathbb{C} \setminus E$ for some finite exceptional subset $E \subset \mathbb{C}$ (and $\min \emptyset := +\infty$). Equivalently, by Chevalley's theorem on $\mathbb{A}^1_{\mathbb{C}}$, $\operatorname{e-deg}_{\mathrm{WR}}(f; r) \le k$ holds if and only if there exist $f_1,\dots,f_k \in \mathbb{C}[\mathbf{x}]_d$ with $\mathrm{WR}_{\overline{\mathbb{C}(\varepsilon)}}\!\bigl(f + \sum_{j=1}^k \varepsilon^j f_j\bigr) \le r$, or equivalently $\mathrm{WR}_{\mathbb{C}}\!\bigl(f + \sum_{j=1}^k \varepsilon^j f_j\bigr) \le r$ for infinitely many $\varepsilon \in \mathbb{C}$. We write $\operatorname{e-deg}_{\mathrm{WR}}(f) := \operatorname{e-deg}_{\mathrm{WR}}(f; \underline{\mathrm{WR}}(f))$ for $f \neq 0$.
+
+> **Conjecture (`algebraic-gct-waring-edeg-r1`)**
+>
+> For every $n \ge 1$, $d \ge 1$, every nonzero homogeneous polynomial $f \in \mathbb{C}[x_1,\dots,x_n]_d$, and every integer $r \ge \underline{\mathrm{WR}}(f)$ (equivalently, for $r = \underline{\mathrm{WR}}(f) \ge 1$),
+> $$\operatorname{e-deg}_{\mathrm{WR}}(f; r) \le (r - 1)(d - 1).$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Ganesh–Koiran–Oliveira ([`arXiv:2608.10179v1`](https://arxiv.org/abs/2608.10179), cofinite $\operatorname{e-deg}$ for asymmetric $3$-tensors under $1$-regularity/$3$-slice hypotheses); Dutta–Lysikov ([`arXiv:2510.13049v1`](https://arxiv.org/abs/2510.13049), Open Q1 & Q4 and Ikenmeyer's rational linear-form degree remark); Shpilka ([`arXiv:2502.03150v1`](https://arxiv.org/abs/2502.03150), $\mathrm{WR}_{\mathbb{C}} \le d \cdot r^{10\sqrt{r}}$) and DGIL ([`arXiv:2401.07631v1`](https://arxiv.org/abs/2401.07631), $\binom{2r-2}{r-1}d$).
+- **Most likely counterexample mechanism**: Non-curvilinear or wild smoothable schemes at $r \ge 4$ (e.g., $(1,k,1)$ or $(1,3,3,1)$ Gorenstein/smoothable degenerations or multiscale iterated degenerations) where every rank-$r$ approximating curve requires $\varepsilon$-degree exceeding $(r-1)(d-1)$ (e.g., $\Omega(r^{\sqrt{r}} d)$ or $\Theta(r^c d)$ with $c > 2$).
+
+---
+
+### 2. [`communication-krw-polyaspect-krw-r1`](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md): Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound
+
+- **Arena**: Communication Complexity & KRW (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Whenever a non-constant $m$-bit Boolean function $f$ is block-composed with a nearly balanced ($0.49$-balanced) $n$-bit Boolean function $g$ of comparable input length ($\frac{m}{2} \le n \le 2m$), the smallest De Morgan formula computing $f \diamond g$ has leaf size at least $2^{-(1 - 1/25) m} L(f) L_{3/4}(g) = 2^{-0.96\, m} L(f) L_{3/4}(g)$, where $L_{3/4}(g)$ is the minimum formula size needed to agree with $g$ on at least $3/4$ of inputs.
+2. **Why it matters**: Even on the square slice $m = n$, composing $f_w \diamond g_z$ with an inner parity gadget $\mathsf{XOR}_r$ yields an explicit polynomial-time function $F_M \in \mathsf{P}$ requiring De Morgan formula size $M^{3.04 - o(1)}$ and formula depth $(3.04 - o(1)) \log_2 M$, breaking Håstad's 1998 $3 \log M$ barrier as a stepping stone toward iterated KRW composition and $\mathsf{P} \not\subseteq \mathsf{NC}^1$.
+
+#### Exact Formal Statement
+
+1. **De Morgan formulas and leaf complexity $L(h)$**:
+   A *De Morgan formula* $\phi$ over variables $x_1, \dots, x_N$ is either a constant leaf $0$ or $1$, or a rooted binary tree whose leaves are labeled by literals $x_i$ or $\neg x_i$ ($i \in [N]$) and whose internal vertices are fan-in-$2$ gates labeled $\wedge$ or $\vee$. Following [Tal14] (`TR14-048`, Claim 5.1) and [Mei23] ([`arXiv:2306.00615v5`](https://arxiv.org/abs/2306.00615), Def. 2), the *leaf size* $L(\phi)$ is $0$ if $\phi$ is a constant and otherwise the number of leaves of $\phi$. For a Boolean function $h \colon \{0,1\}^N \to \{0,1\}$, its *formula complexity* is
+   $$L(h) := \min\bigl\{ L(\phi) \;\big|\; \phi \text{ computes } h \bigr\},$$
+   so $L(0) = L(1) = 0$, $L(x_i) = 1$, $L(\mathsf{AND}_N) = N$, $L(\mathsf{XOR}_2) = 4$, and $L(\mathsf{XOR}_3) = 10$. The *formula depth* $D(h)$ is the minimum depth of a tree formula computing $h$ (with $D(0)=D(1)=0$ and $D(h) \ge \log_2 L(h)$ for every non-constant $h$).
+
+2. **Three-quarter approximate formula complexity $L_{3/4}(g)$**:
+   Following [CKM25] ([`arXiv:2410.10189v3`](https://arxiv.org/abs/2410.10189), Sec. 2.3), for $g \colon \{0,1\}^n \to \{0,1\}$,
+   $$L_{3/4}(g) := \min\Bigl\{ L(h) \;\Big|\; h \colon \{0,1\}^n \to \{0,1\},\; \Pr_{y \sim U_n}[h(y) = g(y)] \ge \frac{3}{4} \Bigr\}.$$
+
+3. **$0.49$-balancedness**:
+   Following [CKM25] ([`arXiv:2410.10189v3`](https://arxiv.org/abs/2410.10189), Sec. 2.3), $g \colon \{0,1\}^n \to \{0,1\}$ is *$0.49$-balanced* if
+   $$0.49 \cdot 2^n \le |g^{-1}(1)| \le 0.51 \cdot 2^n.$$
+   Equivalently, $\bigl|\Pr_{y \sim U_n}[g(y)=1] - \tfrac{1}{2}\bigr| \le 0.01$. Because any constant agrees with a $0.49$-balanced $g$ on at most $0.51 < \frac{3}{4}$ of $\{0,1\}^n$, every $0.49$-balanced $g$ satisfies $L_{3/4}(g) \ge 1$.
+
+4. **Standard block composition $f \diamond g$**:
+   For $f \colon \{0,1\}^m \to \{0,1\}$ and $g \colon \{0,1\}^n \to \{0,1\}$, their *block composition* $f \diamond g \colon (\{0,1\}^n)^m \to \{0,1\}$ is
+   $$(f \diamond g)(X_1, \dots, X_m) := f\bigl(g(X_1), \dots, g(X_m)\bigr), \qquad X_1, \dots, X_m \in \{0,1\}^n.$$
+
+> **Conjecture (`communication-krw-polyaspect-krw-r1`).**  
+> For all integers $m, n \ge 2$ satisfying
+> $$\frac{m}{2} \le n \le 2m,$$
+> every non-constant Boolean function $f \colon \{0,1\}^m \to \{0,1\}$, and every $0.49$-balanced Boolean function $g \colon \{0,1\}^n \to \{0,1\}$,
+> $$L(f \diamond g) \;\ge\; 2^{-(1 - 1/25) m} \, L(f) \, L_{3/4}(g) \;=\; 2^{-0.96\, m} \, L(f) \, L_{3/4}(g).$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Chukhin–Kulikov–Mihajlin ([`arXiv:2410.10189v3`](https://arxiv.org/abs/2410.10189), strong composition $\mathsf{KW}_{\mathsf{XOR}_m} \circledast \mathsf{KW}_g$ at $m = 2^n$); Meir ([`arXiv:2306.00615v5`](https://arxiv.org/abs/2306.00615), existential $g$ under strong composition $\circledast$); Chukhin–Kulikov–Mihajlin–Smal (`ECCC TR26-348`, dense-core bounds for $U_m \diamond \mathsf{KW}_g$ at $m \le n^2$ and refutation of dense-core KRW at exponential aspect $n = 2^{m/2} + m + 1$).
+- **Most likely counterexample mechanism**: Since disjoint-block projection proves the bound unconditionally for all $m \le 170$, any counterexample must live at $m > 170$ with $L(f) > 2^{0.96\, m}$ and $L_{3/4}(g) > 2^{0.96\, m}$ — most plausibly via a standard-composition shortcut exploiting unrevealed rows where $g(X_i) = g(Y_i)$ in $\mathsf{KW}_{f \diamond g}$ (disallowed in strong composition $\circledast$) or correlated multi-block formula sharing when $\frac{m}{2} \le n \le 2m$.
+
+---
+
+### 3. [`algorithmic-method-sm-heavy-quotient-r1`](conjectures/algorithmic-method-sm-heavy-quotient-r1/CONJECTURE.md): Integer Heavy-Split Quotient Closure for Set-Multilinear Modulo-2 Identities
+
+- **Arena**: Algorithmic Method & Circuit Lower Bounds (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Whenever an integer set-multilinear degree-$d$ polynomial $F$ can be written as a sum of $r$ products of set-multilinear factors across heavy variable-block splits ($d/3 < |S_i| \le 2d/3$) with coefficients bounded by $2^L$, and every coefficient of $F$ is even ($2 \mid F$), its exact integer quotient $F/2$ also admits a heavy-split decomposition of rank at most $2^d r^5$ with factor bit-length at most $L' := 2^{d+4} r^2 (L + \log_2(2mr) + 1)$, completely independent of the block size $m$.
+2. **Why it matters**: Granting this structural quotient closure places constant-degree syntactically set-multilinear $\mathsf{PIT}_{\mathbb{F}_2}$ in $\mathsf{NTIME}[2^{4d+14} s^{18} m^{d-\lceil d/6 \rceil}\log^2(2m)]$ via [`arXiv:2611.07972v1`](https://arxiv.org/abs/2611.07972) Lemma 8.5, triggering Williams's algorithmic-method pipeline to yield the non-relativizing, non-naturalizing, non-algebrizing win–win $\mathsf{NE} \not\subseteq \mathsf{SIZE}[2^n/(2n)] \vee \mathsf{VP}_{\mathbb{F}_2} \neq \mathsf{VNP}_{\mathbb{F}_2}$ (and hence $\mathsf{VP}_{\mathbb{Z}} \neq \mathsf{VNP}_{\mathbb{Z}}$).
+
+#### Exact Formal Statement
+
+Let $d \ge 2$ and $m \ge 1$ be integers, and let $X_1, \dots, X_d$ be $d$ pairwise disjoint variable blocks with $|X_j| \le m$ for each $j \in [d] := \{1, \dots, d\}$. Without loss of generality, pad each block so $X_j = \{x_{j,1}, \dots, x_{j,m}\}$.
+
+1. **Set-multilinear polynomial of type $B$**: For a subset $B \subseteq [d]$, a monomial is *set-multilinear of type $B$* if it is a product $\prod_{j \in B} x_{j, u_j}$ taking exactly one variable from each block $X_j$ with $j \in B$, and no other variables (the constant $1$ has type $\varnothing$). Over any commutative ring $R$, a polynomial $P \in R[X_1, \dots, X_d]$ is *set-multilinear of type $B$* if every nonzero monomial appearing in $P$ has type $B$; write $R[X_1, \dots, X_d]_{\mathrm{SM}(B)}$ for the $R$-module of such polynomials, and write $P[u] \in R$ ($u \in [m]^B$) for the coefficient of $\prod_{j \in B} x_{j, u_j}$ in $P$.
+
+2. **Infinity norm (coefficient bit-length) and divisibility**: For $P \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}(B)}$, let
+   $$\|P\|_\infty := \max_{u \in [m]^B} |P[u]|, \qquad \|P\|_1 := \sum_{u \in [m]^B} |P[u]|.$$
+   Write $2 \mid F$ when $F[u] \in 2\mathbb{Z}$ for every $u \in [m]^d$, in which case $F / 2 \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}([d])}$ is the exact integer quotient polynomial $(F/2)[u] = F[u]/2$.
+
+3. **Heavy split**: A subset $S \subset [d]$ is a *heavy split* of $[d]$ if
+   $$\frac{d}{3} < |S| \le \frac{2d}{3}.$$
+   Notice that every $d \ge 2$ admits at least one heavy split (since $\lfloor d/3 \rfloor + 1 \le \lfloor 2d/3 \rfloor$), and if $S$ is a heavy split then $1 \le |S|, |[d] \setminus S| \le \lfloor 2d/3 \rfloor$.
+
+4. **Bit-bounded integer heavy-split rank**: For $F \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}([d])}$ and a real bit-budget $L \ge 0$, define the *$L$-bit-bounded integer heavy-split rank* $\operatorname{hr}_{\mathbb{Z}, L}(F)$ to be the minimum integer $r \ge 0$ such that there exist $r$ heavy splits $S_1, \dots, S_r \subset [d]$ ($d/3 < |S_i| \le 2d/3$) and set-multilinear integer factor polynomials $A_i \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}(S_i)}$ and $B_i \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}([d] \setminus S_i)}$ satisfying
+   $$\|A_i\|_\infty \le 2^L, \quad \|B_i\|_\infty \le 2^L \quad (\forall i \in [r]) \qquad\text{and}\qquad F = \sum_{i=1}^r A_i \, B_i \quad\text{in } \mathbb{Z}[X_1, \dots, X_d],$$
+   with the convention $\operatorname{hr}_{\mathbb{Z}, L}(0) = 0$ (and $\min \varnothing := +\infty$). Write $\operatorname{hr}_{\mathbb{Z}}(F) := \inf_{L \ge 0} \operatorname{hr}_{\mathbb{Z}, L}(F)$ for the unrestricted integer heavy-split rank, and analogously $\operatorname{hr}_{\mathbb{F}_p}(P)$ (with factors in $\mathbb{F}_p[X_1, \dots, X_d]_{\mathrm{SM}(\cdot)}$) over a finite field $\mathbb{F}_p$. Notice that for any integer $F \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}([d])}$,
+   $$\operatorname{hr}_{\mathbb{Z}}(F) \ge \operatorname{hr}_{\mathbb{F}_p}(F \bmod p) \qquad\text{and}\qquad \operatorname{hr}_{\mathbb{Q}}(F/2) = \operatorname{hr}_{\mathbb{Q}}(F) \le \operatorname{hr}_{\mathbb{Z}}(F).$$
+
+> **Conjecture (`algorithmic-method-sm-heavy-quotient-r1`)**
+>
+> For every degree $d \ge 2$, every block size $m \ge 1$, every integer $r \ge 1$, every real bit-bound $L \ge 0$, and every set-multilinear integer polynomial $F \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}([d])}$ satisfying
+> $$\operatorname{hr}_{\mathbb{Z}, L}(F) \le r \qquad\text{and}\qquad 2 \mid F,$$
+> the integer quotient $Q := F / 2 \in \mathbb{Z}[X_1, \dots, X_d]_{\mathrm{SM}([d])}$ satisfies
+> $$\operatorname{hr}_{\mathbb{Z}, L'}(F / 2) \le 2^d \, r^5, \qquad\text{where}\qquad L' := 2^{d + 4} \, r^2 \bigl(L + \log_2(2 m r) + 1\bigr).$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Chukhin–Gajulapalli–Golovnev–Mihajlin ([`arXiv:2611.07972v1`](https://arxiv.org/abs/2611.07972) / `ECCC TR26-313`, heavy decomposition and $\ell_2$-norm `SM-PIT` over $\mathbb{Z}$); Elsheikh–Novocin–Giesbrecht ([`arXiv:1401.6667v2`](https://arxiv.org/abs/1401.6667), $d=2$ integer matrix quotients/remainders); Bik–Draisma–Lampert–Ziegler ([`arXiv:2502.10007v2`](https://arxiv.org/abs/2502.10007)) and Chen–Ye ([`arXiv:2611.30721v1`](https://arxiv.org/abs/2611.30721)) on partition rank over fields.
+- **Most likely counterexample mechanisms**: (1) Integer-vs-mod-2 torsion blowup at $d = 4, r \ge 4$, where lifting a low-rank mod-2 witness back to $\mathbb{Z}$ across multi-bit carries blows up $\operatorname{hr}_{\mathbb{Z}}(Q)$ or factor bit-lengths $L'$; or (2) mixed heavy-split cancellations at $d \ge 5$ driving $\operatorname{hr}_{\mathbb{Z}}(Q)$ superpolynomial in $r$ or growing with $m$.
+
+---
+
+### 4. [`proof-complexity-bitphp-advice-ns2-r1`](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md): Advice-Robust $\mathbb{F}_2$-Nullstellensatz Degree Lower Bound for the Bit Pigeonhole Principle
+
+- **Arena**: Proof Complexity (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Even after augmenting the binary bit pigeonhole principle $\mathrm{bitPHP}^{2N}_N$ ($N = 2^\ell$, $\ell \ge 2$) with any width-$w$ advice DNF $B$ ($w^3 \le N\ell^3$, i.e., $w \le \lfloor N^{1/3}\ell \rfloor$) that accepts at most $1/3$ of uniform inputs $\bm u \sim \{0,1\}^{2N\ell}$, every $\mathbb{F}_2$-Nullstellensatz refutation of $\mathrm{bitPHP}^{2N}_N \lor B$ still requires degree at least $\max(2\ell + 1, \lceil N^{1/4} \rceil)$.
+2. **Why it matters**: Resolving this average-case algebraic degree lower bound yields the Random-Oracle (`Romantica`) $\mathsf{TFNP}$ separation $\mathsf{PWPP} \not\subseteq_{\mathrm{ROM}} \mathsf{PPA}$ under public-coin reductions (resolving [`arXiv:2611.05308v1`](https://arxiv.org/abs/2611.05308) Sec. 1.1) and isolates the uniform-input algebraic core of the Razborov–Smolensky / `BIK+96` program toward $\mathsf{AC}^0[2]$-Frege lower bounds.
+
+#### Exact Formal Statement
+
+Let $\ell \ge 2$ be an integer, set $N := 2^\ell$, let $m := 2N$ be the number of pigeons, and let $n := 2N\ell$ be the number of Boolean variables $u = \{u_{i,t}\}_{i \in [2N],\, t \in [\ell]}$ over $\mathbb{F}_2$. Each $u_i := (u_{i,1}, \dots, u_{i,\ell}) \in \{0,1\}^\ell$ encodes the binary hole index assigned to pigeon $i$.
+
+1. **Bit Pigeonhole Principle ($\mathrm{bitPHP}^{2N}_N$):**
+   For each pigeon $i \in [2N]$ and each hole $z = (z_1, \dots, z_\ell) \in \{0,1\}^\ell$, define the multilinear hole-indicator polynomial in $\mathbb{F}_2[u]$:
+   $$\chi_{i,z}(u) := \prod_{t \in [\ell] : z_t = 1} u_{i,t} \prod_{t \in [\ell] : z_t = 0} (1 + u_{i,t}).$$
+   The polynomial system $\mathrm{bitPHP}^{2N}_N \subset \mathbb{F}_2[u]$ consists of the $\binom{2N}{2} \cdot N$ degree-$2\ell$ collision-falsity polynomials
+   $$p_{i,j,z}(u) := \chi_{i,z}(u)\,\chi_{j,z}(u) \qquad \bigl(1 \le i < j \le 2N,\; z \in \{0,1\}^\ell\bigr),$$
+   together with the $n$ Boolean axioms $\{u_{i,t}^2 - u_{i,t} : i \in [2N],\, t \in [\ell]\}$ (over $\mathbb{F}_2$, $u_{i,t}^2 - u_{i,t} = u_{i,t}^2 + u_{i,t}$). Note that $\mathrm{bitPHP}^{2N}_N$ has no pigeon-surjectivity or onto-hole axioms, and on $\{0,1\}^n$ every assignment $u$ satisfies $p_{i,j,z}(u) = 1$ for at least one triple $(i, j, z)$.
+
+2. **Width-$w$ Advice DNF and Augmented System ($\mathrm{bitPHP}^{2N}_N \lor B$):**
+   A *term* $\rho$ over $u$ is a partial assignment $\rho \in \{0,1,\star\}^n$ with fixed coordinate set $\operatorname{fix}(\rho) := \{k \in [n] : \rho_k \neq \star\}$ and width $|\operatorname{fix}(\rho)|$. Its *term-indicator polynomial* over $\mathbb{F}_2$ is
+   $$p_\rho(u) := \prod_{k \in \operatorname{fix}(\rho)} \bigl(u_k + 1 + \rho_k\bigr) \in \mathbb{F}_2[u]$$
+   (indexing the variables $u_{i,t}$ by $k \in [n]$), so $\deg(p_\rho) = |\operatorname{fix}(\rho)|$ and on $\{0,1\}^n$ we have $p_\rho(u) = 1 \iff u$ satisfies $\rho$.
+   A *width-$w$ advice DNF* $B = \bigvee_{\rho \in \mathcal{T}} \rho$ is a finite disjunction of terms $\rho \in \mathcal{T}$ each of width $|\operatorname{fix}(\rho)| \le w$; it computes the Boolean function $B : \{0,1\}^n \to \{0,1\}$ given by $B(u) = 1 \iff \exists \rho \in \mathcal{T},\; p_\rho(u) = 1$, with uniform satisfaction probability
+   $$\Pr_{\bm u \sim \{0,1\}^n}[B(\bm u) = 1] := \frac{|\{u \in \{0,1\}^n : B(u) = 1\}|}{2^n}.$$
+   The augmented polynomial system $\mathrm{bitPHP}^{2N}_N \lor B$ consists of all collision polynomials $\{p_{i,j,z}\}_{1 \le i < j \le 2N,\, z \in \{0,1\}^\ell}$, all advice term-indicator polynomials $\{p_\rho\}_{\rho \in \mathcal{T}}$, and the Boolean axioms $\{u_{i,t}^2 - u_{i,t}\}$.
+
+3. **$\mathbb{F}_2$-Nullstellensatz Degree:**
+   For any unsatisfiable set of polynomials $\mathcal{P} \subset \mathbb{F}_2[u]$ (including $\{u_k^2 - u_k\}$), the *$\mathbb{F}_2$-Nullstellensatz degree* $\deg_{\mathsf{NS}_{\mathbb{F}_2}}(\mathcal{P})$ is the minimum integer $D \ge 0$ such that there exist multiplier polynomials $\{q_p\}_{p \in \mathcal{P}} \subset \mathbb{F}_2[u]$ (finitely many nonzero) satisfying
+   $$\sum_{p \in \mathcal{P}} q_p(u)\, p(u) = 1 \quad\text{identically in }\mathbb{F}_2[u] \qquad\text{and}\qquad \max_{p \in \mathcal{P} : q_p \neq 0} \deg(q_p\, p) \le D.$$
+   (Equivalently, $1$ lies in the $\mathbb{F}_2$-linear span of multilinearized disjoint-variable products $\{\operatorname{ml}(m \cdot p) : p \in \mathcal{P}_{\mathrm{non\text{-}bool}},\; \operatorname{vars}(m) \cap \operatorname{vars}(p) = \varnothing,\; \deg(m) + \deg(p) \le D\}$ in $\mathbb{F}_2[u]/(u^2 - u)$.)
+
+> **Conjecture (`proof-complexity-bitphp-advice-ns2-r1`)**
+>
+> For every integer $\ell \ge 2$ (setting $N = 2^\ell$), every integer width bound $w \ge 0$ satisfying $w^3 \le N \ell^3$ (equivalently $w \le \lfloor N^{1/3} \ell \rfloor$), and every width-$w$ DNF $B$ over $\{0,1\}^{2N\ell}$ satisfying
+> $$\Pr_{\bm u \sim \{0,1\}^{2N\ell}}[B(\bm u) = 1] \le \frac{1}{3},$$
+> the $\mathbb{F}_2$-Nullstellensatz refutation degree of $\mathrm{bitPHP}^{2N}_N \lor B$ satisfies
+> $$\deg_{\mathsf{NS}_{\mathbb{F}_2}}\!\bigl(\mathrm{bitPHP}^{2N}_N \lor B\bigr) \;\ge\; \max\!\bigl(2\ell + 1,\; \lceil N^{1/4} \rceil\bigr)$$
+> (where $\lceil N^{1/4} \rceil$ is the unique positive integer $D_N$ with $(D_N - 1)^4 < N \le D_N^4$).
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Fleming–Guan–Göös–Korten–Mitropolsky–Pitassi–Riazanov–Sokolov–Yang–Yuan ([`arXiv:2611.05308v1`](https://arxiv.org/abs/2611.05308), $F \lor B$ public-ROM framework and $\mathsf{PWPP}, \mathsf{PPA} \not\subseteq_{\mathrm{ROM}} \mathsf{PLS}$); Pang ([`arXiv:2610.00837v2`](https://arxiv.org/abs/2610.00837)) and Braun ([`arXiv:2609.23015v2`](https://arxiv.org/abs/2609.23015)) on zero-advice $\mathrm{bitPHP}$; `GKRS19` and `GHJMPRT22` ([`arXiv:2205.02168v3`](https://arxiv.org/abs/2205.02168)).
+- **Most likely counterexample mechanism**: An undiscovered sparse, non-Birthday algebraic identity in the $\mathrm{bitPHP}^{2N}_N$ ideal over $\mathbb{F}_2$ whose non-vanishing set on $\{0,1\}^{2N\ell}$ has measure $\le 1/3$ and can be covered by a DNF $B$ of width $w \le \lfloor N^{1/3}\ell \rfloor$ and degree $< \lceil N^{1/4} \rceil$, or a multi-term width-3 DNF at $N = 4$ achieving a degree-4 refutation.
+
+---
+
+### 5. [`algorithmic-method-poly6-fourier-r1`](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md): Quadratic-in-Degree Fourier Growth for Degree-$d$ Polynomials Modulo 6
+
+- **Arena**: Algorithmic Method & Circuit Lower Bounds (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Any degree-$d$ multilinear polynomial $f : \{0, 1\}^n \to \mathbb{Z}_6$ modulo $6$—evaluated through its complex sixth-root phase $e_6(f(x)) = \exp(2\pi i f(x)/6)$—has total level-$k$ Walsh–Fourier $\ell_1$-mass $L_{1,k}(e_6(f))$ at most $(16 d^2)^k$ for every level $1 \le k \le n$.
+2. **Why it matters**: Proving this quadratic Fourier-growth bound yields explicit $\mathrm{poly}(d, \log(n/\varepsilon))$-seed PRGs for $\mathrm{Poly}(2, 6, d)$ and $\operatorname{polylog}(S, n, 1/\varepsilon)$-seed PRGs for $S$-sparse $\mathbb{Z}_6$-polynomials and $\mathsf{MOD}_6 \circ \mathsf{AND}$ circuits, breaking the `LVW93`/`Vio07` $2^{O(\sqrt{\log S})}$ seed barrier and the $d = O(\log n)$ $\mathsf{MAJ}_n$ correlation ceiling of `ECCC TR26-251` up to $d = o(n^{1/4})$.
+
+#### Exact Formal Statement
+
+Let $n \ge 1$ and $d \ge 1$ be integers, and let $\mathbb{Z}_6 := \mathbb{Z}/6\mathbb{Z} = \{0, 1, 2, 3, 4, 5\}$ denote the ring of integers modulo $6$.
+
+1. **Degree-$d$ polynomials modulo $6$ on Boolean inputs (`ECCC TR26-251`, Sec. 1, p. 2):**
+   Define
+   $$\mathrm{Poly}(2, 6, d) := \bigl\{ f : \{0, 1\}^n \to \mathbb{Z}_6 \;\big|\; f(x) \equiv P(x) \pmod 6 \text{ for some } P \in \mathbb{Z}_6[x_1, \dots, x_n] \text{ of total degree} \le d \bigr\}.$$
+   Since $x_i^2 = x_i$ on $\{0, 1\}^n$, every $f \in \mathrm{Poly}(2, 6, d)$ is uniquely represented by a multilinear polynomial
+   $$f(x) = \sum_{\substack{I \subseteq [n] \\ |I| \le d}} c_I \prod_{i \in I} x_i \pmod 6 \qquad (c_I \in \mathbb{Z}_6).$$
+   Note that outputs range over **all** of $\mathbb{Z}_6$ (they are *not* restricted to $\{0, 1\} \subset \mathbb{Z}_6$). By the Chinese Remainder Theorem ($\mathbb{Z}_6 \cong \mathbb{F}_2 \times \mathbb{F}_3$), every $f \in \mathrm{Poly}(2, 6, d)$ decomposes uniquely as $f(x) \equiv 3 f_2(x) + 2 g_3(x) \pmod 6$ where $f_2 : \{0,1\}^n \to \mathbb{F}_2$ has $\deg_{\mathbb{F}_2}(f_2) \le d$ and $g_3 : \{0,1\}^n \to \mathbb{F}_3$ has $\deg_{\mathbb{F}_3}(g_3) \le d$.
+
+2. **Phase function and Walsh–Fourier expansion (`ECCC TR26-251`, Sec. 1, p. 2):**
+   For $z \in \mathbb{Z}_6$, set $e_6(z) := \exp\!\left(\frac{2\pi i}{6} z\right) \in \mathbb{C}$. Note that $e_6(3 f_2(x) + 2 g_3(x)) = (-1)^{f_2(x)} \omega^{g_3(x)}$ where $\omega := e^{2\pi i / 3}$, and every value $e_6(z)$ lies in the Eisenstein integers $\mathbb{Z}[\omega]$ (specifically $e_6(0)=1$, $e_6(1)=1+\omega$, $e_6(2)=\omega$, $e_6(3)=-1$, $e_6(4)=-1-\omega$, $e_6(5)=-\omega$, with squared modulus $|a + b\omega|^2 = a^2 - ab + b^2 \in \mathbb{Z}_{\ge 0}$).
+
+   For any function $F : \{0, 1\}^n \to \mathbb{C}$ and any subset $S \subseteq [n]$, define its Walsh–Fourier character $\chi_S(x) := (-1)^{\sum_{i \in S} x_i}$ and Walsh–Fourier coefficient
+   $$\widehat{F}(S) := \mathbb{E}_{x \sim U_n}\bigl[F(x) \chi_S(x)\bigr] = \frac{1}{2^n} \sum_{x \in \{0, 1\}^n} F(x) (-1)^{\sum_{i \in S} x_i},$$
+   where $U_n$ is the uniform distribution on $\{0, 1\}^n$.
+
+3. **Level-$k$ Fourier $\ell_1$-norm (Fourier growth):**
+   For each integer $k \in \{1, \dots, n\}$, define
+   $$L_{1,k}(F) := \sum_{\substack{S \subseteq [n] \\ |S| = k}} \bigl|\widehat{F}(S)\bigr|, \qquad L_{1,k}\bigl(\mathrm{Poly}(2, 6, d)\bigr) := \max_{f \in \mathrm{Poly}(2, 6, d)} L_{1,k}\bigl(e_6(f)\bigr).$$
+   *(In exact Eisenstein arithmetic, $2^n \widehat{e_6(f)}(S) = a_S + b_S \omega$ with $a_S, b_S \in \mathbb{Z}$, so $|\widehat{e_6(f)}(S)| = 2^{-n} \sqrt{a_S^2 - a_S b_S + b_S^2}$.)*
+
+> **Conjecture (`algorithmic-method-poly6-fourier-r1`)**
+>
+> For all integers $n \ge 1$, $d \ge 1$, and $1 \le k \le n$, and every polynomial $f \in \mathrm{Poly}(2, 6, d)$ on $\{0, 1\}^n$,
+> $$L_{1,k}\bigl(e_6(f)\bigr) \;\le\; \bigl(16 \, d^2\bigr)^k.$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Lee–Lovett–Nareddy–Viola (`ECCC TR26-251`, exponential-in-$d$ bound $(\frac{r-1}{m} \cdot 2^{m^2 d})^k$); Chattopadhyay–Hatami–Lee–Lovett–Tal–Viola ([`arXiv:2609.28839v2`](https://arxiv.org/abs/2609.28839)), `CHLT19` (`ECCC TR18-155`), and `BIJLSV` on prime-field linear $(Cd)^k$ Fourier growth (which is provably false modulo $6$).
+- **Most likely counterexample mechanism**: An undiscovered non-symmetric cross-modulus interference construction $(f_2, g_3)$ at $d \ge 2$ and $n > 256 d^4$ whose phase product $(-1)^{f_2(x)}\omega^{g_3(x)}$ achieves growth exponent exceeding $2$ in $d$ (e.g., $\Theta(d^3)$ or $2^{\Omega(d)}$) or beats the constant $16$.
+
+---
+
+### 6. [`algebraic-gct-chow-edeg-r2`](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md): Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering
+
+- **Arena**: Algebraic Complexity & GCT (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: Any nonzero degree-$d$ homogeneous complex polynomial $f$ that lies in the border of sums of $k$ products of $d$ linear forms ($\underline{\mathrm{ChowRank}}(f) \le k$) can be approximated by a polynomial curve $f + \sum_{j=1}^e \varepsilon^j f_j$ of $\varepsilon$-degree at most $k(k-1)\max(d-2, 0)$ whose values have exact Chow rank at most $k$ for all but finitely many $\varepsilon \in \mathbb{C}$.
+2. **Why it matters**: Bounding Chow error degree cubically in $k$ and linearly in $d$ deborders both homogeneous and non-homogeneous bounded-degree depth-$3$ circuits ($\overline{\Sigma^{[k]}\Pi\Sigma(s)} \subseteq \Sigma^{[k^3 s]}\Pi\Sigma(s)$ for $s \ge 1$), collapsing $\overline{\Sigma\Pi\Sigma} = \Sigma\Pi\Sigma \subseteq \mathsf{VF} \subseteq \mathsf{VBP}$, resolving `ECCC TR26-245` Sec. 8 Open Question 1 and [`arXiv:2510.13049v1`](https://arxiv.org/abs/2510.13049) Open Question 5, and transferring exact depth-$3$ lower bounds (`SW01`, `KST16`) to border depth-$3$ circuits.
+
+#### Exact Formal Statement
+
+Work over the complex numbers $\mathbb{C}$. Let $\mathbf{x} = (x_1, \dots, x_n)$ be formal indeterminates ($n \ge 1$), and for each integer $d \ge 1$ let $\mathbb{C}[\mathbf{x}]_d$ denote the $\mathbb{C}$-vector space of homogeneous polynomials of total degree $d$.
+
+1. **Exact Chow rank (homogeneous $\Sigma\Pi\Sigma$ top fan-in)**: For $g \in \mathbb{C}[\mathbf{x}]_d$, its *Chow rank* over $\mathbb{C}$ is
+   $$\mathrm{ChowRank}_{\mathbb{C}}(g) := \min\left\{ r \in \mathbb{Z}_{\ge 0} : \exists\, \ell_{i,j} \in \mathbb{C}[\mathbf{x}]_1 \text{ for } i \in [r],\, j \in [d] \text{ such that } g = \sum_{i=1}^r \prod_{j=1}^d \ell_{i,j} \right\},$$
+   with the convention $\mathrm{ChowRank}_{\mathbb{C}}(0) = 0$. Equivalently, $\mathrm{ChowRank}_{\mathbb{C}}(g) \le r$ if and only if $g$ is computed by a homogeneous $\Sigma^{[r]}\Pi\Sigma(d)$ depth-$3$ circuit of top fan-in at most $r$ and product degree $d$.
+
+2. **Border Chow rank ($\overline{\Sigma^{[k]}\Pi\Sigma_{\mathrm{hom}}(d)}$)**: Let $\mathrm{Ch}_{n,d} := \{ \prod_{j=1}^d \ell_j : \ell_j \in \mathbb{C}[\mathbf{x}]_1 \} \subset \mathbb{C}[\mathbf{x}]_d$ be the Chow variety (cone of completely reducible forms), and let $\sigma_k(\mathrm{Ch}_{n,d}) := \overline{\{ g \in \mathbb{C}[\mathbf{x}]_d : \mathrm{ChowRank}_{\mathbb{C}}(g) \le k \}}$ be its $k$-secant variety (Zariski closure, equivalently Euclidean closure, in $\mathbb{C}[\mathbf{x}]_d$). The *border Chow rank* of $f \in \mathbb{C}[\mathbf{x}]_d$ is
+   $$\underline{\mathrm{ChowRank}}(f) := \min\left\{ k \in \mathbb{Z}_{\ge 0} : f \in \sigma_k(\mathrm{Ch}_{n,d}) \right\}.$$
+
+3. **Rank-budgeted Chow error degree**: For $f \in \mathbb{C}[\mathbf{x}]_d$ and any integer rank budget $k \ge \underline{\mathrm{ChowRank}}(f)$ with $k \ge 1$, the *rank-$k$ Chow error degree* of $f$ is
+   $$\operatorname{e-deg}_{\mathrm{Ch}}(f; k) := \min\left\{ e \in \mathbb{Z}_{\ge 0} : \exists\, f_1, \dots, f_e \in \mathbb{C}[\mathbf{x}]_d \text{ s.t. } \forall_{\text{a.e.}} \varepsilon \in \mathbb{C},\; \mathrm{ChowRank}_{\mathbb{C}}\!\left(f + \sum_{j=1}^e \varepsilon^j f_j\right) \le k \right\},$$
+   where "$\forall_{\text{a.e.}} \varepsilon \in \mathbb{C}$" means for all $\varepsilon \in \mathbb{C} \setminus E$ for some finite exceptional subset $E \subset \mathbb{C}$ (and $\min \emptyset := +\infty$). Equivalently, by Chevalley's theorem on $\mathbb{A}^1_{\mathbb{C}}$, $\operatorname{e-deg}_{\mathrm{Ch}}(f; k) \le e$ holds if and only if there exist $f_1,\dots,f_e \in \mathbb{C}[\mathbf{x}]_d$ with $\mathrm{ChowRank}_{\overline{\mathbb{C}(\varepsilon)}}\!\bigl(f + \sum_{j=1}^e \varepsilon^j f_j\bigr) \le k$, or equivalently $\mathrm{ChowRank}_{\mathbb{C}}\!\bigl(f + \sum_{j=1}^e \varepsilon^j f_j\bigr) \le k$ for infinitely many $\varepsilon \in \mathbb{C}$. For $f \neq 0$, write $\operatorname{e-deg}_{\mathrm{Ch}}(f) := \operatorname{e-deg}_{\mathrm{Ch}}(f; \underline{\mathrm{ChowRank}}(f))$.
+
+> **Conjecture (`algebraic-gct-chow-edeg-r2`)**
+>
+> For every $n \ge 1$, $d \ge 1$, every nonzero homogeneous polynomial $f \in \mathbb{C}[x_1,\dots,x_n]_d$, and every integer $k \ge \underline{\mathrm{ChowRank}}(f)$ (equivalently, for $k = \underline{\mathrm{ChowRank}}(f) \ge 1$),
+> $$\operatorname{e-deg}_{\mathrm{Ch}}(f; k) \le k(k - 1)\max(d - 2, 0).$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Bhat–Dutta–Shringi (`ECCC TR26-245`, $\overline{\Sigma^{[k]}\Pi\Sigma}(s) \subseteq \mathrm{ABP}(s^{O(k^2)})$ and Sec. 8 Open Q1); Dutta–Lysikov ([`arXiv:2510.13049v1`](https://arxiv.org/abs/2510.13049), generic error-degree framework and Open Q5); `DDS21` (`ECCC TR21-062`); Dutta–Gesmundo–Ikenmeyer–Jindal–Lysikov ([`arXiv:2211.07055v3`](https://arxiv.org/abs/2211.07055)); Kumar ([`arXiv:1804.03303v1`](https://arxiv.org/abs/1804.03303)).
+- **Most likely counterexample mechanisms**: (1) Wild / non-smoothable cactus forms $g$ of border Waring rank $r$ embedded at $k = 2$ via Kumar's embedding ($x_0^{(r-1)d_0} g \in \sigma_2(\mathrm{Ch}_{n+1, r d_0})$) whose exact $\Sigma\Pi\Sigma(r d_0)$ top fan-in grows superlinearly in $r d_0$; or (2) higher-order $k \ge 3$ multi-scale cancellations across distinct-base linear products forcing $\operatorname{e-deg}_{\mathrm{Ch}}(f; k)$ above $k(k-1)(d-2)$.
+
+---
+
+### 7. [`rigidity-tensors-disjointness-vol-r1`](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md): Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices
+
+- **Arena**: Matrix Rigidity & Linear Circuits (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Every $N \times N$ Boolean matrix $M \in \{0, 1\}^{N \times N}$ computed by a depth-2 synchronous real linear circuit $M = A B$ with arbitrary unbounded real entries has balanced $(1/2)$-volume $\mathrm{S}_{\mathbb{R}, 1/2}(M)$ at least its Schatten-$6/5$ singular-value norm $\|M\|_{S_{6/5}}$.
+2. **Why it matters**: Evaluating this spectral bound on the Disjointness matrix $R_n = R_1^{\otimes n}$ and on Inner Product Mod 2 yields $\sigma_{\mathbb{R}}(R_1) > 2.0329 > 2$ and exponential lower bounds $s \ge (1.01645)^n - 1$ for $\mathrm{IP}^{\mathrm{OR}}_n$ and $s \ge (2^{n/3} - 1)/2$ for $\mathrm{IP}^{\bmod 2}_n$ in $\mathsf{SUM} \circ \mathsf{ETHR}$ (plus $\Omega(2^{n/3}/n)$ for $\Sigma \circ \mathrm{LTF}$ and $\Sigma \circ \mathrm{ReLU}$), bypassing Alman's ([`arXiv:2102.11992v1`](https://arxiv.org/abs/2102.11992)) matrix non-rigidity of $R_n$.
+
+#### Exact Formal Statement
+
+Let $N \ge 1$ be an integer. All matrices below have entries in $\mathbb{R}$.
+
+1. **Depth-2 Synchronous Real Linear Circuit and Wire Size:**
+   Following Alman–Li ([`arXiv:2509.14489v1`](https://arxiv.org/abs/2509.14489), Sec. 3.2) and Ye ([`arXiv:2603.15565v2`](https://arxiv.org/abs/2603.15565), Sec. 1.1.1), a *depth-2 synchronous linear circuit* over $\mathbb{R}$ computing $M \in \mathbb{R}^{N \times N}$ is a pair $C = (A, B)$ with $A \in \mathbb{R}^{N \times w}$ and $B \in \mathbb{R}^{w \times N}$ ($w \in \mathbb{Z}_{\ge 0}$) satisfying
+   $$M \;=\; A B \;=\; \sum_{k=1}^w A[*, k]\, B[k, *]$$
+   (where $A[*, k] \in \mathbb{R}^N$ is the $k$-th column of $A$, $B[k, *] \in \mathbb{R}^{1 \times N}$ is the $k$-th row of $B$, and the empty sum $w = 0$ computes $0_{N \times N}$). Its *wire size* is $\mathrm{S}(C) := \operatorname{nnz}(A) + \operatorname{nnz}(B)$, where $\operatorname{nnz}(\cdot)$ denotes the number of nonzero real entries, and $\mathrm{S}_{\mathbb{R}}(M) := \min_{AB = M} \mathrm{S}(C)$.
+
+2. **Balanced ($1/2$)-Volume ($\mathrm{S}_{\mathbb{R}, 1/2}(M)$):**
+   For a depth-2 circuit $C = (A, B)$ with $w$ intermediate nodes, its *$(1/2)$-volume* ([`arXiv:2509.14489v1`](https://arxiv.org/abs/2509.14489), Sec. 4.1, $\alpha = 1/2$) is
+   $$\rho_C(1/2) \;:=\; \sum_{k=1}^w \sqrt{\operatorname{nnz}(A[*, k]) \cdot \operatorname{nnz}(B[k, *])}.$$
+   The *real $(1/2)$-volume complexity* of $M \in \mathbb{R}^{N \times N}$ is
+   $$\mathrm{S}_{\mathbb{R}, 1/2}(M) \;:=\; \inf\!\left\{ \rho_{(A, B)}(1/2) \;:\; w \in \mathbb{Z}_{\ge 0},\; A \in \mathbb{R}^{N \times w},\; B \in \mathbb{R}^{w \times N},\; A B = M \right\}.$$
+   By AM–GM applied termwise, $\mathrm{S}_{\mathbb{R}, 1/2}(M) \le \frac{1}{2} \mathrm{S}_{\mathbb{R}}(M)$, and for every $M \in \mathbb{R}^{N \times N}$ with real spiky rank $\operatorname{spiky}^{\mathbb{R}}(M)$ (or equality/blocky rank $\mathrm{Q}_{\mathbb{R}}(M) = \operatorname{br}^{\mathbb{R}}(M)$), $\mathrm{S}_{\mathbb{R}, 1/2}(M) \le N \cdot \operatorname{spiky}^{\mathbb{R}}(M) \le N \cdot \mathrm{Q}_{\mathbb{R}}(M)$.
+
+3. **Schatten-$p$ Norm ($\|M\|_{S_p}$):**
+   For any real $p \ge 1$ and any $M \in \mathbb{R}^{N \times N}$ with singular values $\sigma_1(M) \ge \dots \ge \sigma_N(M) \ge 0$ (the nonnegative square roots of the eigenvalues of $M^T M$), the *Schatten-$p$ norm* of $M$ is
+   $$\|M\|_{S_p} \;:=\; \left(\sum_{i=1}^N \sigma_i(M)^p\right)^{1/p}.$$
+   In particular, $\|M\|_{S_1} = \|M\|_*$ (nuclear norm), $\|M\|_{S_2} = \|M\|_F$ (Frobenius norm), and for $p = 6/5$, $\|M\|_{S_{6/5}} = \bigl(\sum_{i=1}^N \sigma_i(M)^{6/5}\bigr)^{5/6}$.
+
+> **Conjecture (`rigidity-tensors-disjointness-vol-r1`)**
+>
+> For every positive integer $N \ge 1$ and every Boolean matrix $M \in \{0, 1\}^{N \times N}$,
+> $$\mathrm{S}_{\mathbb{R}, 1/2}(M) \;\ge\; \|M\|_{S_{6/5}}.$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Alman–Li ([`arXiv:2509.14489v1`](https://arxiv.org/abs/2509.14489)) and Ye ([`arXiv:2603.15565v2`](https://arxiv.org/abs/2603.15565)) on $\alpha$-volume and $\sigma_{\mathbb{F}}(R_1) < 2^{1.244844}$; Williams (`ECCC TR24-142`, FOCS 2024) on $\mathsf{SUM} \circ \mathsf{ETHR}$; Alman ([`arXiv:2102.11992v1`](https://arxiv.org/abs/2102.11992)) and `AGP23` on non-rigidity / depth-2 upper bounds for $H_n$ and $R_n$.
+- **Most likely counterexample mechanism**: The exponent $p = 6/5 = 1.20$ sits in a narrow window $(1.1528, 1.2446)$, with roughly $7.5\%$ room against best known circuits on $(J_{15} - 2 I_{15})^{\otimes m}$ and Walsh–Hadamard $H_n$. Any improved depth-2 linear circuit for Kronecker powers of a fixed $\pm 1$ matrix gaining $\approx 8\%$ in the base (in the style of Alman 2021 / `AGP23`) would refute the conjecture.
+
+---
+
+### 8. [`magnification-meta-nonadaptive-mkp-r2`](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md): Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs
+
+- **Arena**: Hardness Magnification & Meta-Complexity (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: For every integer $N \ge 2$, every query bound $1 \le T \le N - 1$, and every non-adaptive $T$-query selector $\varphi : [N] \to \binom{[N]}{\le T}$, the maximum size $\alpha(G_\varphi)$ of a $\varphi$-invertible permutation bucket (an independent set in the inversion conflict graph $G_\varphi$) satisfies the exact integer inequality $2^N \cdot \alpha(G_\varphi)^2 \le I_N^2 \cdot (T + 1)^N$, where $I_N$ is the $N$-th involution number (`OEIS A000085`).
+2. **Why it matters**: Across all $T$, this bound yields $S_{\mathrm{wna}}(N, T) \ge \frac{N}{2}\log_2\!\left(\frac{2N}{e(T+1)}\right) - (\log_2 e)\sqrt{N}$ for arbitrary (non-guess-and-check) weakly and strongly non-adaptive permutation inverters, directly implying Valiant-frontier Boolean circuit lower bounds (`CK19` rev 1 `Thm. 6`, `Cor. 7`; `DKKS21` `Cor. 10`; `GGHPV20` `Thm. 25–26`) and non-adaptive generalized black-box `search-MKtP[n]` exponent $\alpha^* = 1$ (`TR23-192` `Lem. A.1`), while its $T = 2$ specialization already gives $S_{\mathrm{wna}}(N, 2) \ge \frac{1}{2} N \log_2 N - O(N)$ strictly above the adaptive $2$-query bound $S_{\mathrm{adapt}}(N, 2) \le \frac{1}{3} N \log_2 N + O(N)$.
+
+#### Exact Formal Statement
+
+Let $N \ge 2$ be an integer, write $[N] := \{0, 1, \dots, N - 1\}$, and let $S_N$ denote the symmetric group of all $N!$ bijections $\pi : [N] \to [N]$.
+
+1. **Non-Adaptive $T$-Query Selector:**
+   For an integer $T$ satisfying $1 \le T \le N - 1$, a *non-adaptive $T$-query selector* is a map $\varphi : [N] \to \binom{[N]}{\le T}$ assigning to each target $y \in [N]$ a query subset $\varphi(y) \subseteq [N]$ of cardinality $|\varphi(y)| \le T$.
+
+2. **Inversion Conflict Graph $G_\varphi$ (`GGK24`, `ECCC TR24-054`, `Def. 4.1`):**
+   Given a selector $\varphi : [N] \to \binom{[N]}{\le T}$, the *inversion conflict graph* $G_\varphi = (S_N, E_\varphi)$ is the undirected simple graph on vertex set $S_N$ in which two distinct permutations $\pi, \tau \in S_N$ are adjacent ($\{\pi, \tau\} \in E_\varphi$) if and only if there exists a target $y \in [N]$ such that
+   $$\pi|_{\varphi(y)} = \tau|_{\varphi(y)} \qquad\text{and}\qquad \pi^{-1}(y) \neq \tau^{-1}(y),$$
+   where $\pi|_{\varphi(y)} : \varphi(y) \to [N]$ denotes the restriction of $\pi$ to $\varphi(y)$ (i.e., $\pi(x) = \tau(x)$ for all $x \in \varphi(y)$).
+   Equivalently, a subset $\mathcal{B} \subseteq S_N$ is an independent set in $G_\varphi$ (a *$\varphi$-invertible permutation bucket*) if and only if for every $y \in [N]$ there exists a deterministic decoder $R_y$ such that $R_y(\pi|_{\varphi(y)}) = \pi^{-1}(y)$ for all $\pi \in \mathcal{B}$. Let $\alpha(G_\varphi)$ denote the independence number of $G_\varphi$ (the maximum cardinality of an independent set in $G_\varphi$), and define
+   $$B_{\mathrm{perm}}(N, T) \;:=\; \max_{\varphi : [N] \to \binom{[N]}{\le T}} \alpha(G_\varphi).$$
+
+3. **Involution Numbers $I_N$:**
+   For every integer $N \ge 0$, let $I_N := |\{\pi \in S_N : \pi \circ \pi = \mathrm{id}_{[N]}\}|$ denote the number of involutions in $S_N$ (`OEIS A000085`), given explicitly by $I_0 = I_1 = 1$, $I_N = I_{N-1} + (N - 1) I_{N-2}$ ($N \ge 2$), and
+   $$I_N \;=\; \sum_{k=0}^{\lfloor N/2 \rfloor} \frac{N!}{(N - 2k)!\, 2^k\, k!}.$$
+
+> **Conjecture (`magnification-meta-nonadaptive-mkp-r2`, `Rung 2`)**
+>
+> For every integer $N \ge 2$, every integer $T$ satisfying $1 \le T \le N - 1$, and every non-adaptive $T$-query selector $\varphi : [N] \to \binom{[N]}{\le T}$, the independence number $\alpha(G_\varphi)$ of the inversion conflict graph $G_\varphi$ satisfies the exact integer inequality
+> $$2^N \cdot \alpha(G_\varphi)^2 \;\le\; I_N^2 \cdot (T + 1)^N$$
+> (equivalently, $\alpha(G_\varphi) \le I_N \cdot \left(\dfrac{T + 1}{2}\right)^{N/2}$, i.e., $B_{\mathrm{perm}}(N, T) \le I_N \cdot \left(\dfrac{T + 1}{2}\right)^{N/2}$).
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Golovnev–Guo–Peters–Stephens-Davidowitz (`GGPS23`, `ECCC TR22-145`, guess-and-check weakly non-adaptive bound $S \ge \frac{N}{2}\log_2(N/(6T)) - 4$); Gajulapalli–Golovnev–King (`GGK24`, `ECCC TR24-054`, clique-number bound on $G_\varphi$ for strongly non-adaptive inversion and Open Problem 4.2); Corrigan-Gibbs–Kogan (`CK19`, `ECCC TR18-182` rev 1), `GGHPV20` ([`arXiv:1907.08355v3`](https://arxiv.org/abs/1907.08355)), `DKKS21` ([`arXiv:2102.09294v1`](https://arxiv.org/abs/2102.09294)), and Mazor–Pass (`ECCC TR23-192` rev 1).
+- **Most likely counterexample mechanism**: An algebraic or combinatorial construction of a large $\varphi$-invertible bucket $\mathcal{B} \subseteq S_N$ at $T \ge 2$ and $N \ge 7$ exploiting $T \ge 2$ simultaneous non-adaptive queries beyond star-plus-involutions and disjoint $(T+1)$-blocks to exceed $I_N ((T+1)/2)^{N/2}$, or an unexpected $O(n)$-size $O(\log n)$-depth circuit for $F_n^{\mathrm{inv}}$ refuting Valiant's conjecture.
+
+---
+
+### 9. [`rigidity-tensors-spiky-rank-r1`](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md): Quadratic $\gamma_2$-Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices
+
+- **Arena**: Matrix Rigidity & Linear Circuits (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Every $N \times N$ Boolean matrix $M \in \{0, 1\}^{N \times N}$ has $\gamma_2$-factorization norm at most the square of its real spiky rank, $\gamma_2(M) \le \operatorname{spiky}^{\mathbb{R}}(M)^2$ (equivalently $\operatorname{spiky}^{\mathbb{R}}(M) \ge \sqrt{\gamma_2(M)}$).
+2. **Why it matters**: Proving this global spectral ceiling implies $\operatorname{spiky}^{\mathbb{R}}(\mathrm{IP}_n) \ge \Omega(2^{n/4}) = \Omega(N^{1/4})$ and $\operatorname{spiky}^{\mathbb{R}}(\mathrm{Disj}_n) \ge (\sqrt{5}/2)^{n/2} \approx 2^{0.08048 n}$ (resolving Open Problems 1.5 and 1.11 of [`arXiv:2602.23503v1`](https://arxiv.org/abs/2602.23503)), and via [`arXiv:2602.23503v1`](https://arxiv.org/abs/2602.23503) Proposition 5.3 yields exponential $s \ge \Omega(2^{n/4}/n)$ lower bounds for arbitrary-weight depth-2 $\Sigma \circ \mathrm{ReLU}$ and $\Sigma \circ \mathrm{LTF}$ circuits computing $\mathrm{IP}_n \in \mathsf{P}$.
+
+#### Exact Formal Statement
+
+Let $N \ge 1$ be an integer, and let $[N] := \{1, \dots, N\}$. All matrices below have entries in $\mathbb{R}$ unless explicitly noted otherwise.
+
+1. **Blocky Matrix:**
+   A matrix $B \in \{0, 1\}^{N \times N}$ is *blocky* if there exist an integer $k \ge 0$, pairwise disjoint subsets $S_1, \dots, S_k \subseteq [N]$, and pairwise disjoint subsets $T_1, \dots, T_k \subseteq [N]$ such that
+   $$B[i, j] \;=\; \begin{cases} 1 & \text{if } (i, j) \in \bigcup_{\ell=1}^k (S_\ell \times T_\ell), \\ 0 & \text{otherwise.} \end{cases}$$
+   (The zero matrix $0_{N \times N}$ is blocky with $k = 0$. Equivalently, $B \in \{0, 1\}^{N \times N}$ is blocky if and only if no $2 \times 2$ submatrix of $B$ contains exactly three $1$s and one $0$.)
+
+2. **Real Spiky Matrix and Real Spiky Rank ($\operatorname{spiky}^{\mathbb{R}}(M)$):**
+   Following Hambardzumyan–Myasnikov–Riazanov–Shirley–Shraibman ([`arXiv:2602.23503v1`](https://arxiv.org/abs/2602.23503) / `ECCC TR26-030`, Sec. 2), a matrix $S \in \mathbb{R}^{N \times N}$ is *spiky* (has spiky rank at most $1$) if there exist a blocky matrix $B \in \{0, 1\}^{N \times N}$ and vectors $u, v \in \mathbb{R}^N$ such that
+   $$S \;=\; B \circ (u v^T), \qquad\text{i.e.,}\qquad S[i, j] \;=\; B[i, j]\, u_i v_j \quad \forall (i, j) \in [N]^2.$$
+   (Equivalently, up to row and column permutations, $S$ is block-diagonal with each diagonal block having real rank at most $1$ and all off-diagonal blocks identically $0$.)
+   For any matrix $M \in \mathbb{R}^{N \times N}$, its *real spiky rank* $\operatorname{spiky}^{\mathbb{R}}(M)$ is the minimum integer $r \ge 0$ such that there exist spiky matrices $S_1, \dots, S_r \in \mathbb{R}^{N \times N}$ with $M = \sum_{t=1}^r S_t$ (with the convention $\operatorname{spiky}^{\mathbb{R}}(0_{N \times N}) = 0$).
+   For comparison, its *real blocky rank* $\operatorname{br}^{\mathbb{R}}(M)$ is the minimum integer $r \ge 0$ such that $M = \sum_{t=1}^r \alpha_t B_t$ with $\alpha_t \in \mathbb{R}$ and each $B_t$ blocky; clearly $\operatorname{spiky}^{\mathbb{R}}(M) \le \operatorname{br}^{\mathbb{R}}(M)$ and $\operatorname{spiky}^{\mathbb{R}}(M) \le \operatorname{rank}_{\mathbb{R}}(M)$.
+
+3. **Factorization Norm ($\gamma_2(M)$):**
+   For any matrix $M \in \mathbb{R}^{N \times N}$, its *$\gamma_2$-norm* (also called the max-norm or $\ell_1 \to \ell_\infty$ factorization norm) is
+   $$\gamma_2(M) \;:=\; \inf\!\left\{ \|U\|_{2 \to \infty}\, \|V\|_{2 \to \infty} \;:\; d \in \mathbb{Z}_{\ge 1},\; U, V \in \mathbb{R}^{N \times d},\; U V^T = M \right\},$$
+   where $\|U\|_{2 \to \infty} := \max_{i \in [N]} \left(\sum_{s=1}^d U_{i, s}^2\right)^{1/2}$ is the maximum Euclidean norm of a row of $U$.
+
+> **Conjecture (`rigidity-tensors-spiky-rank-r1`)**
+>
+> For every positive integer $N \ge 1$ and every Boolean matrix $M \in \{0, 1\}^{N \times N}$,
+> $$\gamma_2(M) \;\le\; \operatorname{spiky}^{\mathbb{R}}(M)^2$$
+> (equivalently, $\operatorname{spiky}^{\mathbb{R}}(M) \ge \sqrt{\gamma_2(M)}$).
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Hambardzumyan–Myasnikov–Riazanov–Shirley–Shraibman ([`arXiv:2602.23503v1`](https://arxiv.org/abs/2602.23503) / `ECCC TR26-030`, $\operatorname{br}^{\mathbb{R}} \le (\operatorname{spiky}^{\mathbb{R}})^{O(\operatorname{spiky}^{\mathbb{R}})}$ and Open Problems 1.5 & 1.11); Hambardzumyan–Hatami–Hatami (`ECCC TR21-066`, $\gamma_2 \le 2^{2\,\operatorname{br}^{\mathbb{R}}}$ and Conjecture III); Beke–Goh–Hatami–Jaffe–Naylor ([`arXiv:2607.14316v3`](https://arxiv.org/abs/2607.14316)) and Carenini ([`arXiv:2609.27951v1`](https://arxiv.org/abs/2609.27951)) on the converse $\operatorname{br}^{\mathbb{R}} \le 2^{O(\gamma_2^4)}$.
+- **Most likely counterexample mechanism**: Exponent $\alpha = 2$ is critical (every $\alpha < 2$ is refuted by the Boolean Cayley determinant family $M_{d, p}$). Any counterexample with $\operatorname{spiky}^{\mathbb{R}}(M) = r$ must satisfy $N > r^4$ and $\sum_{t=1}^r \|S_t\|_\infty > r^2$ — most plausibly via a non-blocky real spiky compression of $M_{d, p}$ beating the subspace-lattice bound $r(d, p)$ by more than $p^{d/4}$, or an alternative subgroup/matroid lattice whose eigenvalues align to exceed $r^2$.

@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **13 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **14 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -486,3 +486,39 @@ Let $n \ge 1$ be an integer and let $N = 2^n$. Index rows and columns by $x, y \
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Alman–Liang ([`arXiv:2502.19580v1`](https://arxiv.org/abs/2502.19580), STOC 2025, `Theorem 1.2` / `Lemma 4.1`, `Theorem 1.4`, `Theorem 1.8`, `Theorem 1.9`); Alman ([`arXiv:2608.06592v1`](https://arxiv.org/abs/2608.06592), $1\%$ $\mathbb{F}_3$-rigidity of $H_n$ at rank $\lfloor \log_2^2 N / 80\rfloor$); Chattopadhyay–Hatami–Lee–Lovett–Tal–Viola ([`arXiv:2609.28839v2`](https://arxiv.org/abs/2609.28839) / `ECCC TR26-208`, bounded-degree $\mathbb{F}_2$-polynomial correlation with $\mathsf{Maj}_\ell^{\oplus k}$); Razborov (1987), Smolensky (1987), Viola (`TR19-175`, `TR20-175`), and `ACW25` (`LIPIcs.ITCS.2025.3`); Alman–Williams ([`arXiv:1611.05558v2`](https://arxiv.org/abs/1611.05558)) and Alman ([`arXiv:2102.11992v1`](https://arxiv.org/abs/2102.11992)) high-rank non-rigidity of $M_n$ at $r = N^{1-\delta}$.
 - **Most likely counterexample mechanism**: Unconditional hypercontractive Krawtchouk analysis already proves $\mathcal{R}_{\widetilde{M}_n}^{\mathbb{F}_2}(r) \ge 4^n(\frac{1}{2} - O(\sqrt{r/n}))$, while shifted Lucas binary-bit polynomials $\binom{d_H(x_{[m]}, y_{[m]}) + c}{2^t} \bmod 2$ achieve margin $\sim 0.476 \frac{\log_2 r}{\log_2\log_2 r}\frac{1}{\sqrt{n}}$ (refuting $\sqrt{\log_2(r+1)/n}$). Any counterexample must therefore construct an algebraic or non-monotone rank-$r$ $\mathbb{F}_2$-decomposition at $r \ge 3$ and $n \ge 5$ (above the $\frac{\log r}{\log\log r}$ Lucas scaling) that concentrates correlation $\Phi_1(u, v) + \Phi_{n-1}(u, v)$ on weight-$1$ / $(n-1)$ Krawtchouk characters beyond $\log_2(r + 1)$ (for instance $\Theta(r^\alpha)$ with $\alpha \in (0, 1/2]$) without triggering higher-weight cancellation, or exploits a symmetric/Reed–Muller low-rank approximation beating $\frac{1}{2}\log_2(r+1)$ at intermediate $r$.
+
+---
+
+### 14. [`magnification-meta-disjoint-3xor-disperser-r1`](conjectures/magnification-meta-disjoint-3xor-disperser-r1/CONJECTURE.md): Zero-Error Dispersion for Disjoint $3$-XOR Linear Families at Linear Stretch and Square-Root Entropy Deficiency
+
+- **Arena**: Hardness Magnification & Meta-Complexity (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: For every integer $N \ge 5$, linear stretch $1 \le m \le \lfloor N / 4 \rfloor$, entropy deficiency $1 \le \Delta \le \lfloor \sqrt{N} \rfloor$, and every subset $S \subseteq \{0, 1\}^N$ of cardinality $|S| \ge 2^{N - \Delta}$, the fraction of disjoint $3$-XOR linear maps $f_A : \{0, 1\}^N \to \{0, 1\}^m$ ($A = (T_1, \dots, T_m) \in \mathcal{T}_{N, m}$) that fail to hit all $2^m$ outputs ($f_A(S) \neq \{0, 1\}^m$) satisfies the exact integer inequality $N(N - 1)(N - 2) \cdot \operatorname{Fail}_{N, m}(S) \le 2 m \, \Delta(\Delta + 1)(\Delta + 2) \cdot |\mathcal{T}_{N, m}|$ (decaying as $O(N^{-1/2})$ at $m = \lfloor N/4 \rfloor, \Delta = \lfloor \sqrt{N} \rfloor$).
+2. **Why it matters**: Granting this bound turns $\mathcal{F}^{\oplus 3}_{N, m}$ into an efficient $(N - \Delta, O(N^{-1/2}), N/m)$-Lipschitz zero-error disperser family in $\mathsf{NC}^0_3$ at linear stretch and $\Delta = \lfloor \sqrt{N} \rfloor$, breaking the constant-deficiency ($\Delta < N/(4m)$) projection barrier of Li–Ren–Zhong (`ECCC TR26-196` / [`arXiv:2609.23228`](https://arxiv.org/abs/2609.23228), `Theorem 3.3`) and upgrading $(1 - 2^{-\sqrt{N}})$-secure demi-bits / sparse-LPN generators directly into $1 - O(N^{-1/2})$ average-case hardness of linear-stretch $\mathsf{NC}^0_{3k'}$-$\mathsf{Avoid}$ (`Theorem 4.1`), high-probability uniform proof complexity generators (`Theorem 4.3`), and linear-stretch $3k'$-$\mathsf{XOR}$-$\mathsf{RemotePoint}$ hardness (`Theorem 6.4`).
+
+#### Exact Formal Statement
+
+Let $N \ge 5$ be an integer, write $[N] := \{0, 1, \dots, N - 1\}$, and let $m, \Delta$ be integers satisfying $1 \le m \le \lfloor N / 4 \rfloor$ and $1 \le \Delta \le \lfloor \sqrt{N} \rfloor$.
+
+1. **Disjoint $3$-XOR Map Family $\mathcal{F}^{\oplus 3}_{N, m}$:**
+   Let $\mathcal{T}_{N, m}$ denote the set of all ordered $m$-tuples $A = (T_1, \dots, T_m)$ of pairwise disjoint $3$-element subsets $T_j \subset [N]$ ($|T_j| = 3$ for each $1 \le j \le m$, and $T_j \cap T_{j'} = \varnothing$ for $j \neq j'$), of exact cardinality
+   $$|\mathcal{T}_{N, m}| \;=\; \frac{N!}{(3!)^m \, (N - 3m)!}.$$
+   Each $A = (T_1, \dots, T_m) \in \mathcal{T}_{N, m}$ defines a linear map $f_A : \{0, 1\}^N \to \{0, 1\}^m$ given coordinatewise for $x = (x_0, \dots, x_{N-1}) \in \{0, 1\}^N$ and $1 \le j \le m$ by
+   $$f_A(x)_j \;:=\; \bigoplus_{i \in T_j} x_i \pmod 2.$$
+   Let $\mathcal{F}^{\oplus 3}_{N, m}$ denote the uniform probability distribution over $\{f_A : A \in \mathcal{T}_{N, m}\}$. Every $f_A$ in the support of $\mathcal{F}^{\oplus 3}_{N, m}$ has exact locality $3$, column weight at most $1$, $\mathbb{F}_2$-rank $m$, and normalized Hamming Lipschitz constant $\alpha_{\mathrm{Lip}} = N / m$, i.e., $\delta(f_A(x_1), f_A(x_2)) \le \frac{N}{m}\,\delta(x_1, x_2)$ for all $x_1, x_2 \in \{0, 1\}^N$, where $\delta(u, v) := \frac{1}{\ell} |\{r : u_r \neq v_r\}|$ on $\{0, 1\}^\ell$ (`ECCC TR26-196` / [`arXiv:2609.23228`](https://arxiv.org/abs/2609.23228), Definitions 3.1 and 6.3).
+
+2. **Zero-Error Disperser Failure Count:**
+   For any subset $S \subseteq \{0, 1\}^N$, define
+   $$\operatorname{Fail}_{N, m}(S) \;:=\; \bigl|\bigl\{A \in \mathcal{T}_{N, m} : f_A(S) \neq \{0, 1\}^m\bigr\}\bigr|,$$
+   where $f_A(S) := \{f_A(x) : x \in S\}$. Note that $f_A(S) = \{0, 1\}^m$ is invariant under permuting the $m$ coordinates $(T_1, \dots, T_m)$, so sampling $A$ uniformly from $\mathcal{T}_{N, m}$ is identical in failure probability to sampling an unordered set of $m$ pairwise disjoint triples uniformly.
+
+> **Conjecture (`magnification-meta-disjoint-3xor-disperser-r1`)**
+>
+> For every integer $N \ge 5$, every integer $m$ satisfying $1 \le m \le \lfloor N / 4 \rfloor$, every integer $\Delta$ satisfying $1 \le \Delta \le \lfloor \sqrt{N} \rfloor$, and every subset $S \subseteq \{0, 1\}^N$ of cardinality $|S| \ge 2^{N - \Delta}$, the disjoint $3$-XOR failure count satisfies the exact integer inequality
+> $$N(N - 1)(N - 2) \cdot \operatorname{Fail}_{N, m}(S) \;\le\; 2 m \, \Delta(\Delta + 1)(\Delta + 2) \cdot |\mathcal{T}_{N, m}|$$
+> (equivalently, $\Pr_{A \sim \mathcal{T}_{N, m}}\!\bigl[f_A(S) \neq \{0, 1\}^m\bigr] \le \dfrac{2 m \binom{\Delta + 2}{3}}{\binom{N}{3}} = \dfrac{2 m \Delta(\Delta + 1)(\Delta + 2)}{N(N - 1)(N - 2)}$).
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Li–Ren–Zhong (`ECCC TR26-196` / [`arXiv:2609.23228v1`](https://arxiv.org/abs/2609.23228), `Thm 3.2–3.3` projections failing at $\Delta \ge N/(4m)$, `Thm 3.5/3.7/3.8` dense/logarithmic hash dispersers failing $\mathsf{NC}^0$ locality and Lipschitzness, and black-box `Thm 4.1/4.3/6.4`); Pajor's lemma (`Paj85`, which fails directly on disjoint $3$-XOR triples); `Bogdanov–Guo` (`TR12-097`) and Level-$k$ Fourier $L_2$ extractors (which achieve $d_{\mathrm{TV}} \to 0$ but leave a $2^m$ Markov union-bound gap against missing a single coset); affine/sumset extractors (`TR26-195`, [`arXiv:2610.02407`](https://arxiv.org/abs/2610.02407), [`arXiv:2611.32086`](https://arxiv.org/abs/2611.32086)) and dense random linear codes (`TR26-284`, [`arXiv:2611.07661`](https://arxiv.org/abs/2611.07661)); and algorithmic $\mathsf{NC}^0$-$\mathsf{Avoid}$ / $k$-$\mathsf{XOR}$-$\mathsf{RemotePoint}$ bounds (`KPI25`, `GLY26`).
+- **Most likely counterexample mechanism**: Unconditional coding bounds already prove the conjecture for $m = 1$ and for **all** affine subspaces $S$ across every $N \ge 5$, while standard Fourier extraction holds for all $S$. Any counterexample must therefore construct an adversarial **non-affine** subset $S \subseteq \{0, 1\}^N$ ($|S| \ge 2^{N - \lfloor \sqrt{N} \rfloor}$) at $m \ge 2$ whose complement $B = \{0, 1\}^N \setminus S$ packs one coset per map from strictly more than $\frac{2 m \Delta(\Delta+1)(\Delta+2)}{N(N-1)(N-2)}$ fraction of $\mathcal{T}_{N, m}$ without containing a large affine subspace, selectively blocking single cosets while keeping $d_{\mathrm{TV}}(f_A(U_S), U_m)$ small.

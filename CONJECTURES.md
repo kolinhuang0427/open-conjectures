@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **14 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **15 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -522,3 +522,48 @@ Let $N \ge 5$ be an integer, write $[N] := \{0, 1, \dots, N - 1\}$, and let $m, 
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Li–Ren–Zhong (`ECCC TR26-196` / [`arXiv:2609.23228v1`](https://arxiv.org/abs/2609.23228), `Thm 3.2–3.3` projections failing at $\Delta \ge N/(4m)$, `Thm 3.5/3.7/3.8` dense/logarithmic hash dispersers failing $\mathsf{NC}^0$ locality and Lipschitzness, and black-box `Thm 4.1/4.3/6.4`); Pajor's lemma (`Paj85`, which fails directly on disjoint $3$-XOR triples); `Bogdanov–Guo` (`TR12-097`) and Level-$k$ Fourier $L_2$ extractors (which achieve $d_{\mathrm{TV}} \to 0$ but leave a $2^m$ Markov union-bound gap against missing a single coset); affine/sumset extractors (`TR26-195`, [`arXiv:2610.02407`](https://arxiv.org/abs/2610.02407), [`arXiv:2611.32086`](https://arxiv.org/abs/2611.32086)) and dense random linear codes (`TR26-284`, [`arXiv:2611.07661`](https://arxiv.org/abs/2611.07661)); and algorithmic $\mathsf{NC}^0$-$\mathsf{Avoid}$ / $k$-$\mathsf{XOR}$-$\mathsf{RemotePoint}$ bounds (`KPI25`, `GLY26`).
 - **Most likely counterexample mechanism**: Unconditional coding bounds already prove the conjecture for $m = 1$ and for **all** affine subspaces $S$ across every $N \ge 5$, while standard Fourier extraction holds for all $S$. Any counterexample must therefore construct an adversarial **non-affine** subset $S \subseteq \{0, 1\}^N$ ($|S| \ge 2^{N - \lfloor \sqrt{N} \rfloor}$) at $m \ge 2$ whose complement $B = \{0, 1\}^N \setminus S$ packs one coset per map from strictly more than $\frac{2 m \Delta(\Delta+1)(\Delta+2)}{N(N-1)(N-2)}$ fraction of $\mathcal{T}_{N, m}$ without containing a large affine subspace, selectively blocking single cosets while keeping $d_{\mathrm{TV}}(f_A(U_S), U_m)$ small.
+
+---
+
+### 15. [`communication-krw-selfnorm-slice-removal-r1`](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md): Self-Normalized Polynomial Fractional Slice-Cover Inequality for $3$-Cylinder Intersections
+
+- **Arena**: Communication Complexity & KRW (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Every nonempty $3$-cylinder intersection $F(x, y, z) = f(x, y)g(x, z)h(y, z)$ of ambient density $\mu = \mathbb{E}_\Omega[F] \in (0, 1]$ admits a pointwise fractional cover by slice functions of density at least $\mu$ whose total normalized weight $\mathrm{cov}_{\mathrm{slice}}(F; \mu)$ is at most $\mu^{1/4}$ (equivalently, every distribution $\mathcal{D}$ on $\operatorname{supp}(F)$ correlates with some $\mu$-dense slice by at least $\mu^{-1/4}$).
+2. **Why it matters**: Granting this self-normalized polynomial slice-removal inequality resolves Kelley–Lyu's `Footnote 11` ([`arXiv:2505.01587v2`](https://arxiv.org/abs/2505.01587)) positively, bypasses Behrend's triangle-removal barrier and single-subcube grid-norm bottlenecks, and upgrades `Theorem 1.3` on the $\mathbb{F}_q^{10}$ inner-product equality predicate $D_q$ from $\Omega((\log N)^{1/2})$ to the asymptotically optimal $\mathrm{BPP}_3^{\mathrm{NOF}}(D_q) \le 5$ versus $\mathrm{NP}_3^{\mathrm{NOF}}(D_q) \ge \frac{1}{20}\log_2 N - 2 = \Omega(\log N)$ separation (matching $\mathrm{D}_3^{\mathrm{NOF}}(D_q) \le \lceil\log_2 q\rceil + 2$ up to a factor of $2$).
+
+#### Exact Formal Statement
+
+Let $X, Y, Z$ be nonempty finite sets and set $\Omega := X \times Y \times Z$. For any function $u : \Omega \to \mathbb{R}$, write $\mathbb{E}_\Omega[u] := \frac{1}{|\Omega|} \sum_{w \in \Omega} u(w)$.
+
+1. **$3$-Cylinder Intersection:**
+   A Boolean function $F : \Omega \to \{0, 1\}$ is a *$3$-cylinder intersection* if there exist Boolean functions $f : X \times Y \to \{0, 1\}$, $g : X \times Z \to \{0, 1\}$, and $h : Y \times Z \to \{0, 1\}$ such that
+   $$F(x, y, z) = f(x, y)\, g(x, z)\, h(y, z) \qquad \forall (x, y, z) \in \Omega.$$
+   Let $\mu(F) := \mathbb{E}_\Omega[F] = \frac{|F^{-1}(1)|}{|\Omega|} \in [0, 1]$ denote its ambient density.
+
+2. **Slice Function ([`arXiv:2505.01587`](https://arxiv.org/abs/2505.01587), Definition 1.1):**
+   A Boolean function $s : \Omega \to \{0, 1\}$ is a *slice function* if there exist subsets $A, B$ in one of the three coordinate partitions such that $s$ takes one of the three factored forms:
+   $$s(x, y, z) = \mathbf{1}_A(x, y)\mathbf{1}_B(z), \qquad s(x, y, z) = \mathbf{1}_A(x, z)\mathbf{1}_B(y), \qquad \text{or} \qquad s(x, y, z) = \mathbf{1}_A(y, z)\mathbf{1}_B(x),$$
+   where $(A, B) \subseteq (X \times Y) \times Z$, $(X \times Z) \times Y$, or $(Y \times Z) \times X$, respectively.
+
+3. **Admissible Fractional Slice-Cover Value $\mathrm{cov}_{\mathrm{slice}}(F; \tau)$:**
+   For any threshold $\tau \in (0, 1]$, let
+   $$\mathcal{S}_\tau(\Omega) := \bigl\{ s : \Omega \to \{0, 1\} \;\big|\; s \text{ is a slice function on } \Omega \text{ and } \mathbb{E}_\Omega[s] \ge \tau \bigr\}.$$
+   Note that $\mathcal{S}_\tau(\Omega)$ is finite and nonempty because the all-ones slice $s^* \equiv 1$ satisfies $\mathbb{E}_\Omega[s^*] = 1 \ge \tau$. Define the *$\tau$-admissible fractional slice-cover value* of $F : \Omega \to \{0, 1\}$ by the linear program
+   $$\mathrm{cov}_{\mathrm{slice}}(F; \tau) := \min\left\{ \sum_{s \in \mathcal{S}_\tau(\Omega)} c_s\, \mathbb{E}_\Omega[s] \;\middle|\; c_s \ge 0 \;\forall s \in \mathcal{S}_\tau(\Omega),\quad \sum_{s \in \mathcal{S}_\tau(\Omega)} c_s\, s(w) \ge F(w) \;\forall w \in \Omega \right\}.$$
+
+4. **Equivalent Dual Evasiveness Formulation:**
+   By strong linear programming duality, $\mathrm{cov}_{\mathrm{slice}}(F; \tau)$ equals
+   $$\max\left\{ \sum_{w \in \Omega} F(w)\, p(w) \;\middle|\; p : \Omega \to \mathbb{R}_{\ge 0},\quad \sum_{w \in \Omega} s(w)\, p(w) \le \mathbb{E}_\Omega[s] \;\forall s \in \mathcal{S}_\tau(\Omega) \right\}.$$
+   Equivalently, $\mathrm{cov}_{\mathrm{slice}}(F; \tau) \le \mu^{1/4}$ holds for a nonempty $F$ ($\mu = \mu(F) > 0$) at $\tau = \mu$ if and only if every probability distribution $\mathcal{D}$ supported on $\operatorname{supp}(F)$ admits at least one slice $s \in \mathcal{S}_\mu(\Omega)$ satisfying
+   $$\mathbb{E}_{w \sim \mathcal{D}}[s(w)] \;\ge\; \mu^{-1/4}\, \mathbb{E}_{w \sim \Omega}[s(w)].$$
+
+> **Conjecture (`communication-krw-selfnorm-slice-removal-r1`).**  
+> For every nonempty finite product set $\Omega = X \times Y \times Z$ and every $3$-cylinder intersection $F : \Omega \to \{0, 1\}$ of density $\mu := \mathbb{E}_\Omega[F] \in (0, 1]$, the self-normalized fractional slice-cover value at threshold $\tau = \mu$ satisfies
+> $$\mathrm{cov}_{\mathrm{slice}}(F;\, \mu) \;\le\; \mu^{1/4}, \qquad \text{equivalently} \qquad \bigl(\mathrm{cov}_{\mathrm{slice}}(F;\, \mu)\bigr)^4 \;\le\; \mu.$$
+> In dual form: for every probability distribution $\mathcal{D}$ supported on $\operatorname{supp}(F)$, there exists a slice function $s$ on $\Omega$ with $\mathbb{E}_\Omega[s] \ge \mu$ such that $\mathbb{E}_{w \sim \mathcal{D}}[s(w)] \ge \mu^{-1/4}\, \mathbb{E}_\Omega[s(w)]$.
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Kelley–Lyu ([`arXiv:2505.01587v2`](https://arxiv.org/abs/2505.01587), FOCS 2025, `Def. 1.1`, `Thm. 1.2`, `Thm. 1.3`, `Footnote 11`, `Lemma 3.2`, `Thm. 4.1`, `Def. 4.2`, `Prop. 4.3`, `Thm. 5.1`, `Thm. 5.2`); Kelley–Lovett–Meka (`[KLM24]`, [`arXiv:2308.12451v2`](https://arxiv.org/abs/2308.12451), STOC 2024, `Lemmas 2.16–2.17`); Wang–Wang–Wu (`ECCC TR26-187`, AG-code $k$-NOF separation); Wang–Wu–Yang (`ECCC TR26-239` / [`arXiv:2609.40273v2`](https://arxiv.org/abs/2609.40273)); Behrend (`1946`) and Fox (`2011`) on triangle removal.
+- **Most likely counterexample mechanism**: Unconditional $1$-cylinder covers already settle all $\mu \ge 0.43165$ (and all instances with $\min(\mathbb{E}[f], \mathbb{E}[g], \mathbb{E}[h]) \le \mu^{1/4}$), while slice covers beat Behrend/Ruzsa–Szemerédi constructions below $\mu^{1/2}$ and $F_{\ne}(m)$ refutes exponent $1/3$ for all $m \ge 9$. Any counterexample must therefore live in the sparse/intermediate regime $\mu < 0.43165$ with $\min(\mathbb{E}[f], \mathbb{E}[g], \mathbb{E}[h]) > \mu^{1/4}$—most plausibly an algebraic, incidence-geometric, or tensor-amplified $3$-cylinder intersection at large $N$ supporting a $(k, d)$-evasive distribution $\mathcal{D}$ with $\mathbb{E}_{\mathcal{D}}[s] < \mu^{-1/4}\,\mathbb{E}_\Omega[s]$ across every slice $s$ of density $\ge \mu$.

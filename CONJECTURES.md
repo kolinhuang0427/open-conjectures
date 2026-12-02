@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **12 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **13 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -454,3 +454,35 @@ be the Boolean-cube vanishing ideal. For any polynomial $P \in \mathbb{Q}[\mathb
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Forbes–Shpilka–Tzameret–Wigderson (`FSTW21`, [`arXiv:1606.05050`](https://arxiv.org/abs/1606.05050) / ToC 2021, `Lem. 5.7`, `Cor. 5.8`, `Cor. 7.3` placeholder-axiom multiples); Alekseev–Filmus–Smirnov–Volkovich (`AFSV16`, [`arXiv:1511.07136`](https://arxiv.org/abs/1511.07136), `thm:read-k-eval-dim`); Behera–Limaye–Ramanathan–Srinivasan (`BLRS25`, [`arXiv:2506.16397v1`](https://arxiv.org/abs/2506.16397), `thm:lbd-roabp`, `thm:roabp-lbd-any-order-positive-char`); Chatterjee–Ghosal–Mukhopadhyay–Sinhababu (`CGMS25`, [`arXiv:2507.09515v2`](https://arxiv.org/abs/2507.09515), `thm:sum-roabp-ips-lb`, `thm:formula-ips-up`); Dawar–Grädel–Kullmann–Pago ([`arXiv:2504.16820v1`](https://arxiv.org/abs/2504.16820) / MFCS 2025, symmetric general-circuit $\mathsf{IPS}_{\mathsf{LIN}}$ refutation); `HLT24` ([`arXiv:2412.20114v1`](https://arxiv.org/abs/2412.20114)) and `EGLT25` ([`arXiv:2506.17210v1`](https://arxiv.org/abs/2506.17210)) on functional lower bound limitations.
 - **Most likely counterexample mechanism**: Because off-cube $I_{\mathbf{x}} \otimes I_{\mathbf{y}}$ cross-terms already beat both the diagonal minimum ($5 < 6$) and the Boolean-projection floor ($2 + 2 = 4 < 5$) via a symmetric 2-orbit rational witness at $m = 2$, an unconstrained high-degree asymmetric off-cube factorization $1 - C_0 = Q \cdot f_{m,\beta}$ with $C_0 \in I_{\mathrm{bool}, m}$ could exploit higher-power $I_{\mathbf{x}} \otimes I_{\mathbf{y}}$ cross-terms at $m \ge 3$ (or $d_H \ge 7$ at $m = 2$, beyond bounded degree-truncated searches) to achieve $\operatorname{rk}_{\mathbf{x}|\mathbf{y}}(C_0) < 2^m$ (or $2^{o(m)}$).
+
+---
+
+### 13. [`rigidity-tensors-distance-logrank-r2`](conjectures/rigidity-tensors-distance-logrank-r2/CONJECTURE.md): Low-Rank Boolean Rigidity of the Hamming-Distance Majority Matrix at Logarithmic Rank
+
+- **Arena**: Matrix Rigidity & Linear Circuits (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: For every integer $n \ge 1$ and every rank bound $r \ge 1$, the Boolean $\mathbb{F}_2^{\mathrm{bool}}$-rigidity (equivalently, standard Hamming-distance $\mathbb{F}_2$-rigidity) of the $2^n \times 2^n$ Hamming-distance Majority matrix $M_n[x, y] = +1$ iff $d_H(x, y) \le n/2$ satisfies $\mathcal{R}_{M_n}^{\mathbb{F}_2^{\mathrm{bool}}}(r) = \mathcal{R}_{\widetilde{M}_n}^{\mathbb{F}_2}(r) \ge 4^n\bigl(\frac{1}{2} - \frac{\log_2(r + 1)}{2\sqrt{n}}\bigr)$.
+2. **Why it matters**: Eliminating the exponential $c^r$ ($n^\varepsilon$) rank penalty of Alman–Liang ([`arXiv:2502.19580v1`](https://arxiv.org/abs/2502.19580), STOC 2025, `Theorem 1.2` & `Theorem 1.4`) down to $\frac{\log_2(r+1)}{2\sqrt{n}}$ gives normalized margin $O(\frac{\log\log n}{\sqrt{n}})$ at $r = \lfloor \log_2 n \rfloor$, beating the $n^{-1/2} \cdot 2^{(\log\log n)^\varepsilon}$ threshold of `Theorem 1.9` and directly triggering Majority hardness amplification (`Theorem 1.8`) to place $\{M_n\}$ outside Razborov's communication polynomial hierarchy $\mathsf{PH}^{\mathrm{cc}}$.
+
+#### Exact Formal Statement
+
+Let $n \ge 1$ be an integer and let $N = 2^n$. Index rows and columns by $x, y \in \{0, 1\}^n$, and let $d_H(x, y) := |\{i \in [n] : x_i \neq y_i\}|$ denote the Hamming distance.
+
+1. **Hamming-distance Majority matrices ([`arXiv:2502.19580v1`](https://arxiv.org/abs/2502.19580), Definitions 3.7 and 3.9):**
+   Define $M_1 := \begin{pmatrix} +1 & -1 \\ -1 & +1 \end{pmatrix} \in \{-1, +1\}^{2 \times 2}$, and let $\operatorname{Maj} : \{-1, +1\}^n \to \{-1, +1\}$ satisfy $\operatorname{Maj}(a_1, \dots, a_n) = +1$ if and only if $\sum_{i=1}^n a_i \ge 0$ (breaking ties to $+1$). The $n$-fold Majority-amplified distance matrix $M_n = M_1^{\circledM n} \in \{-1, +1\}^{2^n \times 2^n}$ is given explicitly by
+   $$M_n[x, y] \;=\; \begin{cases} +1 & \text{if } d_H(x, y) \le \frac{n}{2}, \\ -1 & \text{if } d_H(x, y) > \frac{n}{2}, \end{cases}$$
+   with corresponding $\mathbb{F}_2$-indicator matrix $\widetilde{M}_n \in \mathbb{F}_2^{2^n \times 2^n}$ defined by $\widetilde{M}_n[x, y] := \mathbf{1}[d_H(x, y) \le n/2]$.
+
+2. **Boolean $\mathbb{F}_2^{\mathrm{bool}}$-rigidity and $\mathbb{F}_2$-rigidity ([`arXiv:2502.19580v1`](https://arxiv.org/abs/2502.19580), Definitions 1.1, 3.3, and Remark 3.4):**
+   For $\mathbb{F}_2$, the map $\mathrm{bool}_{\mathbb{F}_2} : \mathbb{F}_2 \to \{-1, +1\}$ sends $\mathrm{bool}_{\mathbb{F}_2}(1) = +1$ and $\mathrm{bool}_{\mathbb{F}_2}(0) = -1$ (applied entrywise). For any matrix $A \in \{-1, +1\}^{N \times N}$ and integer rank $r \ge 0$, its Boolean $\mathbb{F}_2^{\mathrm{bool}}$-rigidity is
+   $$\mathcal{R}_A^{\mathbb{F}_2^{\mathrm{bool}}}(r) \;:=\; \min_{\substack{L \in \mathbb{F}_2^{N \times N} \\ \operatorname{rank}_{\mathbb{F}_2}(L) \le r}} \bigl|\{(x, y) \in [N]^2 : \mathrm{bool}_{\mathbb{F}_2}(L[x, y]) \neq A[x, y]\}\bigr|.$$
+   Because $\mathrm{bool}_{\mathbb{F}_2}$ is a bijection between $\mathbb{F}_2$ and $\{-1, +1\}$ sending $1 \mapsto +1$ and $0 \mapsto -1$, $\mathcal{R}_{M_n}^{\mathbb{F}_2^{\mathrm{bool}}}(r)$ equals the standard Hamming-distance $\mathbb{F}_2$-rigidity $\mathcal{R}_{\widetilde{M}_n}^{\mathbb{F}_2}(r) := \min_{\operatorname{rank}_{\mathbb{F}_2}(L) \le r} \operatorname{wt}_H(\widetilde{M}_n - L)$ identically for every $n \ge 1$ and $r \ge 0$.
+
+> **Conjecture (`rigidity-tensors-distance-logrank-r2`)**
+> For every integer $n \ge 1$ and every rank parameter $r \ge 1$,
+> $$\mathcal{R}_{M_n}^{\mathbb{F}_2^{\mathrm{bool}}}(r) \;=\; \mathcal{R}_{\widetilde{M}_n}^{\mathbb{F}_2}(r) \;\ge\; 4^n \left(\frac{1}{2} - \frac{\log_2(r + 1)}{2\sqrt{n}}\right).$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Alman–Liang ([`arXiv:2502.19580v1`](https://arxiv.org/abs/2502.19580), STOC 2025, `Theorem 1.2` / `Lemma 4.1`, `Theorem 1.4`, `Theorem 1.8`, `Theorem 1.9`); Alman ([`arXiv:2608.06592v1`](https://arxiv.org/abs/2608.06592), $1\%$ $\mathbb{F}_3$-rigidity of $H_n$ at rank $\lfloor \log_2^2 N / 80\rfloor$); Chattopadhyay–Hatami–Lee–Lovett–Tal–Viola ([`arXiv:2609.28839v2`](https://arxiv.org/abs/2609.28839) / `ECCC TR26-208`, bounded-degree $\mathbb{F}_2$-polynomial correlation with $\mathsf{Maj}_\ell^{\oplus k}$); Razborov (1987), Smolensky (1987), Viola (`TR19-175`, `TR20-175`), and `ACW25` (`LIPIcs.ITCS.2025.3`); Alman–Williams ([`arXiv:1611.05558v2`](https://arxiv.org/abs/1611.05558)) and Alman ([`arXiv:2102.11992v1`](https://arxiv.org/abs/2102.11992)) high-rank non-rigidity of $M_n$ at $r = N^{1-\delta}$.
+- **Most likely counterexample mechanism**: Unconditional hypercontractive Krawtchouk analysis already proves $\mathcal{R}_{\widetilde{M}_n}^{\mathbb{F}_2}(r) \ge 4^n(\frac{1}{2} - O(\sqrt{r/n}))$, while shifted Lucas binary-bit polynomials $\binom{d_H(x_{[m]}, y_{[m]}) + c}{2^t} \bmod 2$ achieve margin $\sim 0.476 \frac{\log_2 r}{\log_2\log_2 r}\frac{1}{\sqrt{n}}$ (refuting $\sqrt{\log_2(r+1)/n}$). Any counterexample must therefore construct an algebraic or non-monotone rank-$r$ $\mathbb{F}_2$-decomposition at $r \ge 3$ and $n \ge 5$ (above the $\frac{\log r}{\log\log r}$ Lucas scaling) that concentrates correlation $\Phi_1(u, v) + \Phi_{n-1}(u, v)$ on weight-$1$ / $(n-1)$ Krawtchouk characters beyond $\log_2(r + 1)$ (for instance $\Theta(r^\alpha)$ with $\alpha \in (0, 1/2]$) without triggering higher-weight cancellation, or exploits a symmetric/Reed–Muller low-rank approximation beating $\frac{1}{2}\log_2(r+1)$ at intermediate $r$.

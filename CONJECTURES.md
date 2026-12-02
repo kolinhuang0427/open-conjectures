@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **16 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **17 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -621,4 +621,38 @@ Fix positive integers $k, d \ge 1$. Let $\mathsf{Path}_k$ denote the $k$-edge pa
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Rossman ([`arXiv:2406.16015v1`](https://arxiv.org/abs/2406.16015) / `ECCC TR24-107`, STOC 2024, `Def. 2.6–2.8`, `Def. 7.4`, `Lemma 7.14`, `Theorem 7.25`, `Def. 7.26`, `Def. 7.29`, `Lemma 7.31`, `Lemma 7.33`, `Theorem 7.34`, `Remark 7.35`); Rossman 2025–2026 (`arXiv:2512.01227` with Zhu, `arXiv:2609.01759` with Kardeş, `LIPIcs.CSL.2025.6`, and non-cancelling arithmetic IMM).
 - **Most likely counterexample mechanism**: Unconditional proofs already cover the full depth-$1$ regime ($d = 1$, all $k \ge 1$) and $k \le d + 1$, while $t < 2^{k-1}/k$ and single-exponential $2^{-c 2^k}$ bounds fail already on uniform $\mathsf{AND}_k$ ($k^{-2^{k-1}}$ decay). Any counterexample must therefore live at depth $d \ge 2$ with $k \ge d + 2$—most plausibly an adversarial depth-$2$ or depth-$3$ formula $\mathbf{G} = \bigwedge_{i=1}^m \mathbf{G}_i$ having up to $2^{2^k}$ distinct non-monotone child subfunctions $h_1, \dots, h_s$ of proper supports $\mathsf{Supp}(h_j) \subsetneq [k]$ and exponentially skewed weights $p_1 \gg \dots \gg p_s$, engineered so repeated support cancellations across dyadic scales force concentration below $2^{-2^{3dk}}$.
+
+---
+
+### 17. [`non-relativizing-depth3-logseries-ord0-r1`](conjectures/non-relativizing-depth3-logseries-ord0-r1/CONJECTURE.md): Quadratic-in-Top-Fan-In Logarithmic Power-Series Vanishing Order Bound for Depth-3 Circuits over $\mathbb{C}$
+
+- **Arena**: Non-Relativizing Structural Bridges (`Rung 1`)
+
+#### Summary
+1. **What it conjectures**: Substituting the logarithmic formal power series $P_i(t) := -\ln(1 - it) = \sum_{k=1}^\infty \frac{i^k}{k} t^k \in \mathbb{Q}[[t]]$ ($1 \le i \le n$) into any nonzero complex depth-$3$ arithmetic circuit $f \in \Sigma^{[s]}\Pi^{[d]}\Sigma(\mathbb{C}) \setminus \{0\}$ always yields a nonzero power series $f(P_1(t), \dots, P_n(t))$ whose vanishing order at $t = 0$ is at most $n s^2 d$.
+2. **Why it matters**: It directly yields an explicit $\operatorname{poly}(n, d, s)$-size rational black-box hitting set $\mathcal{H}_{n,d,s}$ of size $n s^2 d^2 + 1$ and a white-box $O(\log S)$-space PIT for $\Sigma\Pi\Sigma^{\mathrm{poly}}(\mathbb{Q})$ (targeting $\mathsf{TP} \notin \Sigma\Pi\Sigma^{\mathrm{poly}}(\mathbb{Q})$ via `ECCC TR26-207` `Corollary 3`), while compiling general circuits via depth-$3$ chasm (`GKKS13` / [`arXiv:1304.5777`](https://arxiv.org/abs/1304.5777)) and Kabanets–Impagliazzo (`KI04` `Theorem 18`) places $\mathsf{VP}^{\mathrm{poly}}$ identity testing in $\mathrm{NTIME}(2^{O(\log^4 N)})$, yielding the non-relativizing separation $\mathsf{NEXP} \not\subseteq \mathsf{P}/\mathrm{poly} \;\lor\; \mathrm{Perm} \notin \mathsf{VP}^{\mathrm{poly}}$ alongside a $\mathsf{DSPACE}(O(m^2))$-explicit multilinear polynomial family beating $2^{O(\sqrt{m})}$-size circuits over $\mathbb{C}$.
+
+#### Exact Formal Statement
+
+Let $n \ge 1$, $d \ge 1$, and $s \ge 1$ be positive integers.
+
+1. **Logarithmic power series ([`arXiv:2609.34436v2`](https://arxiv.org/abs/2609.34436) Appendix & `ECCC TR26-217`):**
+   For each index $i \in \{1, \dots, n\}$, define the formal power series
+   $$P_i(t) \;:=\; -\ln(1 - i t) \;=\; \sum_{k=1}^{\infty} \frac{i^k}{k} t^k \;\in\; \mathbb{Q}[[t]].$$
+   For any formal power series $F(t) = \sum_{k=0}^{\infty} c_k t^k \in \mathbb{C}[[t]]$ that is not identically zero, its *vanishing order at $t = 0$* is
+   $$\operatorname{ord}_0(F) \;:=\; \min\bigl\{k \in \mathbb{Z}_{\ge 0} : c_k \neq 0\bigr\}.$$
+
+2. **Depth-$3$ arithmetic circuits ($\Sigma^{[s]}\Pi^{[d]}\Sigma(\mathbb{C})$):**
+   A polynomial $f \in \mathbb{C}[x_1, \dots, x_n]$ belongs to $\Sigma^{[s]}\Pi^{[d]}\Sigma(\mathbb{C})$ if there exist affine linear forms $\ell_{j,k}(x) = b_{j,k} + \sum_{i=1}^n a_{j,k,i} x_i$ with $b_{j,k}, a_{j,k,i} \in \mathbb{C}$ ($1 \le j \le s$, $1 \le k \le d$) such that
+   $$f(x_1, \dots, x_n) \;=\; \sum_{j=1}^{s} \prod_{k=1}^{d} \ell_{j,k}(x_1, \dots, x_n).$$
+   In particular, $f$ may be non-homogeneous of total degree at most $d$, and allowing constant factors $\ell_{j,k} \equiv 1$ or $\ell_{j,k} \equiv 0$ encompasses all $\Sigma^{[s']}\Pi^{[d']}\Sigma(\mathbb{C})$ circuits with top fan-in $s' \le s$ and formal product degree $d' \le d$. Notice that whenever $f \in \mathbb{C}[x_1, \dots, x_n]$ is nonzero as a formal polynomial, $f(P_1(t), \dots, P_n(t)) \in \mathbb{C}[[t]]$ is also nonzero because $P_1, \dots, P_n$ are algebraically independent over $\mathbb{C}(t)$ ([`arXiv:2609.34436v2`](https://arxiv.org/abs/2609.34436) Lemma 2.4).
+
+> **Conjecture (`non-relativizing-depth3-logseries-ord0-r1`).** *For all positive integers $n \ge 1$, $d \ge 1$, and $s \ge 1$, and every nonzero polynomial $f \in \Sigma^{[s]}\Pi^{[d]}\Sigma(\mathbb{C}) \setminus \{0\}$ in $\mathbb{C}[x_1, \dots, x_n]$,*
+> $$\operatorname{ord}_0\bigl(f(P_1(t), \dots, P_n(t))\bigr) \;\le\; n s^2 d.$$
+
+*(All quantifiers are integer-exact with zero hidden constants. Equivalently, under $(x_i, t) \mapsto (-x_i, -t)$, the exact same inequality holds with $P_i(t)$ replaced by $\ln(1 + i t)$ as in [`arXiv:2609.34436v2`](https://arxiv.org/abs/2609.34436) Theorem 1.1.)*
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Bhardwaj–Lakhani–Mukhopadhyay–Saptharishi–Shastri–Sinhababu ([`arXiv:2609.34436v2`](https://arxiv.org/abs/2609.34436) / `ECCC TR26-217`, proving $\operatorname{ord}_0(f(P)) \le n r^2 + r$ when $\dim \partial^{=*}(f) \le r$ and $\le n s^2 + s$ for homogeneous ncABPs, which blows up to $O(n \cdot 4^d)$ on $\Sigma^{[s]}\Pi^{[d]}\Sigma(\mathbb{C})$); Carmosino–Gupta–Volkovich (`ECCC TR26-207`, `Corollary 3` and `VPSPACE_b^0` completeness); Gupta–Kamath–Kayal–Saptharishi (`GKKS13`, `ECCC TR13-026`) and Tavenas ([`arXiv:1304.5777v2`](https://arxiv.org/abs/1304.5777)); Kabanets–Impagliazzo (`KI04`, `Theorem 18` & `Theorem 31`); classical transcendental zero estimates (`Shi89`, `Nes96`); and 2026 algebraic PIT/debordering works (`ECCC TR26-314`, `TR26-283`, `TR26-245`, [`arXiv:2611.07106v1`](https://arxiv.org/abs/2611.07106), [`arXiv:2504.15143v5`](https://arxiv.org/abs/2504.15143)).
+- **Most likely counterexample mechanism**: Exact sharpness holds at $s = 1$ via $\ell_*^d$ ($\operatorname{ord}_0 = nd$), while certified realizations already refute both $\operatorname{ord}_0 \le nsd$ (e.g., $(3,3,2)$ hitting $19 > 18$) and the projective-dimension bound $nsd + s - 1$ (via Taylor-matrix rank drops at $(2,5,2)$ hitting $22 > 21$ and $(2,6,2)$ hitting $26 > 25$). Any counterexample to $n s^2 d$ must arise at $s \ge 2$ in an over-bound regime $\binom{n+d}{n} > n s^2 d$—most plausibly via multi-term cancellation in $\sum_{j=1}^s \prod_{k=1}^d \ell_{j,k}(P)$ or higher-order Taylor-matrix rank drops and Padé-type algebraic identities in $(P_1, \dots, P_n)$ that amplify $\operatorname{ord}_0$ superlinearly (or even cubically/exponentially) in $s$.
 

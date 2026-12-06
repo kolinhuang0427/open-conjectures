@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **20 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **21 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -807,3 +807,44 @@ where $u, v \in \mathbb{C}^w$ and each matrix $M^{(k)}(x) = A_0^{(k)} + \sum_{i=
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Rung 1 [`non-relativizing-depth3-logseries-ord0-r1`](conjectures/non-relativizing-depth3-logseries-ord0-r1/CONJECTURE.md) (diagonal depth-$3$ $\Sigma^{[s]}\Pi^{[d]}\Sigma(\mathbb{C}) \subsetneq \mathrm{ABP}(n, s, d; \mathbb{C})$); Bhardwaj–Lakhani–Mukhopadhyay–Saptharishi–Shastri–Sinhababu ([`arXiv:2609.34436v2`](https://arxiv.org/abs/2609.34436) / `ECCC TR26-217`, proving $\operatorname{ord}_0(f(P)) \le n r^2 + r$ for $\dim \partial^{=*}(f) \le r$ and $\le n s^2 + s$ / $s - 1 + \binom{s}{2}(n-1)$ for noncommutative ABPs, which fails for commutative ABPs where $\dim \partial^{=*}$ blows up as $2^d$ or $2 \cdot 3^{d-1}$ and $x_i \mapsto P_i(t)$ annihilates commutators); Lu ([`arXiv:2610.37677v1`](https://arxiv.org/abs/2610.37677)) & Raz (`ECCC TR26-359`) on noncommutative ABPs/circuits; Moura (2004); Gabrielov ([`arXiv:math/9702229`](https://arxiv.org/abs/math/9702229)) & Binyamini ([`arXiv:1501.03247`](https://arxiv.org/abs/1501.03247), [`arXiv:2405.16963`](https://arxiv.org/abs/2405.16963)) on exponential/tower-in-$n$ multiplicity bounds; Carmosino–Gupta–Volkovich (`ECCC TR26-207`) & Bisht–Gupta–Nimbhorkar–Volkovich (`ECCC TR24-041`) on space-bounded PIT; Kabanets–Impagliazzo (`KI04`).
 - **Most likely counterexample mechanism**: Exact tightness holds at $w = 1$ ($\operatorname{ord}_0(\ell_*^d) = n d$), while certified witnesses across 10 overconstrained $w \in \{2, 3\}$ regimes refute both $n w d$ and $n w d + w - 1$ (e.g., $\operatorname{ord}_0 = 42 > 31$ at $\mathrm{ABP}(3,2,5)$, $\operatorname{ord}_0 = 50 > 37$ at $\mathrm{ABP}(3,2,6)$, $\operatorname{ord}_0 = 64 > 56$ at $\mathrm{ABP}(6,3,3)$) while staying strictly below $n w^2 d$. Any counterexample must arise at $w \ge 2$ in an over-bound regime $\binom{n+d}{d} > n w^2 d$ via non-abelian matrix-product cancellations, nilpotent/border pencils in $\overline{\mathrm{ABP}(n, w, d)}$, non-transverse excess intersections, or high-order Taylor-matrix syzygies driving $\operatorname{ord}_0$ superlinearly in $d$ or cubically/exponentially in $w$.
+
+---
+
+### 21. [`communication-krw-kparty-slice-removal-r2`](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md): Polynomial-Exponent $k$-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections
+
+- **Arena**: Communication Complexity & KRW (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: For every number of players $k \ge 3$ and every nonempty $k$-cylinder intersection $F(x) = \prod_{i=1}^k C_i(x_{-i}) \subseteq \prod_{i=1}^k X_i$ of ambient density $\mu = \mathbb{E}_\Omega[F] > 0$, the optimal fractional cover cost $\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \mu)$ using $k$-slices $S(x) = A(x_i) B(x_{-i})$ of density $\mathbb{E}_\Omega[S] \ge \mu$ satisfies $\bigl(\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \mu)\bigr)^{\binom{k}{2} + 1} \le \mu$ (equivalently $\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \mu) \le \mu^{1 / (\binom{k}{2} + 1)}$), specializing identically to Rung 1 ([`communication-krw-selfnorm-slice-removal-r1`](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md)) at $k = 3$.
+2. **Why it matters**: Directly answering Kelley–Lyu's open $k \ge 4$ slice-covering question ([`arXiv:2505.01587v2`](https://arxiv.org/abs/2505.01587), `Section 1`) while bypassing both the $k = 3$ regularity cliff ([`arXiv:2609.40273v2`](https://arxiv.org/abs/2609.40273)) and the $2^k$ Babai–Nisan–Szegedy discrepancy wall (`[BNS92]`), pairing this polynomial-exponent transfer with the explicit $\mathbb{F}_{2^n}^\times$ multiplicative-projection predicate $\widetilde{D}_{\mathrm{mult}}^{(k)}$ ($n = 2 \cdot 3^r$) yields optimal fixed-$k$ bounds $\mathrm{NP}_k^{\mathrm{NOF}}(\widetilde{D}_{\mathrm{mult}}^{(k)}) = \Omega(\frac{\log N}{k^2})$ and, at $k(n) := \lfloor \log_2 n \rfloor^{\lfloor \log_2 \log_2 n \rfloor}$, **unconditional separations $\mathsf{TC}^0 \not\subseteq \mathsf{ACC}^0$ (non-uniform $\mathsf{TC}^0$) and $\mathsf{P} \not\subseteq \mathsf{ACC}^0$**.
+
+#### Exact Formal Statement
+
+Let $k \ge 3$ be an integer and let $X_1, \dots, X_k$ be finite nonempty sets with product $\Omega = X_1 \times \dots \times X_k$ endowed with the uniform probability measure $\mathbb{E}_\Omega[g] = \frac{1}{|\Omega|} \sum_{x \in \Omega} g(x)$. For each coordinate $i \in [k] := \{1, \dots, k\}$, write $x_{-i} \in \Omega_{-i} := \prod_{j \neq i} X_j$ for the tuple obtained by omitting coordinate $i$.
+
+1. **$k$-Cylinder Intersection.** A subset $F \subseteq \Omega$ is a *$k$-cylinder intersection* if its indicator factorizes as
+   $$F(x) = \prod_{i=1}^k C_i(x_{-i}) \qquad (x \in \Omega)$$
+   for functions $C_i : \Omega_{-i} \to \{0, 1\}$.
+
+2. **$k$-Slice.** A subset $S \subseteq \Omega$ is a *$k$-slice* (or *$k$-party slice function*) if there exists a coordinate $i \in [k]$ and Boolean functions $A : X_i \to \{0, 1\}$, $B : \Omega_{-i} \to \{0, 1\}$ such that
+   $$S(x) = A(x_i) \cdot B(x_{-i}) \qquad (x \in \Omega).$$
+   Let $\mathcal{S}_k(\Omega)$ denote the set of all $k$-slices on $\Omega$, and for any threshold $\tau \in (0, 1]$ let
+   $$\mathcal{S}_k(\Omega; \tau) := \{ S \in \mathcal{S}_k(\Omega) : \mathbb{E}_\Omega[S] \ge \tau \}.$$
+
+3. **Fractional $k$-Slice Cover Number.** For any nonempty $F \subseteq \Omega$ and $\tau \in (0, \mathbb{E}_\Omega[F]]$, define the *fractional $k$-slice cover number* $\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \tau)$ as the optimal value of the linear program
+   $$\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \tau) := \inf \left\{ \sum_{S \in \mathcal{S}_k(\Omega; \tau)} w_S \, \mathbb{E}_\Omega[S] \;\middle|\; w_S \ge 0,\; \forall x \in F:\; \sum_{S \in \mathcal{S}_k(\Omega; \tau)} w_S S(x) \ge 1 \right\}.$$
+   Since $\Omega \in \mathcal{S}_k(\Omega; \tau)$ covers $F$ with cost $1$, the LP is always feasible and satisfies $\mathbb{E}_\Omega[F] \le \mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \tau) \le 1$. By strong LP duality, $\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \tau)$ equals the maximum dual mass
+   $$\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \tau) = \max \left\{ \sum_{x \in F} p(x) \;\middle|\; p : F \to \mathbb{R}_{\ge 0},\; \forall S \in \mathcal{S}_k(\Omega; \tau):\; \sum_{x \in F} p(x) S(x) \le \mathbb{E}_\Omega[S] \right\}.$$
+
+At $k = 3$, this definition agrees verbatim with the fractional $3$-slice cover number $\mathrm{cov}_{\mathrm{slice}}(F; \tau)$ of the Rung 1 conjecture [`communication-krw-selfnorm-slice-removal-r1`](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) on $3$-party cylinder intersections.
+
+> **Conjecture (Polynomial-Exponent $k$-Party Self-Normalized Fractional Slice Removal).**  
+> For every integer $k \ge 3$, every tuple of finite nonempty sets $(X_1, \dots, X_k)$ with $\Omega = X_1 \times \dots \times X_k$, and every $k$-cylinder intersection $F \subseteq \Omega$ of density $\mu = \mathbb{E}_\Omega[F] > 0$,
+> $$\Big(\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \mu)\Big)^{\binom{k}{2} + 1} \le \mu,$$
+> or equivalently, with $c(k) := \binom{k}{2} + 1$,
+> $$\mathrm{cov}_{\mathrm{slice}}^{(k)}(F; \mu) \le \mu^{1 / (\binom{k}{2} + 1)}.$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Rung 1 [`communication-krw-selfnorm-slice-removal-r1`](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) ($k = 3$, exponent $c(3) = 4$); Kelley–Lyu ([`arXiv:2505.01587v2`](https://arxiv.org/abs/2505.01587), FOCS 2025, `Def. 1.1`, `Thm. 1.2`, `Thm. 1.3`, `Thm. 4.1`, `Prop. 4.3`, and `Sec. 1` *An Open Question for $k$-party NOF*, whose $U(\ell, k)$ sifting stalls at $\ell \approx k$); Kelley–Lovett–Meka (`[KLM24]`, [`arXiv:2308.12451v2`](https://arxiv.org/abs/2308.12451)); Wang–Wang–Wu (`ECCC TR26-187`, explicit AG-code $k$-NOF separation with $2^{O(k)}$ loss); Wang–Wu–Yang ([`arXiv:2609.40273v2`](https://arxiv.org/abs/2609.40273) / `ECCC TR26-239`, $k = 3$ `AB`-regularity blocked at $k \ge 4$); Viola (`ECCC TR26-183`), Derksen–Lee–Viola (`ECCC TR25-022`), and Babai–Nisan–Szegedy (`[BNS92]`).
+- **Most likely counterexample mechanism**: Exact rational LP certifications prove that $c(k) = k$ is **false** for every $k \in \{3, 4, 5, 6\}$ via the rank-2 hyperplane complement $F_{\mathrm{rank2}}^{(k)}(p)$ (e.g., at $k = 4, p = 13$, exact `L = U = 304260/331409` yields $(304260/331409)^4 > 120/169$ with $c_{\mathrm{eff}} = 4.006134 > 4$, peaking at $c_{\mathrm{eff}} = 4.0786$ at $(4, 23)$, $5.0976$ at $(5, 37)$, and $6.1201$ at $(6, 47)$), while $1,081$ exact rational checks stay well below $c(k) = \binom{k}{2} + 1$. Any counterexample must either push the projective-line or multi-hyperplane rank-$r$ construction to larger $(k, p)$ driving $c_{\mathrm{eff}} > \binom{k}{2} + 1$ (e.g., exponential $2^{\Omega(k)}$ growth in the cover exponent as $k \to \infty$), or exhibit an $\mathrm{NP}_k^{\mathrm{NOF}}$ protocol of cost $o(n / k^2)$ for $\widetilde{D}_{\mathrm{mult}}^{(k)}$ (or prove $\mathsf{TC}^0 \subseteq \mathsf{ACC}^0$).
+

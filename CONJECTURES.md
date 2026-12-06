@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **22 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **23 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -888,4 +888,44 @@ be disjoint sets of $kn$ existential Boolean variables and $n$ universal Boolean
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Beyersdorff–Kasche–Spachmann (`ECCC TR26-219`, Sept 28, 2026: states `Lemma 4.6` only for $k$-CNFs with false-for-$\mathsf{PTF}_k$ exponent $n/k^2$, and states the minimax Two-Step-Strategy `Conjecture 5.6` without formulating any single-function $\mathsf{PTF}_k$ parity-covering bound); Beyersdorff–Bonacina–Kasche–Mahajan–Spachmann ([`arXiv:2511.08050v1`](https://arxiv.org/abs/2511.08050) / `SAT 2025`: proves syntactic `Q-SOS` lower bounds on `1-Equality_n` via Q-pseudo-expectations in `Theorem 5.3`, and single-variable $\mathsf{PTF}$ strategy extraction for `Parity_n` in `Theorem 4.3` / `Corollary 4.4`); Beyersdorff–Chew–Mahajan–Shukla (`Inf. Comput.` 2018, $\mathsf{Q}\text{-}\mathsf{PTF}_1 = \mathsf{Q}\text{-}\mathsf{CP}$) and Beyersdorff–Blinkhorn–Hinde (`LMCS` 2019).
 - **Most likely counterexample mechanism**: Unconditional proofs settle $k = 1$, $n = 1$, and all Cartesian product subsets $S_1 \times \dots \times S_n \subseteq B_P$, while exact Z3 optimizations certify global maxima at $(2,2)$ ($9$) and $(3,1)$ ($7$), all $S_k^n$-invariant orbit unions at $(2,3)$ and $(3,2)$, small $S_0$-neighborhoods, and 50 non-product Farkas-certified subsets up to $(4,2)$. Any counterexample must arise for an asymmetric, non-product subset $B_P$ at $k \ge 2, n \ge 2$ (first unconstrained frontier: $(k=2, n=3)$ with $|S_0 \setminus B_P| \ge 3$ or $(k=3, n=2)$ with $|S_0 \setminus B_P| \ge 2$) exploiting cross-block monomials ($u_i x_{i'}^j$, $u_i u_{i'}$, $u_i u_{i'} x_{i''}^j$) to pack more than $(2^k - 1)^n$ points simultaneously across all $2^n - 1$ wrong universal assignments $\beta \neq p(\alpha)$.
+
+---
+
+### 23. [`algebraic-gct-sum-prod-rof-hor-r2`](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md): Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas
+
+- **Arena**: Algebraic Complexity & GCT (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: For every field $\mathbb{F}$, all integers $m, k, n \ge 1$, and every nonzero polynomial $F \in \mathcal{F}_{m, k}(\mathbb{F}, n)$ expressed as a sum of $m$ products of irreducible, $0$-irreducible, $0$-preserved read-once formulas (`ROF`s) where each variable appears in at most $k$ factors per summand, no squarefree monomial $\prod_{r \in I} x_r$ of support size $|I| \ge M(m, k)$ divides $F$, where $M(1, k) := 1$ and $M(m, k) := 3m + 2k - 2$ for $m \ge 2$.
+2. **Why it matters**: Replacing Kaplan–Shpilka's two-summand Hardness-of-Representation lemma (`ECCC TR26-076 Lemma 7.13`, whose unique-factorization factor-matching proof breaks down at $m \ge 3$) with $M^*(m, k) \le 3m + 2k - 2$ immediately triggers `TR26-076 Lemma 9.11` together with Minahan–Volkovich (`ECCC TR16-171` / `TOCT 2018`) and Medini–Shpilka ([`arXiv:2102.05632v2`](https://arxiv.org/abs/2102.05632), `Thm. 1.22`), yielding deterministic polynomial-time blackbox PIT for $\sum_m \prod_k \mathsf{ROF}$ (constant $m, k$) and quasipolynomial-time blackbox PIT ($(nk)^{O(\log n + k(m+k))}$) for its full affine orbit $(\sum_m \prod_k \mathsf{ROF})^{\mathrm{GL}_n^{\mathrm{aff}}(\mathbb{F})}$ over arbitrary fields, advancing deterministic PIT past read-4 formulas (`R4F`).
+
+#### Exact Formal Statement
+
+Let $\mathbb{F}$ be an arbitrary field, and let $n, m, k \in \mathbb{Z}_{\ge 1}$.
+
+1. **Read-Once Formula (`ROF` / `ROP`)** (`ECCC TR26-076 Def. 2.1`): An arithmetic formula over $\mathbb{F}[x_1, \dots, x_n]$ using $\{+, \times\}$ gates and field constants is a *read-once formula* (`ROF`) if each variable $x_r$ ($r \in [n]$) labels at most one leaf. Every polynomial computed by a `ROF` is multilinear (`ROP`). Let $\mathrm{var}(f) \subseteq \{x_1, \dots, x_n\}$ denote the set of variables on which $f$ depends essentially.
+2. **$0$-Irreducible and $0$-Preserved Irreducible `ROF` Factors** (`ECCC TR26-076 Def. 2.27, Claim 2.29, Claim 2.30, Def. 2.31`): An irreducible `ROF` polynomial $f \in \mathbb{F}[x_1, \dots, x_n]$ is **$0$-irreducible** and **$0$-preserved** if and only if:
+   - $f(0) \neq 0$,
+   - $\frac{\partial f}{\partial x_r}(0) \neq 0$ for every $x_r \in \mathrm{var}(f)$, and
+   - the commutator $\Delta_{r,s} f := f \cdot \frac{\partial^2 f}{\partial x_r \partial x_s} - \frac{\partial f}{\partial x_r}\frac{\partial f}{\partial x_s}$ satisfies $\Delta_{r,s} f(0) \neq 0$ for all distinct $x_r, x_s \in \mathrm{var}(f)$.
+   (Equivalently, $f(0) \neq 0$, every $0$-restriction $f|_{J \leftarrow 0}$ remains irreducible whenever nonconstant, and $\mathrm{var}(f|_{J \leftarrow 0}) = \mathrm{var}(f) \setminus J$ for every $J \subseteq [n]$.)
+3. **The Unrestricted Class $\sum_m \prod_k \mathsf{ROF}$ vs. Restricted Class $\mathcal{F}_{m, k}(\mathbb{F}, n)$ (`ECCC TR26-076 Def. 2.2`)**: Let $\sum_m \prod_k \mathsf{ROF}$ denote the unrestricted class of polynomials in $\mathbb{F}[x_1, \dots, x_n]$ expressible as a sum of at most $m$ products $\sum_{i=1}^{m'} c_i \prod_{j=1}^{m_i} f_{i,j}$ ($m' \le m$) of arbitrary `ROF` factors with each variable appearing in at most $k$ factors per summand. A polynomial $F \in \mathbb{F}[x_1, \dots, x_n]$ belongs to the $0$-irreducible, $0$-preserved subclass $\mathcal{F}_{m, k}(\mathbb{F}, n) \subseteq \sum_m \prod_k \mathsf{ROF}$ if
+   $$F(x_1, \dots, x_n) = \sum_{i=1}^{m} c_i \prod_{j=1}^{m_i} f_{i, j}(x_1, \dots, x_n),$$
+   where for every $i \in [m]$:
+   - $c_i \in \mathbb{F}^\times$ and $m_i \in \mathbb{Z}_{\ge 0}$ (with the empty product $m_i = 0$ equal to $1$, explicitly permitting nonzero scalar summands so $\mathcal{F}_{m, k}$ is closed under arbitrary $0$-restrictions $J \leftarrow 0$);
+   - each $f_{i,j}$ is an irreducible, $0$-irreducible, $0$-preserved `ROF` polynomial; and
+   - each variable $x_r$ ($r \in [n]$) appears in $\mathrm{var}(f_{i,j})$ for at most $k$ indices $j \in [m_i]$ (so $k$ bounds the *read count* of each variable per summand $F_i$, not the factor count $m_i$).
+
+   *(Convention remark:* Over fields with $|\mathbb{F}| \ge 3$, any sum of $1 \le m' < m$ valid summands embeds into $\mathcal{F}_{m, k}$ by splitting a nonzero summand across $m - m' + 1$ copies with nonzero scalars summing to $c_1$; over $\mathbb{F}_2$, where $\mathbb{F}_2^\times = \{1\}$, parity prevents padding $1 \in \mathcal{F}_{1, k}(\mathbb{F}_2, n)$ into $\mathcal{F}_{2, k}(\mathbb{F}_2, n)$. Writing $1 \le m' \le m$ summands yields the same $M(m, k)$-hardness bound since $M(m', k) \le M(m, k)$ is monotone in $m$.)*
+4. **$M$-Hardness of Representation (`ECCC TR26-076 Def. 2.37`)**: A nonzero polynomial $F \in \mathbb{F}[x_1, \dots, x_n]$ is **$M$-hard** (for $M \in \mathbb{Z}_{\ge 1}$) if for every subset $I \subseteq [n]$ of size $|I| \ge M$, the squarefree monomial $\prod_{r \in I} x_r$ does not divide $F$ in $\mathbb{F}[x_1, \dots, x_n]$. Let $M^*(m, k) := \sup_{\mathbb{F}, n} \min \{M \in \mathbb{Z}_{\ge 1} : \text{every } 0 \not\equiv F \in \mathcal{F}_{m, k}(\mathbb{F}, n) \text{ is } M\text{-hard}\}$ denote the sharp optimal hardness threshold.
+
+Define the explicit threshold function $M : \mathbb{Z}_{\ge 1} \times \mathbb{Z}_{\ge 1} \to \mathbb{Z}_{\ge 1}$ by
+$$M(1, k) := 1 \quad (k \ge 1), \qquad M(m, k) := 3m + 2k - 2 \quad (m \ge 2,\; k \ge 1).$$
+
+> **Conjecture (`algebraic-gct-sum-prod-rof-hor-r2`).** *For every field $\mathbb{F}$, all integers $m, k, n \in \mathbb{Z}_{\ge 1}$, and every nonzero polynomial $F \in \mathcal{F}_{m, k}(\mathbb{F}, n)$, the polynomial $F$ is $M(m, k)$-hard (equivalently, $M^*(m, k) \le M(m, k)$). Explicitly, for every subset $I \subseteq [n]$ with $|I| \ge M(m, k)$,*
+> $$\prod_{r \in I} x_r \nmid F(x_1, \dots, x_n) \quad \text{in } \mathbb{F}[x_1, \dots, x_n].$$
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Kaplan–Shpilka (`ECCC TR26-076`, May 2026 / `LIPIcs.CCC.2026.25`, `Lemma 7.13` / `Lemma 26`: $(2k+1)$-hardness of representation strictly for $m = 2$, and `Lemma 9.11` affine-orbit PIT lifting); Shpilka–Volkovich (`ECCC TR10-011` `Thm. 8.3` / `Comput. Complex.` 2015 `Thm. 2.41`: $3m$-hardness strictly for $k = 1$); Minahan–Volkovich (`ECCC TR16-171` / `ACM TOCT` 2018: poly-time PIT for $k = 1$); Bisht–Gupta–Volkovich (`ECCC TR23-109` / `LIPIcs.FSTTCS.2023.9`, 2023: poly-time PIT for $\sum_2 \prod \mathsf{ROF}$ and $\sum_3 \mathsf{ROF}^d$, leaving $\sum_m \prod \mathsf{ROF}$ open for $m \ge 3$); Medini–Shpilka ([`arXiv:2102.05632v2`](https://arxiv.org/abs/2102.05632), `Thm. 1.22` / `Cor. 1.23`: $m = 1, k = 1$ affine orbits); Kaplan–Shpilka–Tal ([`arXiv:2611.07106v1`](https://arxiv.org/abs/2611.07106), Nov 2026: sums of $d$-th powers $\sum \alpha_i f_i^d$); Anderson–van Melkebeek–Volkovich (`CC` 2015); Mahajan–Rao–Sreenivasaiah (`TR15-202` / `Algorithmica` 2016); Hu–van Melkebeek–Morgan ([`arXiv:2211.01062`](https://arxiv.org/abs/2211.01062) / `ToC` 2024).
+- **Most likely counterexample mechanism**: Unconditional theorems cover $m = 1$, $k = 1$, $m = 2$, and block-separable constructions ($d \le m - 1$), while Vandermonde witnesses ($k = 1$, $P_{2m-2}$), parity cubes ($m = 2, k = 2^{s-1}$, $P_{2s}$), and cross-coupled tensor witnesses ($(4, 4) \to P_{12}$ and $(8, 8) \to P_{24}$) refute uncoupled $\max(3m, 2k+1)$ and stay below $3m + 2k - 2$, and exact Z3 checks obstruct $(2, 2)$–$(2, 5)$ bipartite matching. Any counterexample must arise at $m \ge 3, k \ge 2$ via a non-tensor algebraic identity in $\mathcal{F}_{m, k}(\mathbb{F}, n)$ realizing $P_{\Omega(mk)}$ (or $(2, k) \to P_{\Omega(k)}$ tensored across $q$ disjoint blocks to yield $P_{\Omega(k \log m)}$), exceeding the additive threshold $3m + 2k - 2$ while potentially obeying an $O(mk)$ bound.
 

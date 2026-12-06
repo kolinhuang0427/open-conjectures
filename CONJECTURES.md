@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **21 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **22 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -847,4 +847,45 @@ At $k = 3$, this definition agrees verbatim with the fractional $3$-slice cover 
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Rung 1 [`communication-krw-selfnorm-slice-removal-r1`](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) ($k = 3$, exponent $c(3) = 4$); Kelley–Lyu ([`arXiv:2505.01587v2`](https://arxiv.org/abs/2505.01587), FOCS 2025, `Def. 1.1`, `Thm. 1.2`, `Thm. 1.3`, `Thm. 4.1`, `Prop. 4.3`, and `Sec. 1` *An Open Question for $k$-party NOF*, whose $U(\ell, k)$ sifting stalls at $\ell \approx k$); Kelley–Lovett–Meka (`[KLM24]`, [`arXiv:2308.12451v2`](https://arxiv.org/abs/2308.12451)); Wang–Wang–Wu (`ECCC TR26-187`, explicit AG-code $k$-NOF separation with $2^{O(k)}$ loss); Wang–Wu–Yang ([`arXiv:2609.40273v2`](https://arxiv.org/abs/2609.40273) / `ECCC TR26-239`, $k = 3$ `AB`-regularity blocked at $k \ge 4$); Viola (`ECCC TR26-183`), Derksen–Lee–Viola (`ECCC TR25-022`), and Babai–Nisan–Szegedy (`[BNS92]`).
 - **Most likely counterexample mechanism**: Exact rational LP certifications prove that $c(k) = k$ is **false** for every $k \in \{3, 4, 5, 6\}$ via the rank-2 hyperplane complement $F_{\mathrm{rank2}}^{(k)}(p)$ (e.g., at $k = 4, p = 13$, exact `L = U = 304260/331409` yields $(304260/331409)^4 > 120/169$ with $c_{\mathrm{eff}} = 4.006134 > 4$, peaking at $c_{\mathrm{eff}} = 4.0786$ at $(4, 23)$, $5.0976$ at $(5, 37)$, and $6.1201$ at $(6, 47)$), while $1,081$ exact rational checks stay well below $c(k) = \binom{k}{2} + 1$. Any counterexample must either push the projective-line or multi-hyperplane rank-$r$ construction to larger $(k, p)$ driving $c_{\mathrm{eff}} > \binom{k}{2} + 1$ (e.g., exponential $2^{\Omega(k)}$ growth in the cover exponent as $k \to \infty$), or exhibit an $\mathrm{NP}_k^{\mathrm{NOF}}$ protocol of cost $o(n / k^2)$ for $\widetilde{D}_{\mathrm{mult}}^{(k)}$ (or prove $\mathsf{TC}^0 \subseteq \mathsf{ACC}^0$).
+
+---
+
+### 22. [`proof-complexity-ptfk-parity-cover-r2`](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md): Sharp Degree-$k$ PTF Parity-Covering Bound for $k$-$\mathsf{Equality}_n$ and Exponential Separation of the Semantic $\mathsf{Q}$-$\mathsf{PTF}_k$ QBF Hierarchy
+
+- **Arena**: Proof Complexity (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: For every integer $k \ge 1$, every integer $n \ge 1$, and every degree-$k$ polynomial threshold function $P \in \mathsf{PTF}_k$ over $kn$ existential variables $X = \{x_i^j\}$ and $n$ universal variables $U = \{u_i\}$, at most $(2^k - 1)^n$ existential assignments $\alpha \in \{0, 1\}^{kn}$ can be uniquely parity-covered by $P$ (meaning $P(\alpha, p(\alpha)) = 1$ and $P(\alpha, \beta) = 0$ for all $\beta \neq p(\alpha)$, where $p(\alpha)_i := \bigoplus_{j=1}^k \alpha(x_i^j)$).
+2. **Why it matters**: Replacing `ECCC TR26-219`'s $k$-CNF parity-covering lemma (`Lemma 4.6`, whose $2^{kn - n/k^2}$ exponent is false for $\mathsf{PTF}_k$ at every $k \ge 6$) with this sharp $(2^k - 1)^n$ bound resolves Beyersdorff–Kasche–Spachmann's `Conjecture 5.6` with exact optimal base $\mathrm{cost}_{\mathsf{PTF}_k}(k\text{-}\mathsf{Equality}_n) \ge (2^k / (2^k - 1))^n$ and unconditionally proves `Corollary 5.7`: exponential proof-size lower bounds for every semantic system $\mathsf{Q}\text{-}\mathsf{PTF}_k$ ($k \ge 1$) and an exponential separation of $\mathsf{Q}\text{-}\mathsf{PTF}_{k+1}$ ($O_k(n)$ lines, $\Theta_k(n^2)$ syntactic monomials) from both $\mathsf{Q}\text{-}\mathsf{PTF}_k$ and $\mathsf{Q}\text{-}k\text{-}\mathsf{DNF}$ strictly above semantic QBF cutting planes ($\mathsf{Q}\text{-}\mathsf{CP} = \mathsf{Q}\text{-}\mathsf{PTF}_1$).
+
+#### Exact Formal Statement
+
+Let $k \ge 1$ and $n \ge 1$ be integers. Let
+$$X := \bigl\{ x_i^j \;\big|\; i \in [n],\; j \in [k] \bigr\} \qquad\text{and}\qquad U := \bigl\{ u_i \;\big|\; i \in [n] \bigr\}$$
+be disjoint sets of $kn$ existential Boolean variables and $n$ universal Boolean variables, respectively (where $[m] := \{1, \dots, m\}$).
+
+1. **Blockwise Parity Winning Strategy ($k\text{-}\mathsf{Equality}_n$, `ECCC TR26-219`, `Definition 4.2` & `Lemma 4.6`):**
+   Define the parity map $p : \{0, 1\}^{kn} \to \{0, 1\}^n$ blockwise for each $\alpha \in \{0, 1\}^{kn}$ and $i \in [n]$ by
+   $$p(\alpha)_i := \bigoplus_{j=1}^{k} \alpha(x_i^j) = \left(\sum_{j=1}^k \alpha(x_i^j)\right) \bmod 2 \;\in\; \{0, 1\}.$$
+   This $p$ is the unique universal winning strategy for the quantified Boolean formula $k\text{-}\mathsf{Equality}_n$ (`ECCC TR26-219`, `Definition 4.2`).
+
+2. **Degree-$k$ Polynomial Threshold Functions ($\mathsf{PTF}_k$, `ECCC TR26-219`, `Definition 5.1` & `Remark 5.2`):**
+   A Boolean function $P : \{0, 1\}^{kn + n} \to \{0, 1\}$ over $(X, U)$ belongs to $\mathsf{PTF}_k$ if there exists a multilinear integer-coefficient polynomial $p_P \in \mathbb{Z}[X, U]$ of total degree at most $k$ such that for every $(\alpha, \beta) \in \{0, 1\}^{kn} \times \{0, 1\}^n$,
+   $$P(\alpha, \beta) = 1 \iff p_P(\alpha, \beta) \ge 0 \qquad\bigl(\text{equivalently, } P(\alpha, \beta) = 0 \iff p_P(\alpha, \beta) \le -1\bigr).$$
+   *(Finite-cube equivalence to real strict separation: Because $\{0, 1\}^{kn+n}$ is finite, any real polynomial $q \in \mathbb{R}[X, U]$ of total degree $\le k$ separating $P^{-1}(1)$ via $q \ge 0$ from $P^{-1}(0)$ via $q < 0$ can be multilinearized via $v^2 = v$, and—putting $p_P \equiv 1$ when $P \equiv 1$, and otherwise—shifted by $\frac{1}{2}\min_{\sigma \in P^{-1}(0)} (-q(\sigma)) > 0$, approximated in $\mathbb{Q}[X, U]$ within $\frac{1}{4}\min_{\sigma \in P^{-1}(0)} (-q(\sigma))$ across all $2^{kn+n}$ inputs, and cleared of denominators to obtain $p_P \in \mathbb{Z}[X, U]$ of degree $\le k$ with $p_P \ge 1$ on $P^{-1}(1)$ and $p_P \le -1$ on $P^{-1}(0)$.)*
+
+3. **Uniquely Parity-Covered Set ($B_P$, `ECCC TR26-219`, `Lemma 4.6` analogue):**
+   For any $P \in \mathsf{PTF}_k$ over $(X, U)$, define its uniquely parity-covered existential subset $B_P \subseteq \{0, 1\}^{kn}$ by
+   $$B_P := \Bigl\{\, \alpha \in \{0, 1\}^{kn} \;\Big|\; P\bigl(\alpha, p(\alpha)\bigr) = 1 \;\;\text{and}\;\; \forall \beta \in \{0, 1\}^n \setminus \{p(\alpha)\},\; P(\alpha, \beta) = 0 \,\Bigr\}.$$
+
+> **Conjecture (`proof-complexity-ptfk-parity-cover-r2`)**
+>
+> For every integer $k \ge 1$, every integer $n \ge 1$, and every degree-$k$ polynomial threshold function $P \in \mathsf{PTF}_k$ over the $(kn + n)$ Boolean variables $(X, U)$, the uniquely parity-covered subset $B_P \subseteq \{0, 1\}^{kn}$ satisfies the exact integer bound
+> $$|B_P| \;\le\; \bigl(2^k - 1\bigr)^n.$$
+
+*(Every quantifier is finite and exact over $\mathbb{Z}$, with zero hidden constants or asymptotic notation. At every pair $(k, n) \in \mathbb{Z}_{\ge 1}^2$, the bound is matched with exact equality $|B_{P_{\mathrm{blk}}^{(k,n)}}| = (2^k - 1)^n$ by the Boolean threshold function $P_{\mathrm{blk}}^{(k,n)} := \mathbf{1}\bigl[p_{\mathrm{blk}}^{(k,n)} \ge 0\bigr] \in \mathsf{PTF}_k$ of an explicit Möbius-cancelled blockwise polynomial $p_{\mathrm{blk}}^{(k,n)} \in \mathbb{Z}[X, U]$.)*
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Beyersdorff–Kasche–Spachmann (`ECCC TR26-219`, Sept 28, 2026: states `Lemma 4.6` only for $k$-CNFs with false-for-$\mathsf{PTF}_k$ exponent $n/k^2$, and states the minimax Two-Step-Strategy `Conjecture 5.6` without formulating any single-function $\mathsf{PTF}_k$ parity-covering bound); Beyersdorff–Bonacina–Kasche–Mahajan–Spachmann ([`arXiv:2511.08050v1`](https://arxiv.org/abs/2511.08050) / `SAT 2025`: proves syntactic `Q-SOS` lower bounds on `1-Equality_n` via Q-pseudo-expectations in `Theorem 5.3`, and single-variable $\mathsf{PTF}$ strategy extraction for `Parity_n` in `Theorem 4.3` / `Corollary 4.4`); Beyersdorff–Chew–Mahajan–Shukla (`Inf. Comput.` 2018, $\mathsf{Q}\text{-}\mathsf{PTF}_1 = \mathsf{Q}\text{-}\mathsf{CP}$) and Beyersdorff–Blinkhorn–Hinde (`LMCS` 2019).
+- **Most likely counterexample mechanism**: Unconditional proofs settle $k = 1$, $n = 1$, and all Cartesian product subsets $S_1 \times \dots \times S_n \subseteq B_P$, while exact Z3 optimizations certify global maxima at $(2,2)$ ($9$) and $(3,1)$ ($7$), all $S_k^n$-invariant orbit unions at $(2,3)$ and $(3,2)$, small $S_0$-neighborhoods, and 50 non-product Farkas-certified subsets up to $(4,2)$. Any counterexample must arise for an asymmetric, non-product subset $B_P$ at $k \ge 2, n \ge 2$ (first unconstrained frontier: $(k=2, n=3)$ with $|S_0 \setminus B_P| \ge 3$ or $(k=3, n=2)$ with $|S_0 \setminus B_P| \ge 2$) exploiting cross-block monomials ($u_i x_{i'}^j$, $u_i u_{i'}$, $u_i u_{i'} x_{i''}^j$) to pack more than $(2^k - 1)^n$ points simultaneously across all $2^n - 1$ wrong universal assignments $\beta \neq p(\alpha)$.
 

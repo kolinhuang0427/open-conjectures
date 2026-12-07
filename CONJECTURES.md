@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **23 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **24 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -928,4 +928,43 @@ $$M(1, k) := 1 \quad (k \ge 1), \qquad M(m, k) := 3m + 2k - 2 \quad (m \ge 2,\; 
 #### Closest Published Relatives & Main Ways It Could Fail
 - **Closest relatives**: Kaplan–Shpilka (`ECCC TR26-076`, May 2026 / `LIPIcs.CCC.2026.25`, `Lemma 7.13` / `Lemma 26`: $(2k+1)$-hardness of representation strictly for $m = 2$, and `Lemma 9.11` affine-orbit PIT lifting); Shpilka–Volkovich (`ECCC TR10-011` `Thm. 8.3` / `Comput. Complex.` 2015 `Thm. 2.41`: $3m$-hardness strictly for $k = 1$); Minahan–Volkovich (`ECCC TR16-171` / `ACM TOCT` 2018: poly-time PIT for $k = 1$); Bisht–Gupta–Volkovich (`ECCC TR23-109` / `LIPIcs.FSTTCS.2023.9`, 2023: poly-time PIT for $\sum_2 \prod \mathsf{ROF}$ and $\sum_3 \mathsf{ROF}^d$, leaving $\sum_m \prod \mathsf{ROF}$ open for $m \ge 3$); Medini–Shpilka ([`arXiv:2102.05632v2`](https://arxiv.org/abs/2102.05632), `Thm. 1.22` / `Cor. 1.23`: $m = 1, k = 1$ affine orbits); Kaplan–Shpilka–Tal ([`arXiv:2611.07106v1`](https://arxiv.org/abs/2611.07106), Nov 2026: sums of $d$-th powers $\sum \alpha_i f_i^d$); Anderson–van Melkebeek–Volkovich (`CC` 2015); Mahajan–Rao–Sreenivasaiah (`TR15-202` / `Algorithmica` 2016); Hu–van Melkebeek–Morgan ([`arXiv:2211.01062`](https://arxiv.org/abs/2211.01062) / `ToC` 2024).
 - **Most likely counterexample mechanism**: Unconditional theorems cover $m = 1$, $k = 1$, $m = 2$, and block-separable constructions ($d \le m - 1$), while Vandermonde witnesses ($k = 1$, $P_{2m-2}$), parity cubes ($m = 2, k = 2^{s-1}$, $P_{2s}$), and cross-coupled tensor witnesses ($(4, 4) \to P_{12}$ and $(8, 8) \to P_{24}$) refute uncoupled $\max(3m, 2k+1)$ and stay below $3m + 2k - 2$, and exact Z3 checks obstruct $(2, 2)$–$(2, 5)$ bipartite matching. Any counterexample must arise at $m \ge 3, k \ge 2$ via a non-tensor algebraic identity in $\mathcal{F}_{m, k}(\mathbb{F}, n)$ realizing $P_{\Omega(mk)}$ (or $(2, k) \to P_{\Omega(k)}$ tensored across $q$ disjoint blocks to yield $P_{\Omega(k \log m)}$), exceeding the additive threshold $3m + 2k - 2$ while potentially obeying an $O(mk)$ bound.
+
+---
+
+### 24. [`algorithmic-method-f4-lattice-nuc-r2`](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md): Mod-2 Eisenstein Lattice Nuclear-Norm Lower Bound for $\mathbb{F}_4$ Kronecker Powers
+
+- **Arena**: Algorithmic Method & Circuit Lower Bounds (`Rung 2`)
+
+#### Summary
+1. **What it conjectures**: For every integer $k \ge 1$, every $2^k \times 2^k$ matrix $\widetilde{M}$ over the Eisenstein integers $\mathbb{Z}[\omega]$ ($\omega = e^{2\pi i/3}$) congruent modulo $2\mathbb{Z}[\omega]$ to the Kronecker inner-product matrix $\widetilde{W}_k = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & \omega \end{smallmatrix}\bigr)^{\otimes k}$ has nuclear (Schatten-$1$) norm $\|\widetilde{M}\|_* \ge 2^{\frac{11}{10}k}$.
+2. **Why it matters**: Every depth-2 $\mathbb{F}_4$-linear decomposition $D$ of $W_k = \widetilde{W}_k \bmod 2\mathbb{Z}[\omega]$ lifts via the canonical section $\sigma : \mathbb{F}_4 \to \{0, 1, \omega, \omega^2\}$ to a congruent Eisenstein matrix with $\|\widetilde{M}\|_* \le \mathrm{cost}_{\mathbb{F}_4}(D) \le \mathrm{size}(D)$, so this elementary characteristic-$0$ bound unconditionally proves $\mathrm{cost}_{\mathbb{F}_4}(W_k) \ge 2^{\frac{11}{10}k}$, $\mathrm{cost}_{\mathbb{F}_2}(B'_k) \ge \frac{1}{4} 2^{\frac{11}{10}k}$, and **Threshold Razborov–Smolensky** ($\mathsf{MOD}_3 \circ \mathsf{AND}_2[n] \not\subseteq \mathsf{CC}^0[2] \circ \mathsf{THR}[2^{o(n)}]$, arbitrary real weights, size $\ge 2^{n/20 - O(\log n)}$) while eliminating reliance on Tomar's (`arXiv:2612.00720v3`) conjectural asymptotic-spectrum Hypothesis F.
+
+#### Exact Formal Statement
+
+1. **Eisenstein integers and $\mathbb{F}_4$ quotient:**
+   Let $\omega := e^{2\pi i / 3} = -\frac{1}{2} + i \frac{\sqrt{3}}{2} \in \mathbb{C}$, so $\omega^2 + \omega + 1 = 0$, and let $\mathbb{Z}[\omega] := \{a + b\omega : a, b \in \mathbb{Z}\}$ be the ring of Eisenstein integers. Because $2$ is inert in $\mathbb{Z}[\omega]$ and $\omega^2 + \omega + 1 \equiv 0 \pmod{2\mathbb{Z}[\omega]}$, the canonical projection
+   $$\pi : \mathbb{Z}[\omega] \longrightarrow \mathbb{Z}[\omega] / 2\mathbb{Z}[\omega] \cong \mathbb{F}_4$$
+   is a surjective ring homomorphism identifying $\{0, 1, \omega, \omega^2\} \subset \mathbb{Z}[\omega]$ bijectively with $\mathbb{F}_4 = \{0, 1, \alpha, \alpha^2\}$ ($\alpha^2 + \alpha + 1 = 0$). Let $\sigma : \mathbb{F}_4 \to \{0, 1, \omega, \omega^2\} \subset \mathbb{Z}[\omega]$ denote the canonical section ($\sigma(0) = 0$, $\sigma(1) = 1$, $\sigma(\alpha) = \omega$, $\sigma(\alpha^2) = \omega^2$).
+
+2. **Lifted Kronecker inner-product matrix:**
+   For each integer $k \ge 1$ and $N := 2^k$, define
+   $$\widetilde{W}_k := \begin{pmatrix} 1 & 1 \\ 1 & \omega \end{pmatrix}^{\otimes k} \in \mathbb{Z}[\omega]^{N \times N}, \qquad W_k := \pi(\widetilde{W}_k) = \begin{pmatrix} 1 & 1 \\ 1 & \alpha \end{pmatrix}^{\otimes k} \in \mathbb{F}_4^{N \times N}.$$
+   Indexing rows and columns by $x, y \in \{0, 1\}^k$, we have $(\widetilde{W}_k)_{x,y} = \omega^{\langle x, y \rangle}$ where $\langle x, y \rangle = \sum_{j=1}^k x_j y_j$.
+
+3. **Mod-$2$ lattice nuclear norm:**
+   For any complex matrix $M \in \mathbb{C}^{N \times N}$ with singular values $\sigma_1(M) \ge \dots \ge \sigma_N(M) \ge 0$, let $\|M\|_* := \sum_{j=1}^N \sigma_j(M)$ denote its nuclear (Schatten-$1$) norm. Define the **mod-$2$ lattice nuclear norm** of $W_k$ by
+   $$N_{\mathrm{lift}}(W_k) := \min \Bigl\{ \|\widetilde{M}\|_* \;:\; \widetilde{M} \in \mathbb{Z}[\omega]^{N \times N},\;\; \widetilde{M} \equiv \widetilde{W}_k \pmod{2\mathbb{Z}[\omega]} \Bigr\}.$$
+   *(Finite computability: Since $\|\widetilde{M}\|_F \le \|\widetilde{M}\|_*$ and $\mathbb{Z}[\omega]$ is discrete, for any finite bound $B$ there are only finitely many matrices $\widetilde{M} \equiv \widetilde{W}_k \pmod{2\mathbb{Z}[\omega]}$ with $\|\widetilde{M}\|_* \le B$. Thus the minimum is always attained, and deciding $N_{\mathrm{lift}}(W_k) < B$ at any fixed $k$ is a finite search over bounded Eisenstein integer matrices.)*
+
+> **Conjecture (`algorithmic-method-f4-lattice-nuc-r2`)**
+>
+> For every integer $k \ge 1$,
+> $$N_{\mathrm{lift}}(W_k) \;\ge\; 2^{\frac{11}{10} k}.$$
+> Equivalently, every matrix $\widetilde{M} \in \mathbb{Z}[\omega]^{2^k \times 2^k}$ congruent to $\widetilde{W}_k$ modulo $2\mathbb{Z}[\omega]$ has nuclear norm $\|\widetilde{M}\|_* \ge 2^{\frac{11}{10} k}$.
+
+*(Calibration remark: $N_{\mathrm{lift}}(W_1) = \sqrt{6} < 2\sqrt{2} = \mathrm{cost}_{\mathbb{F}_4}(W_1)$, $N_{\mathrm{lift}}(W_2) = 6 < 3 + 2\sqrt{6} = \mathrm{cost}_{\mathbb{F}_4}(W_2)$, and $N_{\mathrm{lift}}(W_k) \le (\sqrt{6})^k \approx 2^{1.29248 k}$, while an exact determinant-Frobenius KKT proof settles $N_{\mathrm{lift}}(W_k) > 2^{\frac{11}{10}k}$ unconditionally for $k = 1, \dots, 9$. The conservative exponent $11/10$ leaves a `0.192` margin below $(\sqrt{6})^k$ and a `0.107` margin below $\frac{1+\sqrt{2}}{2} \approx 1.2071$, calibrated against Alman–Guan–Padaki's mod-$3$ Sylvester–Hadamard submultiplicativity where $N_{\mathrm{lift}}^{\mathbb{Z}/3}(H_4) \le 52 < 64$ and $N_{\mathrm{lift}}^{\mathbb{Z}/3}(H_6) \le 344 < 512$.)*
+
+#### Closest Published Relatives & Main Ways It Could Fail
+- **Closest relatives**: Tomar ([`arXiv:2612.00720v3`](https://arxiv.org/abs/2612.00720), Dec 2026: reduces $\mathsf{MOD}_3 \circ \mathsf{AND}_2 \not\subseteq \mathsf{CC}^0[2] \circ \mathsf{THR}[2^{o(n)}]$ to $\mathrm{cost}_{\mathbb{F}_4}(W_k) \ge 2^{(1+\delta)k}$ assuming Hypothesis F, with no characteristic-$0$ congruence lift); Ye ([`arXiv:2612.05835v1`](https://arxiv.org/abs/2612.05835), Dec 2026, `Prop. 10.9` & `Question 10.16`: bounds $\|\mathcal{M}\|_*$ only for bounded-coefficient $\mathbb{C}$-circuits); Alman–Guan–Padaki ([`arXiv:2211.05217`](https://arxiv.org/abs/2211.05217), SODA 2023, `Thm. 1.5`: depth-2 upper bounds $O(2^{1.4458 k})$ over $\mathbb{F}_4$); OpenAI (`2026`, *Euclidean geometry in the asymptotic spectrum of tensors*: Hypothesis F); Alman ([`arXiv:2102.11992`](https://arxiv.org/abs/2102.11992)); Forster (`2002`), Linial–Shraibman (`2009`), Pudlák (`2000`), and Lokam (`2009`).
+- **Most likely counterexample mechanism**: Unconditional proofs settle $k = 1, \dots, 9$ (via Vandermonde–KKT determinant-Frobenius bounds), exact $N_{\mathrm{lift}}(W_1) = \sqrt{6}$ and $N_{\mathrm{lift}}(W_2) = 6$, and random-matrix $\Omega(N^{3/2})$ separation, while exact $\mathbb{Z}[\omega]$ Sturm root isolation and rational $LDL^*$ dual certificates (up to $64 \times 64$ at $k = 6$) confirm $M_1^{\otimes k} = (\sqrt{6})^k$ and rule out low-degree binomial $L + S$ attacks through $k = 12$. Any counterexample must arise at $k \ge 10$ ($N \ge 1024$) via an unexpected multi-coordinate cancellation inside the coset $\widetilde{W}_k + 2\mathbb{Z}[\omega]^{2^k \times 2^k}$ (analogous to `AGP23`'s non-multiplicative $\mathbb{F}_4$ decompositions or $H_k \bmod 3$ submultiplicativity) driving $\|\widetilde{M}\|_* < 2^{\frac{11}{10}k}$ while keeping $\det(\widetilde{M}) \not\equiv 0 \pmod{2\mathbb{Z}[\omega]}$ and $|\widetilde{M}_{x,y}| \ge 1$.
 

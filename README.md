@@ -4,7 +4,7 @@ A curated collection of precise, falsifiable open mathematical conjectures in co
 
 > **Note:** Every statement in this repository is an **unproved conjecture** and has not undergone external peer review. Each entry includes exact formal definitions, boundary calibrations (nearest known true and false regimes), and open questions.
 
-See [`CONJECTURES.md`](CONJECTURES.md) for all **28 open conjectures** in a single document, or browse individual statements below. Conjecture `#25` marks the repository's first **Rung 3** entry, completing the three-rung non-relativizing logarithmic power-series chain (`#17` Rung 1 $\to$ `#20` Rung 2 $\to$ `#25` Rung 3), and `#28` extends that Rung 3 framework into every positive characteristic $p \ge 2$.
+See [`CONJECTURES.md`](CONJECTURES.md) for all **29 open conjectures** in a single document, or browse individual statements below. Conjecture `#25` marks the repository's first **Rung 3** entry, completing the three-rung non-relativizing logarithmic power-series chain (`#17` Rung 1 $\to$ `#20` Rung 2 $\to$ `#25` Rung 3), and `#28` extends that Rung 3 framework into every positive characteristic $p \ge 2$.
 
 ## Conjectures
 
@@ -38,3 +38,4 @@ See [`CONJECTURES.md`](CONJECTURES.md) for all **28 open conjectures** in a sing
 | 26 | [`rigidity-tensors-f4-depthd-schatten-r2`](conjectures/rigidity-tensors-f4-depthd-schatten-r2/CONJECTURE.md) | Mod-2 Eisenstein Lattice Schatten-$(2/d)$ Quasi-Norm Lower Bound for $\mathbb{F}_4$ Kronecker Powers | Matrix Rigidity & Linear Circuits | Rung 2 |
 | 27 | [`non-relativizing-maj-torus-sym-r2`](conjectures/non-relativizing-maj-torus-sym-r2/CONJECTURE.md) | Asymmetric-to-Symmetric Torus Approximation Stability for Majority | Non-Relativizing Structural Bridges | Rung 2 |
 | 28 | [`non-relativizing-vp-charp-shift-ord0-r3`](conjectures/non-relativizing-vp-charp-shift-ord0-r3/CONJECTURE.md) | Characteristic-$p$ Multiplicative-Shift Power-Series Vanishing Order Bound for Commutative Arithmetic Circuits | Non-Relativizing Structural Bridges | Rung 3 |
+| 29 | [`magnification-meta-distinct-3xor-disperser-r2`](conjectures/magnification-meta-distinct-3xor-disperser-r2/CONJECTURE.md) | Zero-Error Dispersion for Distinct Overlapping $3$-XOR Linear Families up to Stretch $N/2$ and Deficiency $\Theta(N^{2/3})$ | Hardness Magnification & Meta-Complexity | Rung 2 |

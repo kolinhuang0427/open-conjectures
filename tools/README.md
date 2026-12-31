@@ -15,3 +15,8 @@ formulations separately. Snapshots are local, keyed by filename. Use a distinct
 name for each URL and version, and record the exact source, UTC time, search
 limits and mathematical differences in the candidate folder. A cached response
 can be older than its retrieval date. Check the dates in the response itself.
+
+Regenerate the three Markdown views with `.venv/bin/python tools/index.py`.
+Use `.venv/bin/python tools/index.py --check` to detect stale views, missing
+publications, conflicting numbers or unknown links. A draft supersedes its
+pitch for display. A promoted entry supersedes the archived draft.

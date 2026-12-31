@@ -5,14 +5,14 @@
 
 Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases. The redteaming stage includes queued reviews. An opening attack alone gives no verdict.
 
-**1** checking · **1** pitched · **25** promoted · **4** redteaming · **1** rejected · **7** settled-elsewhere
+**1** checking · **2** pitched · **25** promoted · **4** redteaming · **1** rejected · **7** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
 | algebraic-gct | 3 | 2 | 1 | 4 | 0 | 0 |
 | algorithmic-method | 5 | 1 | 3 | 3 | 0 | 0 |
 | communication-krw | 5 | 1 | 3 | 3 | 0 | 0 |
-| magnification-meta | 3 | 0 | 1 | 2 | 0 | 0 |
+| magnification-meta | 3 | 1 | 1 | 3 | 0 | 0 |
 | non-relativizing | 7 | 1 | 2 | 3 | 3 | 0 |
 | proof-complexity | 5 | 1 | 4 | 2 | 0 | 0 |
 | rigidity-tensors | 4 | 1 | 2 | 3 | 0 | 0 |
@@ -23,6 +23,7 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 - checking · R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) · scout_deborder · [triage](drafts/algebraic-gct-rof-distinct-factors-r2/notes/triage.md)
 - redteaming · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator · [check](drafts/algorithmic-method-monomial-fourier-r2/CHECK.md) · [Gate 2](watch/GATE2-monomial-fourier.md) · [opening attack](drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.md)
 - redteaming · R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) · coordinator · [check](drafts/communication-krw-bipartition-cover-r2/CHECK.md) · [Gate 2](watch/GATE2-bipartition-cover.md)
+- pitched · R2 · [Fifth-root control of outgoing wires on a low-complexity face](drafts/magnification-meta-threshold-load-r2/PITCH.md) · scout_magnification · [triage](drafts/magnification-meta-threshold-load-r2/notes/triage.md)
 - pitched · R2 · [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) · scout_structural · [triage](drafts/non-relativizing-border-determinant-logjets-r2/notes/triage.md)
 - redteaming · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof · [check](drafts/proof-complexity-parity-argmax-r2/CHECK.md) · [Gate 2](watch/GATE2-parity-argmax.md) · [opening attack](drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py)
 
@@ -43,5 +44,5 @@ None recorded.
 
 ## Capacity
 
-The queue has 1 screened pitch awaiting drafting. The charter targets 20–50.
+The queue has 2 screened pitches awaiting drafting. The charter targets 20–50.
 The approved GPT run uses up to three workers in waves. Gemini quota readings are unavailable.

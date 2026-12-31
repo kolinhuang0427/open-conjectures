@@ -42,6 +42,7 @@ Connect the restricted constructions to a magnification theorem with all size an
 - R1 · #14 [Zero-Error Dispersion for Disjoint 3-XOR Linear Families at Linear Stretch and Square-Root Entropy Deficiency](conjectures/magnification-meta-disjoint-3xor-disperser-r1/CONJECTURE.md) (promoted) · Related [#8](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md)
 - R2 · #8 [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) (settled-elsewhere)
 - R2 · #29 [Zero-Error Dispersion for Distinct Overlapping 3-XOR Linear Families up to Stretch N/2 and Deficiency Theta(N^{2/3})](conjectures/magnification-meta-distinct-3xor-disperser-r2/CONJECTURE.md) (promoted) · Related [#14](conjectures/magnification-meta-disjoint-3xor-disperser-r1/CONJECTURE.md), [#8](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md)
+- R2 · [Fifth-root control of outgoing wires on a low-complexity face](drafts/magnification-meta-threshold-load-r2/PITCH.md) (pitched)
 
 ## non-relativizing
 

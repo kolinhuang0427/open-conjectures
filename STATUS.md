@@ -3,7 +3,7 @@
 
 Published entries and drafts are counted once each. A flag links to the evidence for review.
 
-**4** checking · **1** contested · **25** promoted · **6** settled-elsewhere
+**4** checking · **25** promoted · **7** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -29,11 +29,12 @@ Published entries and drafts are counted once each. A flag links to the evidence
 - settled-elsewhere · R1 · [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) · algorithmic-method · [review](conjectures/algorithmic-method-small-field-prg-r1/CONTESTED.md)
 - settled-elsewhere · R1 · [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) · communication-krw · [review](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md)
 - settled-elsewhere · R1 · [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-cpls-cheb-psd-r1/CONTESTED.md)
-- contested · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md)
+- settled-elsewhere · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md)
 - settled-elsewhere · R2 · [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) · communication-krw · [review](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md)
 
 ## Recent closures
 
+- settled-elsewhere · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md)
 - settled-elsewhere · R1 · [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) · communication-krw · [review](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md)
 - settled-elsewhere · R2 · [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) · magnification-meta · [review](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md)
 - settled-elsewhere · R2 · [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) · communication-krw · [review](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md)

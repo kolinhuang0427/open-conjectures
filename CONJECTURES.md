@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **32 numbered entries** (25 open, 6 settled elsewhere, 1 under review) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **32 numbered entries** (25 open, 7 settled elsewhere) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Open entries are **unproved mathematical conjectures**. Internal checks are not external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -733,8 +733,8 @@ Let $t \ge 1$ and $n \ge t^2 + 4$ be integers, and set $d := 2t$ (note $d + 2 = 
 
 ### 19. [`proof-complexity-lossy-sod-cheb-sos-r1`](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md): Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for $\mathrm{Lossy}(\mathrm{SoD})$
 
-> [!IMPORTANT]
-> **Under review.** [Open Math Results #1694](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) reports a proof. Local review is pending. The original text follows for reference.
+> [!NOTE]
+> **Proved elsewhere.** The local audit supplies corrections to the symmetry and conditioning arguments. [Open Math Results #1694](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) · [Local audit](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/AUDIT.md). The original text follows for reference.
 
 
 - **Arena**: Proof Complexity (`Rung 1`)

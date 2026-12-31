@@ -3,14 +3,14 @@ slug: proof-complexity-lossy-sod-cheb-sos-r1
 title: Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)
 arena: proof-complexity
 rung: Rung 1
-status: contested
-updated: "2026-12-31T21:18:44Z"
+status: settled-elsewhere
+updated: "2026-12-31T21:27:18Z"
 ---
 
 # Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for $\mathrm{Lossy}(\mathrm{SoD})$
 
-> [!IMPORTANT]
-> **Under review.** [Open Math Results #1694](CONTESTED.md) reports a proof. Local review is pending. The original text follows for reference.
+> [!NOTE]
+> **Proved elsewhere.** The local audit supplies corrections to the symmetry and conditioning arguments. [Open Math Results #1694](CONTESTED.md) · [Local audit](AUDIT.md). The original text follows for reference.
 
 ## Setup and Definitions
 

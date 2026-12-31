@@ -83,7 +83,8 @@ def render(items):
     status = ["# Research status", "", "[Index](INDEX.md) · [Ladders](LADDER.md) · [Side results](SIDE_RESULTS.md) · [Watch log](watch/SWEEPS.md)", "",
               "Rung counts include all numbered entries and drafts, counting each slug once. "
               "Published entries keep their numbers after resolution. Independent checks cover only the stated cases. "
-              "The redteaming stage includes queued reviews. An opening attack alone gives no verdict.", ""]
+              "Stages include queued work. Checkpoints and opening attacks do not certify time spent. "
+              "See triage notes for outstanding work before a full adversarial review.", ""]
     ladder = ["# Complexity ladders", "", "Links record research dependencies or comparisons. Check each statement for the direction of implication. An open conjecture supplies no unconditional lower bound."]
     by_slug = {d["slug"]: d for d in items}
     counts = Counter(d["status"] for d in items)
@@ -123,9 +124,10 @@ def render(items):
             if not d["number"]:
                 folder = ROOT / d["path"].parent
                 notes = folder / "notes"
-                triage = notes / "triage.md"
-                if triage.is_file():
-                    evidence.append(f"[triage]({triage.relative_to(ROOT)})")
+                for name, title in (("triage.md", "triage"), ("drafting-log.md", "drafting time")):
+                    note = notes / name
+                    if note.is_file():
+                        evidence.append(f"[{title}]({note.relative_to(ROOT)})")
                 # Only display receipts the owner has actually linked in the draft.
                 body = (ROOT / d["path"]).read_text()
                 for name in sorted(set(re.findall(r"\(\.\./\.\./watch/(GATE[23]-[\w-]+\.md)\)", body))):

@@ -5,7 +5,7 @@
 
 Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases. The redteaming stage includes queued reviews. An opening attack alone gives no verdict.
 
-**2** pitched · **25** promoted · **5** redteaming · **7** settled-elsewhere
+**1** checking · **1** pitched · **25** promoted · **4** redteaming · **1** rejected · **7** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -20,12 +20,11 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 ## In progress
 
 - redteaming · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) · scout_algebraic · [check](drafts/algebraic-gct-mixed-profile-edeg-r2/CHECK.md) · [Gate 2](watch/GATE2-mixed-profile.md) · [opening attack](drafts/algebraic-gct-mixed-profile-edeg-r2/notes/attack-01.md)
-- pitched · R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/PITCH.md) · scout_deborder · [triage](drafts/algebraic-gct-rof-distinct-factors-r2/notes/triage.md)
+- checking · R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) · scout_deborder · [triage](drafts/algebraic-gct-rof-distinct-factors-r2/notes/triage.md)
 - redteaming · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator · [check](drafts/algorithmic-method-monomial-fourier-r2/CHECK.md) · [Gate 2](watch/GATE2-monomial-fourier.md) · [opening attack](drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.md)
 - redteaming · R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) · coordinator · [check](drafts/communication-krw-bipartition-cover-r2/CHECK.md) · [Gate 2](watch/GATE2-bipartition-cover.md)
 - pitched · R2 · [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) · scout_structural · [triage](drafts/non-relativizing-border-determinant-logjets-r2/notes/triage.md)
 - redteaming · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof · [check](drafts/proof-complexity-parity-argmax-r2/CHECK.md) · [Gate 2](watch/GATE2-parity-argmax.md) · [opening attack](drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py)
-- redteaming · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md) · [Gate 2](watch/GATE2-weighted-load.md) · [opening attack](drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.md) · [attack 02](drafts/rigidity-tensors-weighted-load-r2/notes/attack-02.md)
 
 ## Awaiting a ruling
 
@@ -33,6 +32,7 @@ None recorded.
 
 ## Recent closures
 
+- rejected · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md) · [red team](drafts/rigidity-tensors-weighted-load-r2/REDTEAM.md) · [triage](drafts/rigidity-tensors-weighted-load-r2/notes/triage.md) · [Gate 2](watch/GATE2-weighted-load.md) · [opening attack](drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.md) · [attack 02](drafts/rigidity-tensors-weighted-load-r2/notes/attack-02.md)
 - #19 settled-elsewhere · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [source](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) · [audit](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/AUDIT.md)
 - #16 settled-elsewhere · R1 · [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) · communication-krw · [source](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md) · [audit](conjectures/communication-krw-strict-support-tree-r1/AUDIT.md)
 - #8 settled-elsewhere · R2 · [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) · magnification-meta · [source](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md) · [audit](conjectures/magnification-meta-nonadaptive-mkp-r2/AUDIT.md)
@@ -43,5 +43,5 @@ None recorded.
 
 ## Capacity
 
-The queue has 2 screened pitches awaiting drafting. The charter targets 20–50.
+The queue has 1 screened pitch awaiting drafting. The charter targets 20–50.
 The approved GPT run uses up to three workers in waves. Gemini quota readings are unavailable.

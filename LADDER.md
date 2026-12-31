@@ -9,9 +9,9 @@ Debordering restricted sums still leaves general arithmetic circuits and the Boo
 
 - R1 · #1 [Quadratic Waring Error-Degree Bound for Border Waring Rank](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md) (promoted)
 - R2 · #6 [Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) (promoted) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md)
-- R2 · #23 [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) (promoted) · Related [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md), [#20](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md)
+- R2 · #23 [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) · [calibration note](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CALIBRATION.md) (promoted) · Related [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md), [#20](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md)
 - R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) (redteaming) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md), [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md)
-- R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/PITCH.md) (pitched) · Related [#23](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md)
+- R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) (checking) · Related [#23](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md)
 
 ## algorithmic-method
 
@@ -75,4 +75,4 @@ Depth-two linear or threshold lower bounds leave nonlinear, unbounded-depth poly
 - R1 · #9 [Quadratic Gamma-2 Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) (promoted) · Related [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md)
 - R2 · #13 [Low-Rank Boolean Rigidity of the Hamming-Distance Majority Matrix at Logarithmic Rank](conjectures/rigidity-tensors-distance-logrank-r2/CONJECTURE.md) (promoted) · Related [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md)
 - R2 · #26 [Mod-2 Eisenstein Lattice Schatten-(2/d) Quasi-Norm Lower Bound for F_4 Kronecker Powers](conjectures/rigidity-tensors-f4-depthd-schatten-r2/CONJECTURE.md) (promoted) · Related [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md), [#24](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md)
-- R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) (redteaming) · Related [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md), [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md)
+- R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) (rejected) · Related [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md), [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md)

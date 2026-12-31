@@ -3,19 +3,19 @@ slug: rigidity-tensors-weighted-load-r2
 title: "Reciprocal weights in depth-two factorizations of Boolean matrices"
 arena: rigidity-tensors
 rung: Rung 2
-status: redteaming
+status: rejected
 owner: coordinator
-updated: "2026-12-31T21:36:16Z"
+updated: "2026-12-31T22:50:05Z"
 recalibrations: 0
 links_to: [rigidity-tensors-spiky-rank-r1, rigidity-tensors-disjointness-vol-r1]
-label: "conjecture, exact finite checks only, pending adversarial review and audit"
+label: "rejected as equivalent to #9"
 verify_cmd: ".venv/bin/python drafts/rigidity-tensors-weighted-load-r2/verify.py"
 identifiers: ["spiky rank", "gamma_2", "Schatten 1/2", "reciprocal weights", "Walsh", "Ye", "Tomar", "Alman", "Li", "2602.23503", "2509.14489", "2612.05835", "2612.27217"]
 ---
 
 # Reciprocal weights in depth-two factorizations of Boolean matrices
 
-Unproved research draft. [Independent finite checks](CHECK.md) passed. Review is pending.
+**Rejected as a duplicate.** The [red team](REDTEAM.md) and [triage](notes/triage.md) found an equivalence with [#9](../../conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md). See the [interpolation proof](notes/attack-02-kill.md) and [position-splitting proof](notes/spiky-equivalence.md). The statement below remains unproved. [Independent finite checks](CHECK.md) passed within their stated scope.
 
 ## Formal definitions
 
@@ -109,4 +109,4 @@ No bound $\gamma_2(M)\le C r^\alpha$ works with fixed $\alpha<2$ and fixed finit
 - [Ye, v1, Thm. 8.16(2), pp. 51–52](https://arxiv.org/abs/2612.05835v1) already uses reciprocal middle-gate weights at tilt $1/2$. That theorem optimizes a product of global maximum charges for partitions. Here the requirement is a simultaneous factorization respecting each individual charge for every weighting, even when gates cancel. In the same paper, Prop. 10.9 gives a coefficient-dependent estimate and Question 10.13 asks about attaining the Walsh tradeoff. Here the coefficients are unrestricted. [Ye, v1, Thms. 17.5 and 18.14](https://arxiv.org/abs/2612.27217v1) and [Tomar, v8, Table 1](https://arxiv.org/abs/2612.00720v8) place the depth-two Walsh size exponent between $(1+\sqrt2)/2$ and $1.378$. These comparisons concern the cited versions.
 - [Williams, 13 December 2026, Thm. 1](https://people.csail.mit.edu/rrw/ai-findings/spiky-blocky-relu-rank.pdf) reports an exponent $(\sqrt2-1)/2$ for the Walsh spiky lower bound via tensor prices, with an explicit verification caveat. The proposed implication yields $1/4$ instead and applies to every real depth-two circuit for Walsh. No part of that report is assumed.
 
-[Gate 2, 2026-12-31 21:18 UTC](../../watch/GATE2-weighted-load.md) records the exact search terms, versions and near misses. It found no match within its coverage. Subsequent clarifications of the degree implication, equality gates and binary-field example leave the statement unchanged. Queued for a full adversarial pass. No verdict, audit or final novelty clearance yet.
+[Gate 2, 2026-12-31 21:18 UTC](../../watch/GATE2-weighted-load.md) records the exact search terms, versions and near misses. It found no match within its coverage. Subsequent clarifications of the degree implication, equality gates and binary-field example leave the statement unchanged. The later [adversarial review](REDTEAM.md) overturned the novelty assessment by deriving the reverse implication from #9. The review ended on that finding. No promotion audit or Gate 3 was requested.

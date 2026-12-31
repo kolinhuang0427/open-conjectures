@@ -70,7 +70,11 @@ def registry():
 
 def link(d):
     title = d["title"].replace("|", "&#124;")
-    return f"[{title}]({d['path']})"
+    entry = f"[{title}]({d['path']})"
+    calibration = d["path"].with_name("CALIBRATION.md")
+    if d["number"] and (ROOT / calibration).is_file():
+        entry += f" · [calibration note]({calibration})"
+    return entry
 
 
 def render(items):

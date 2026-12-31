@@ -27,7 +27,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 20 | [Quadratic-in-Width Logarithmic Power-Series Vanishing Order Bound for Commutative Algebraic Branching Programs](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md) | non-relativizing | 2 | promoted |
 | 21 | [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) | communication-krw | 2 | settled-elsewhere |
 | 22 | [Sharp Degree-k PTF Parity-Covering Bound for k-Equality and Exponential Separation of the Semantic Q-PTF_k QBF Hierarchy](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md) | proof-complexity | 2 | promoted |
-| 23 | [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) | algebraic-gct | 2 | promoted |
+| 23 | [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) · [calibration note](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CALIBRATION.md) | algebraic-gct | 2 | promoted |
 | 24 | [Mod-2 Eisenstein Lattice Nuclear-Norm Lower Bound for F_4 Kronecker Powers](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md) | algorithmic-method | 2 | promoted |
 | 25 | [Quadratic-in-Multiplication-Count, Linear-in-Degree Logarithmic Power-Series Vanishing Order Bound for Arithmetic Circuits](conjectures/non-relativizing-vp-logseries-ord0-r3/CONJECTURE.md) | non-relativizing | 3 | promoted |
 | 26 | [Mod-2 Eisenstein Lattice Schatten-(2/d) Quasi-Norm Lower Bound for F_4 Kronecker Powers](conjectures/rigidity-tensors-f4-depthd-schatten-r2/CONJECTURE.md) | rigidity-tensors | 2 | promoted |
@@ -38,9 +38,9 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 31 | [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) | communication-krw | 2 | promoted |
 | 32 | [Characteristic-p Multiplicative-Shift Vanishing Order Bound for Unbounded-Internal-Degree Border Arithmetic Circuits](conjectures/non-relativizing-border-vp-charp-shift-ord0-r3/CONJECTURE.md) | non-relativizing | 3 | promoted |
 | — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | redteaming |
-| — | [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/PITCH.md) | algebraic-gct | 2 | pitched |
+| — | [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) | algebraic-gct | 2 | checking |
 | — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) | algorithmic-method | 2 | redteaming |
 | — | [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) | communication-krw | 2 | redteaming |
 | — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) | non-relativizing | 2 | pitched |
 | — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | redteaming |
-| — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | redteaming |
+| — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | rejected |

@@ -7,15 +7,15 @@ from itertools import product
 def exact_example():
     # Independently check both possible two-blocky patterns with a SAT encoding.
     import z3
-    vertices = list(product(range(7), range(2)))
+    vertices = [(i, 0) for i in range(5)] + [(0, 1)]
     M = [[(a == b) - (-1)**(a+b)*(i == j) for j, b in vertices] for i, a in vertices]
     assert all(x in (0, 1) for row in M for x in row)
     # The support is the union of equality masks minus their intersection.
     assert all(M[s][t] == ((i == j) ^ (a == b))
                for s, (i, a) in enumerate(vertices) for t, (j, b) in enumerate(vertices))
     for mode in ("difference", "disjoint sum"):
-        # In the disjoint case it suffices to exclude the diagonal 7x7 restriction.
-        ids = list(range(14)) if mode == "difference" else list(range(0, 14, 2))
+        # In the disjoint case it suffices to exclude the diagonal 5x5 restriction.
+        ids = list(range(6)) if mode == "difference" else list(range(5))
         bit = {(i, j): z3.Bool(f"{i}_{j}") for i in ids for j in ids}
         solver = z3.Solver()
         masks = [{}, {}]

@@ -40,7 +40,7 @@ Finally, distinct nonempty intersections of the two layers are disjoint on both 
 
 ### Three blocky terms are necessary
 
-On $[7]\times\{0,1\}$ on both sides take
+On $([5]\times\{0\})\cup\{(1,1)\}$ on both sides take
 $$
  M[(i,a),(j,b)]={\bf1}[a=b]-(-1)^{a+b}{\bf1}[i=j].
 $$
@@ -48,9 +48,11 @@ These are two real spiky layers. The answer is one exactly when one of the two e
 
 Indeed, a non-blocky Boolean combination $\alpha B+\beta C$ of two blocky matrices with real scalar coefficients has just two possibilities. If each support has an exclusive cell then both coefficients are one and the supports are disjoint. If one support is properly contained in the other, the outer coefficient is one and the inner coefficient must be minus one. Empty or equal supports give only blocky answers.
 
-The support graph of $M$ is connected. Each diagonal part $a=b$ is a complete bipartite graph minus a matching and the off-diagonal matchings connect the parts. Hence the outer blocky matrix in a difference must be all ones. But the complement is not blocky. In an off-diagonal part it contains $J_7-I_7$, which has a two-by-two submatrix with exactly three ones.
+The first five indices on each side give $J_5-I_5$, a connected support graph. Each extra vertex attaches by an edge to index $(1,0)$ on the opposite side. Thus the outer blocky matrix in a difference must be all ones. But the complement is not blocky. On rows $(2,0),(3,0)$ and columns $(2,0),(1,1)$ its two-by-two restriction has exactly three ones.
 
-To rule out a disjoint sum restrict to $a=b=0$, giving $J_7-I_7$. Assign each row and column the labels of the blocks it occupies in the two layers, making labels distinct across layers. Pad missing labels with private ones so each set has size two. Each row set $S_i$ misses its own column set $T_i$ and meets every $T_j$ for $j\ne i$. In a uniform random permutation of all labels, $S_i$ entirely preceding $T_i$ has probability $1/6$. These events are pairwise disjoint, since a label in $S_i\cap T_j$ and another in $S_j\cap T_i$ would have to precede each other. Seven such events are impossible. This proves the blocky count. It makes no assertion of sharpness for the factorization norm.
+To rule out a disjoint sum restrict to $J_5-I_5$. Assign each row and column a label per layer for the block it occupies. Give unused positions private labels. A row and column are adjacent exactly when they agree in at least one label.
+
+No three rows may share a label in one layer. The column opposite the first row misses that label and must meet the other two rows in the second layer. This gives those two rows identical label pairs, contradicting distinct neighborhoods. The same holds for columns. Each vertex has four neighbors, so each of its two labels occurs exactly twice in the corresponding layer on the opposite side. In particular each label used by a row is used by a column, hence occurs on exactly two rows. Five rows cannot be partitioned into pairs. This proves the blocky count. It makes no assertion of sharpness for the factorization norm.
 
 ## Sharpness for support over the reals
 
@@ -89,4 +91,6 @@ The [equivalence proof](../../drafts/rigidity-tensors-weighted-load-r2/notes/spi
 
 ## Reproduction
 
-Run `.venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support.py`. The [script](support.py) independently formulates the two possible two-mask patterns for the witness as Boolean satisfiability problems. Z3 returned `unsat` for a difference on the full 14-by-14 matrix and for a disjoint sum on its seven-by-seven restriction. The other checks cover 17,764 field tuples, the spectrum of the three-label examples and finite incidence counts. The proofs for unbounded dimensions are analytic.
+Run `.venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support.py`. The [script](support.py) independently formulates the two possible two-mask patterns for the witness as Boolean satisfiability problems. Z3 returned `unsat` for a difference on the full six-by-six matrix and for a disjoint sum on its five-by-five restriction. The other checks cover 17,764 field tuples, the spectrum of the three-label examples and finite incidence counts. The proofs for unbounded dimensions are analytic.
+
+The [independent review](SUPPORT-REVIEW.md) supplies an exact norm calculation on the three-label support example, all-rank extensions and a small example showing why the initial positive masks can fail. Run `.venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support-review.py` for its separate finite checks.

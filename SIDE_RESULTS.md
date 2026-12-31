@@ -96,3 +96,16 @@ In a nonzero sum of at most three products, suppose each product uses disjoint v
 The [independent review](drafts/algebraic-gct-rof-distinct-factors-r2/notes/three-powers-review.md) checks the Frobenius and common-factor reductions, the field-size distinction and TR23-109, Theorem 5.6. The result concerns formal polynomials. The separate finite checks cover selected low-degree cases and include a mixed-power example over $\mathbb F_2(t)$. No claim of external priority.
 
 `.venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/notes/three-powers-review.py`
+
+## 2026-12-31 · Two spiky layers need at most three blocky terms
+
+For [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md), a Boolean sum of two real spiky layers always has the form $B_1+B_2-B_3$ with all three masks blocky. Thus $\gamma_2\le3$, improving the entry's bound $3+\sqrt{5/3}$ for this case. A six-by-six example requires three masks. **Sharpness concerns the number of masks.** The exact optimal norm bound remains open here.
+
+If the layers need only give the right support, the sharp norm supremum is four over the reals. Three layers can already give arbitrarily large support norm. The [proof](conjectures/rigidity-tensors-spiky-rank-r1/CALIBRATION.md) uses point-line incidences for the latter separation. The [independent review](conjectures/rigidity-tensors-spiky-rank-r1/SUPPORT-REVIEW.md) gives an exact norm formula for the two-layer support family and checks the extension to every higher minimum rank. Neither this result nor the [limited search](watch/SWEEPS.md) establishes priority.
+
+The second script checks 1,797,403 ordered three-by-three pairs of exact layers on two rational grids. In 4,320 pairs the initial sign construction fails and the proof's correction is necessary for that method. All corrected masks passed.
+
+```sh
+.venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support.py
+.venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support-review.py
+```

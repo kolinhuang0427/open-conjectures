@@ -151,3 +151,124 @@ By the hypothesized global statement this bounds the determinant of the submatri
 
 This reduces a novelty check to a particularly simple determinant-versus-volume bound and makes the significance concrete. A dephased Hadamard matrix H of order N yields a Boolean matrix with no zero row, \((H+J)/2\). Its determinant magnitude is \(2^{1-N} N^{N/2}\) since \(H^{-1}\mathbf1=e_1\), and the bound implies \(V\ge 2^{(1-N)/(2N)}N^{5/4}\). The determinant equivalence alone supplies no proof of that lower bound.
 2026-12-31 22:28:13 UTC — checkpoint on the volume-only formulation.
+
+## Search results through size thirteen
+
+The independent unbounded (no objective pruning) run at size 12 with twin pruning finished at 22:27:02 UTC with 43,194,757 nodes in 232.45 CPU seconds. The maximum was 29. From 22:27:18 to 22:29:09 UTC the objective-pruned script reproduced the optima 21, 25 and 29 at sizes 10, 11 and 12, then returned 33 at size 13. For size 13 it visited 3,777,296 nodes with 94,564,075 cut branches and spent 100.74 CPU seconds. One maximizing example at 13 has six minimal vertices of mass one. Add predecessor triples 123, 145, 246, 356 of mass −3 each, then pairs 16 and 25 of mass −2 each and a universal top of mass 11. Intersections between distinct blocks use at most one point.
+
+This also excludes an equality-subclass refutation in the **unit-weight** version through k=17. At any prefix of 12 vertices the optimum completion is at most 33, so \(P\le16\) and \(B\le17\). Extending the prefix by d=1,2,3,4 vertices before completion gives respective upper bounds 66,100,166,266 on the mass, below \((13+d)^2\). This is a subclass bound with no claimed implication for all weighted circuits.
+
+Reproduction commands from repository root:
+
+```sh
+.venv/bin/python -u drafts/rigidity-tensors-weighted-load-r2/notes/attack-02-posets.py 12 --twins
+for k in 10 11 12 13; do
+  .venv/bin/python -u drafts/rigidity-tensors-weighted-load-r2/notes/attack-02-bound.py "$k"
+done
+```
+
+A further size-14 run has begun. See attack-02-bound14.log for progress.
+2026-12-31 22:29:39 UTC — checkpoint on sizes twelve and thirteen.
+
+## Definitions, quantifiers and thresholds under attack
+
+* Arbitrary positive weights make a zero load equivalent to an empty support neighborhood. Deleting such indices never deletes an occupied entry. The h=0 case forces the zero matrix. Positive loads on rows whose actual output is zero create no lower-bound constraint, so exact cancellation there creates no loophole.
+* At h>0 reciprocal global rescaling of all weights changes the two families of budgets inversely. This does not combine the existential primal vectors across different weight vectors. The calculations above all preserve the packet's quantifier order. In particular proving the unit-weight claim on a single realization alone cannot substitute for the full assertion.
+* For the primal normalization, if the matrix is nonzero both maximal factor norms are positive and can be balanced before compactness in fixed dimension. A nonempty zero matrix uses two zero factors. The PSD-slack cone is closed since the nonnegative slack and every Gram diagonal are each bounded by the corresponding convergent recorded diagonal. Cauchy–Schwarz then bounds all Gram entries. Separation against rank-one Gram matrices has the required sign and factor two in the cross term. For a fixed finite support pattern the nonzero conditions, cleared positive denominators and principal-minor PSD tests are polynomial with rational coefficients. A strict real witness therefore admits real algebraic data.
+* The collision argument is unaffected by a vanishing residual budget. Having two common gates already forces positive residual budgets on both sides. Unit products at singly covered entries are forced by Booleanity and nonzero supports.
+* The calibration uses \(g/N=\prod_{j=1}^d(1-2^{-j})>1/4\), since the product from j=2 is at least \(1-\sum_{j=2}^d2^{-j}>1/2\). This also bounds each Gaussian coefficient by \(4\,2^{j(d-j)}\). For an invertible frequency A in the additive character \((-1)^{\operatorname{tr}(A^\top X)}\), summation on the subspace of X killing W vanishes unless all rows of A lie in W. Therefore only the full W contributes to the invertible-difference eigenvalue, giving the stated absolute value \(2^{d(d-1)/2}\). This rederives the numerical thresholds without consulting linked material. For a negative proposed exponent, loads at least one already make the RHS bounded. For exponents from zero to below two, comparing the quadratic exponents suffices.
+2026-12-31 22:30:03 UTC — checkpoint on formal edge cases and calibrations.
+
+### Nonuniform weights on the equality family via divisors
+
+The enumeration controls an additional genuinely weighted regime. For an active monomial t put \(d_t=|\{s:S_s\subseteq S_t\}|\). Set variables outside \(S_t\) to zero in the Boolean polynomial. This leaves a Boolean polynomial with precisely those \(d_t\) monomials. If \(V_d\) denotes the exact maximum coefficient variation at d, then \(2|c_t|\le V_{d_t}+1\), since evaluating the remaining polynomial at all ones gives either zero or one. The exact maxima through 13 satisfy \((V_d+1)/2\le2d-1\) throughout that range.
+
+Each equality test for t is preserved on taking entrywise product with the test for any divisor s. There are \(2d_t-1\) ordered pairs (s,t) or (t,s), counting (t,t) once, uniquely assigned to t. Distribute its coefficient evenly among them and apply the ordered-pair sufficient condition using individual restriction gates. This proves the **arbitrary-weight** assertion for this realization whenever every \(d_t\le13\), without bounding the total number of active monomials.
+
+More generally one can use every pair (a,b) with both monomials dividing t, if the pair has unused budget. The intersection of their equality tests is augmented by an auxiliary equality label on the remaining coordinates in \(S_t\setminus(S_a\cup S_b)\). This yields the desired equality on \(S_t\) exactly. Each fraction of a pair budget is implemented by scaling both sides by its square root and the row by the appropriate sign. Thus any allocation of absolute coefficient demands to allowed ordered pairs, with capacity one per pair, would suffice. The existence of such an allocation for arbitrary sparse Boolean polynomials has not been shown here.
+2026-12-31 22:32:45 UTC — checkpoint on the divisor criterion.
+
+## The unit-weight global assertion already implies the full statement
+
+Consider the seemingly weaker universal assertion for all circuits
+\[
+ \gamma_2(M)\le D_{\rm row} D_{\rm col},
+\]
+where D denotes the largest **unweighted** number of gates at an index on the indicated side. This assertion too is equivalent to the packet conjecture. Necessity is immediate. For the converse I use the asymmetric example above to simulate any weights. This is a novelty issue should the unweighted global formulation already be known.
+
+Let H denote the asymmetric binary invertibility example with dimensions d,b above. In one realization every row and column has respective counts
+\[
+ r=\sum_{j=0}^d {d\brack j}_2 2^{bj},
+ \qquad s=\sum_{j=0}^d {d\brack j}_2.
+\]
+Transposing the matrix **inside the invertibility test** gives an equivalent circuit with counts s,r. Explicitly, for a W-gate the row fixes \(R=U^\top|_W, C=X^\top|_W\) and the column tests \(Y^\top|_W-VR=C\). The identity of the target matrix H is unchanged.
+
+For its lower bound, transform the X and Y registers in the normalized additive character bases indexed by d by d binary matrices A. The A block is
+\[
+ \Big[\sum_Z 1_{Z\text{ invertible}}(-1)^{\operatorname{tr}(A^\top Z)}\Big]
+ \cdot\Big[(-1)^{\operatorname{tr}(A^\top UV^\top)}\Big]_{U,V}.
+\]
+This follows by substituting \(Z=X-Y+UV^\top\) into a character sum over Y. For invertible A the scalar has modulus \(2^{d(d-1)/2}\), as derived above. The second factor is a character table with permuted rows, since U maps bijectively to \(A^\top U\). It has \(2^{db}\) singular values equal to \(2^{db/2}\). Dividing the nuclear lower bound over these blocks by the full matrix order yields
+\[
+ \gamma_2(H)\ge 2^{(d^2+db-d)/2}/4.
+\]
+
+Take an integer parameter l tending to infinity, \(d=l^2, b=l, k=l^4\). The Gaussian coefficient bounds above and one term nearest the quadratic maximum give
+\[
+ \log_2 r=(d+b)^2/4+O(\log d),\qquad
+ \log_2 s=d^2/4+O(\log d).
+\]
+In particular \(\log_2(r/s)=l^3/2+O(l^2)\), and
+\(\log_2(rs/\gamma_2(H))\le b^2/4+d/2+O(\log d)=O(l^2)\).
+
+Fix the original circuit and its positive weights. The empty case is immediate. Write \(A_0=\max_t|\log_2 w_t|\) and choose \(L=\lceil 8(A_0+1)l\rceil\). The target matrix is
+\(M^{\otimes k}\otimes H^{\otimes L}\).
+For each gate word of the k-fold original circuit let W be the product of its weights. The auxiliary factor admits independent orientations in each of the L tensor positions. Using the first orientation a times and the second L−a times gives auxiliary row and column counts
+\[
+ K (r/s)^{a-L/2},\qquad K (r/s)^{-a+L/2},
+ \qquad K=(rs)^{L/2}.
+\]
+Since \(|\log_2 W|\le k A_0\), the log-scale grid of the first multiplier ranges beyond both endpoints of this interval for large l. Its spacing is \(O(l^3)\). Choose a separately for each gate word so the two counts are at most \(K W 2^{O(l^3)}\) and \(K W^{-1} 2^{O(l^3)}\). This freedom is valid because each gate word is tensored with a complete circuit for the same auxiliary matrix. By summing the resulting gates one obtains precisely the target matrix. Hence with R,C the original maximal weighted loads, the total unweighted row and column maxima are bounded by \(K R^k 2^{O(l^3)}\) and \(K C^k 2^{O(l^3)}\).
+
+The unweighted global assertion and multiplicativity now imply
+\[
+ \gamma_2(M)^k\gamma_2(H)^L\le (RC)^k (rs)^L 2^{O(l^3)},
+ \qquad
+ \gamma_2(M)^k\le (RC)^k 2^{O(l^3)}
+\]
+using \(L=O(l)\) for fixed original weights. Taking kth roots proves the weighted global formulation. The type-class argument then gives every local budget. All constants are independent of l for the fixed original instance. There is no use of uniformity of the requested vectors across different weights.
+2026-12-31 22:36:51 UTC — checkpoint on reduction to unweighted global maxima.
+
+### A wire-only version and square rectangles
+
+As a result the packet is also equivalent to the universal assertion
+\[
+ W\ge2N|\det M|^{1/(2N)}
+\]
+for ordinary wire count on square Boolean matrices. Necessity follows from \(W\ge2V\). For sufficiency write \(D=D_{\rm row}D_{\rm col}\). Tensor the given circuit with its transpose. The two unweighted maximum counts both equal D. Every square minor of order n of the kth tensor power of this new circuit has wire count at most \(2nD^k\). The postulated bound implies all minors of the matrix scaled by \(D^{-2k}\) have determinant magnitude at most one. By the exterior-power estimate, multiplicativity and kth roots, \(\gamma_2(M)^2\le D^2\). The empty case is separate. Apply the unweighted simulation above. Again a fixed constant or polylogarithmic loss in the wire-count inequality is harmless.
+
+Even a restriction of that wire-count assertion to gates supported on squares suffices. Partition an a by b rectangle into disjoint square rectangles by removing a square of the smaller side and continuing on the remaining rectangle. Each removal decreases the sum of side lengths by the side of the removed square or more. Thus all squares use at most \(2(a+b)\) wires and the original product can be restricted to them unchanged. This transfers the assertion to arbitrary rectangles at a factor-two loss, absorbed as above.
+2026-12-31 22:37:23 UTC — checkpoint on the wire-only form.
+
+## Independent ideal recurrence
+
+The second pruning variant attack-02-ideals.py maintains only the currently legal predecessor ideals. An ideal A is legal when intersecting A with every nonempty-family intersection of current principal ideals gives Boolean mass. Its own mass may be arbitrary. Let P be a chosen legal predecessor ideal for a new vertex x.
+
+* An old legal A remains legal without x exactly if \(A\cap P\) was legal and had Boolean mass. The mass requirement checks the single new principal. Legality checks the combinations with earlier principals.
+* An ideal \(A\cup\{x\}\) is legal exactly if A was legal and contains P. It intersects the new principal in that entire principal, and intersections involving any old principal reduce to old ones.
+
+For objective pruning put \(a=\max m(A)\), \(b=1-\min m(A)\) over legal A. A new coefficient lies between −a and b. Adding a positive coefficient c raises the upper bound on a by at most c, and cannot increase b. For a negative coefficient interchange the roles. Consequently the extra positive mass possible in d more steps is bounded by
+\[
+ G(0,a,b)=0,\qquad G(d,a,b)=\max\{b+G(d-1,a+b,b),G(d-1,a,b+a)\}.
+\]
+This uses monotonicity in both arguments, immediate by induction. Extra negative mass is bounded by swapping a,b. Compare both final-completion bounds with the incumbent. This variant shares the prefix labeling rule and independent final witness checker with the first script, but replaces the closure construction and the growth bounds. Reproduction and outcomes follow after the pending single-CPU run.
+2026-12-31 22:42:23 UTC — checkpoint on a second recurrence.
+
+### Additional obstruction to asymmetric exponents
+
+The same auxiliary H excludes certain sharpenings with separate exponents. If
+\(\gamma_2(M)\le C D_{\rm row}^{\alpha} D_{\rm col}^{\beta}\)
+were universal with fixed finite C, then taking \(b/d\to x-1\) for \(1\le x\le2\) gives
+\(\alpha x^2+\beta\ge2x\)
+by the quadratic exponents of r,s and the nuclear lower bound. Interchanging the two counts gives its swapped version. Taking \(b/d\to\infty\) gives \(\alpha\ge1/2\), since \(\log_2 r=db+O(\log d)\) for \(b\ge d\), and similarly \(\beta\ge1/2\). For \(1/2\le\alpha\le1\), choose \(x=1/\alpha\) to get \(\alpha\beta\ge1\). The swapped case and the case of both exponents above one yield the same necessary condition. In particular the boundary \(\alpha+\beta=2\) forces both exponents to equal one. No sufficiency claim is made for this tradeoff.
+2026-12-31 22:46:49 UTC — checkpoint on asymmetric exponents.

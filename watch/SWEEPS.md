@@ -47,3 +47,11 @@ conjectures "complexity" is:public pushed:>2026-10-01
 open-math user:kolinhuang0427 is:public in:name
 user:kolinhuang0427 is:public
 ```
+
+## 2026-12-31 · 21:37–21:39 UTC · fast sources
+
+Refreshed ECCC via `.venv/bin/python watch/sweep.py --refresh eccc`. The year and RSS snapshots had 382 and ten rows respectively. No additions or changed text in the year list. The GitHub connector returned unchanged blob IDs for all 35 file URLs in [the manifest](github.tsv) using `fetch_file` with the recorded branch and path, first line only. GitHub issue search with `repo:1337isnot1337/solved-conjectures created:>=2026-12-31T21:03:00Z` and each of `is:issue` and `is:pr` (newest first, limit 20) returned no rows. This does not cover edits to older issues or comments. Five directory or tree listings and the slower feeds were not refreshed.
+
+With the [additional aliases](aliases.tsv), the cached pass at 21:38:41 UTC compared 78 files in 37 folders, including [the four-party pitch](../drafts/communication-krw-bipartition-cover-r2/PITCH.md). The only parser warning remained the missing cs.DS listing. The new pitch's rectangle hits include TR26-190 and arXiv:2612.44110 on monochromatic rectangles, a different task from covering sparse four-party cylinder intersections by allowed rectangles that need not be monochromatic. No new exact match identified in this pass. Initial claims for all seven older entries have [local rulings](../STATUS.md#recent-closures).
+
+The independent second searches for [parity](GATE2-parity-argmax.md), [mixed forms](GATE2-mixed-profile.md) and [Fourier growth](GATE2-monomial-fourier.md) cover the versions identified there. They do not serve as pre-promotion searches.

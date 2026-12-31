@@ -248,7 +248,6 @@ Work over the complex numbers $\mathbb{C}$. Let $\mathbf{x} = (x_1, \dots, x_n)$
 > [!WARNING]
 > **Refuted elsewhere.** [Open Math Results #335](conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md) · [Local audit](conjectures/rigidity-tensors-disjointness-vol-r1/AUDIT.md). The original text follows for reference.
 
-
 - **Arena**: Matrix Rigidity & Linear Circuits (`Rung 1`)
 
 #### Summary
@@ -291,7 +290,6 @@ Let $N \ge 1$ be an integer. All matrices below have entries in $\mathbb{R}$.
 
 > [!WARNING]
 > **Refuted elsewhere.** [Open Math Results #336](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md) · [Local audit](conjectures/magnification-meta-nonadaptive-mkp-r2/AUDIT.md). The original text follows for reference.
-
 
 - **Arena**: Hardness Magnification & Meta-Complexity (`Rung 2`)
 
@@ -374,7 +372,6 @@ Let $N \ge 1$ be an integer, and let $[N] := \{1, \dots, N\}$. All matrices belo
 
 > [!WARNING]
 > **Refuted elsewhere.** [Open Math Results #361](conjectures/algorithmic-method-small-field-prg-r1/CONTESTED.md) · [Local audit](conjectures/algorithmic-method-small-field-prg-r1/AUDIT.md). The original text follows for reference.
-
 
 - **Arena**: Algorithmic Method & Circuit Lower Bounds (`Rung 1`)
 
@@ -587,7 +584,6 @@ Let $X, Y, Z$ be nonempty finite sets and set $\Omega := X \times Y \times Z$. F
 > [!WARNING]
 > **Refuted elsewhere.** [Open Math Results #374](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md) · [Local audit](conjectures/communication-krw-strict-support-tree-r1/AUDIT.md). The original text follows for reference.
 
-
 - **Arena**: Communication Complexity & KRW (`Rung 1`)
 
 #### Summary
@@ -679,7 +675,6 @@ Let $n \ge 1$, $d \ge 1$, and $s \ge 1$ be positive integers.
 > [!WARNING]
 > **Refuted elsewhere.** [Open Math Results #378](conjectures/proof-complexity-cpls-cheb-psd-r1/CONTESTED.md) · [Local audit](conjectures/proof-complexity-cpls-cheb-psd-r1/AUDIT.md). The original text follows for reference.
 
-
 - **Arena**: Proof Complexity (`Rung 1`)
 
 #### Summary
@@ -735,7 +730,6 @@ Let $t \ge 1$ and $n \ge t^2 + 4$ be integers, and set $d := 2t$ (note $d + 2 = 
 
 > [!NOTE]
 > **Proved elsewhere.** The local audit supplies corrections to the symmetry and conditioning arguments. [Open Math Results #1694](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) · [Local audit](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/AUDIT.md). The original text follows for reference.
-
 
 - **Arena**: Proof Complexity (`Rung 1`)
 
@@ -838,7 +832,6 @@ where $u, v \in \mathbb{C}^w$ and each matrix $M^{(k)}(x) = A_0^{(k)} + \sum_{i=
 
 > [!WARNING]
 > **Refuted elsewhere.** [Open Math Results #737](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md) · [Local audit](conjectures/communication-krw-kparty-slice-removal-r2/AUDIT.md). The original text follows for reference.
-
 
 - **Arena**: Communication Complexity & KRW (`Rung 2`)
 

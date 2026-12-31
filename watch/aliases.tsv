@@ -32,3 +32,7 @@
 31	triangle DAG|constant gadget|monotone circuit|monotone circuits|cutting planes|lifting theorem|lifting theorems	Beame Koroth Rao Sheshadri McGuire Robere
 32	multiplicative shift|vanishing order|border arithmetic|approximate polynomial satisfiability|integral closure membership|VPSPACE	Chukhin Gajulapalli Worrell Agarwal Gupta Volkovich
 algorithmic-method-monomial-fourier-r2	monomial Fourier|Fourier growth|modular polynomials	Lee Lovett Nareddy Viola
+algebraic-gct-mixed-profile-edeg-r2	Chow Veronese|split forms|error degree|border Chow|debordering	Ballico Dutta Lysikov Shpilka Koiran Oliveira
+proof-complexity-parity-argmax-r2	block parity|parity covering|k equality|threshold strategy|mixed degree	Beyersdorff Kasche Spachmann
+rigidity-tensors-weighted-load-r2	reciprocal weights|circuit volume|spiky rank|factorization norm|Walsh Hadamard	Ye Tomar Williams Alman Li
+communication-krw-bipartition-cover-r2	cylinder intersections|fractional slice|rectangles|number on forehead|average free sets	Kelley Lyu Wang Wu Yang

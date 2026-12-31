@@ -62,3 +62,9 @@ The [transfer argument](drafts/communication-krw-bipartition-cover-r2/notes/tran
 The limit formula is independent of the [four-party conjecture](drafts/communication-krw-bipartition-cover-r2/PITCH.md). The proposed rate would also bound the number of deletions needed to eliminate every zero sum. This implication remains conditional. The transfer extends the earlier bipartition construction. Internal proof and exact component checks only, pending independent review.
 
 `.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/transfer.py`
+
+## 2026-12-31 · Two parity blocks of any length
+
+[Proposed proof](drafts/proof-complexity-parity-argmax-r2/notes/two-blocks.md) of the [argmax draft](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) when $n=2$, for **every $k$**. If more than $(2^k-1)^2$ rows win, the pattern of losses forces a chain of strictly nested proper subsets. Counting from each of the two blocks gives opposite strict inequalities. This extends the earlier finite two-block checks. Independent proof review pending. The general problem with arbitrarily many outputs remains open here.
+
+`.venv/bin/python drafts/proof-complexity-parity-argmax-r2/notes/two-blocks.py` checks the mask operations and compatibility of triples through length seven. The all-length conclusion uses the written proof.

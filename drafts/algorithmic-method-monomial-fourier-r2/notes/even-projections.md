@@ -1,8 +1,8 @@
 # Two degrees below the full cube
 
-Coordinator, 2026-12-31. Began 22:34 UTC. Proposed special case of [weighted Fourier growth](../DRAFT.md), pending independent review.
+Coordinator, 2026-12-31. Began 22:34 UTC. Proposed special case of [weighted Fourier growth](../DRAFT.md), with an [independent internal review](even-projections-review.md).
 
-**Result.** In $n\ge 3$ variables every binary polynomial of degree at most $n-2$ satisfies the conjectured uniform bound at the sharp radius $2^{1/(n-2)}-1$, even with its bias factor. There is also a weighted form. It proves the full proposed inequality whenever the total logarithmic weight exceeds the largest monomial weight by at most the sum of the two smallest individual weights. This covers polynomials with a monomial of maximum possible weight among all $(n-2)$-sets at uniform weights. The conclusion for lower-degree polynomials at this radius is weaker than at their own degree-dependent radius.
+**Result.** In $n\ge 3$ variables every binary polynomial of degree at most $n-2$ satisfies the conjectured uniform bound at the sharp radius $2^{1/(n-2)}-1$, even with its bias factor. There is also a weighted form. It proves the full proposed inequality whenever $D(P,z)\le 2$ and the total logarithmic weight exceeds the largest monomial weight by at most the sum of the two smallest individual weights. This covers polynomials with a monomial of maximum possible weight among all $(n-2)$-sets at uniform weights. The conclusion for lower-degree polynomials at this radius is weaker than at their own degree-dependent radius.
 
 ## Weighted statement
 
@@ -13,7 +13,7 @@ $$
 \sum_A |\widehat f(A\mathbin{\triangle} B)|\prod_{i\in A}z_i
 \le 2^L\,\mathbb E f.
 $$
-Taking $B=\varnothing$ and subtracting the constant coefficient gives the nonconstant bound with factor $2^L-1$. Complementing $f$ preserves the hypotheses and all nonconstant magnitudes, so the factor multiplies $\min(\mathbb E f,1-\mathbb E f)$. For the phase $1-2f$ this gives precisely the draft's bias-sensitive form when $L$ is the maximum monomial weight (including weight zero). For the stated uniform conclusion take $L=(n-2)\log_2(1+z)$ at any $0\le z\le 2^{1/(n-2)}-1$. A single monomial on $n-2$ bits forbids a larger universal radius.
+Taking $B=\varnothing$ and subtracting the constant coefficient gives the nonconstant bound with factor $2^L-1$. Complementing $f$ preserves the hypotheses and all nonconstant magnitudes, so the factor multiplies $\min(\mathbb E f,1-\mathbb E f)$. For the phase $1-2f$ this gives precisely the draft's bias-sensitive form when $L$ is the maximum monomial weight (including weight zero). For the stated uniform conclusion take $L=(n-2)\log_2(1+z)$ at any $0\le z\le 2^{1/(n-2)}-1$. A single monomial on $n-2$ bits forbids a larger radius for the unit upper bound on the absolute Fourier mass of the phase. The monomial attains equality in the bias-sensitive formula even beyond this radius.
 
 ## Proof
 

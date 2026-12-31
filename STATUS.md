@@ -19,7 +19,7 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 
 ## In progress
 
-- checking · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) · scout_algebraic
+- checking · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) · scout_algebraic · [check](drafts/algebraic-gct-mixed-profile-edeg-r2/CHECK.md)
 - checking · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator
 - checking · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof · [check](drafts/proof-complexity-parity-argmax-r2/CHECK.md)
 - checking · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md)

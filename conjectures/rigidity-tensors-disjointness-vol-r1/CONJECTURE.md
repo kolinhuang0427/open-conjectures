@@ -3,13 +3,16 @@ slug: rigidity-tensors-disjointness-vol-r1
 title: Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices
 arena: rigidity-tensors
 rung: Rung 1
-status: promoted
-updated: 2026-11-29T22:22:54Z
+status: refuted
+updated: "2026-12-31T21:12:46Z"
 links_to:
   - rigidity-tensors-spiky-rank-r1
 ---
 
 # Conjecture: Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices (`rigidity-tensors-disjointness-vol-r1`)
+
+> [!WARNING]
+> **Refuted on 2026-12-31.** See the [counterexample](CONTESTED.md) and [independent internal audit](AUDIT.md). The original statement and its historical discussion are preserved below.
 
 ## Formal Definitions
 

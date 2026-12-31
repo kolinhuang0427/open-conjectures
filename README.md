@@ -2,9 +2,9 @@
 
 A curated collection of precise, falsifiable open mathematical conjectures in computational complexity theory targeting concrete stepping-stone problems toward $\mathsf{P} \neq \mathsf{NP}$.
 
-> **Note:** Every statement in this repository is an **unproved conjecture** and has not undergone external peer review. Each entry includes exact formal definitions, boundary calibrations (nearest known true and false regimes), and open questions.
+> **Note:** The open entries are **unproved conjectures**. Internal checks are not external peer review. [#7 was refuted](SIDE_RESULTS.md) and retains its original number. Each entry includes exact formal definitions, boundary calibrations (nearest known true and false regimes), and open questions.
 
-See [`CONJECTURES.md`](CONJECTURES.md) for all **32 open conjectures** in a single document, or browse individual statements below. Conjecture `#25` marks the repository's first **Rung 3** entry, completing the three-rung non-relativizing logarithmic power-series chain (`#17` Rung 1 $\to$ `#20` Rung 2 $\to$ `#25` Rung 3), `#28` extends that Rung 3 framework into every positive characteristic $p \ge 2$, and `#32` climbs `#28` to unbounded-internal-degree border arithmetic circuits.
+See [`CONJECTURES.md`](CONJECTURES.md) for all **32 numbered entries** (31 open, 1 refuted) in a single document, or browse individual statements below. Conjecture `#25` marks the repository's first **Rung 3** entry, completing the three-rung non-relativizing logarithmic power-series chain (`#17` Rung 1 $\to$ `#20` Rung 2 $\to$ `#25` Rung 3), `#28` extends that Rung 3 framework into every positive characteristic $p \ge 2$, and `#32` climbs `#28` to unbounded-internal-degree border arithmetic circuits.
 
 ## Conjectures
 
@@ -16,7 +16,7 @@ See [`CONJECTURES.md`](CONJECTURES.md) for all **32 open conjectures** in a sing
 | 4 | [`proof-complexity-bitphp-advice-ns2-r1`](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md) | Advice-Robust $\mathbb{F}_2$-Nullstellensatz Degree Lower Bound for the Bit Pigeonhole Principle | Proof Complexity | Rung 1 |
 | 5 | [`algorithmic-method-poly6-fourier-r1`](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md) | Quadratic-in-Degree Fourier Growth for Degree-$d$ Polynomials Modulo 6 | Algorithmic Method & Circuit Lower Bounds | Rung 1 |
 | 6 | [`algebraic-gct-chow-edeg-r2`](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) | Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering | Algebraic Complexity & GCT | Rung 2 |
-| 7 | [`rigidity-tensors-disjointness-vol-r1`](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) | Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices | Matrix Rigidity & Linear Circuits | Rung 1 |
+| 7 | [`rigidity-tensors-disjointness-vol-r1`](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) | [**Refuted**](SIDE_RESULTS.md) · Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices | Matrix Rigidity & Linear Circuits | Rung 1 |
 | 8 | [`magnification-meta-nonadaptive-mkp-r2`](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) | Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs | Hardness Magnification & Meta-Complexity | Rung 2 |
 | 9 | [`rigidity-tensors-spiky-rank-r1`](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) | Quadratic $\gamma_2$-Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices | Matrix Rigidity & Linear Circuits | Rung 1 |
 | 10 | [`algorithmic-method-small-field-prg-r1`](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) | Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields | Algorithmic Method & Circuit Lower Bounds | Rung 1 |

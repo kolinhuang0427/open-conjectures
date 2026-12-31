@@ -1,8 +1,8 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **32 open conjectures** in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **32 numbered entries** (31 open, 1 refuted) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
-> **Note:** Every entry below is an **unproved mathematical conjecture** and has not undergone external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
+> **Note:** Open entries are **unproved mathematical conjectures**. Internal checks are not external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
 ---
 
@@ -244,6 +244,9 @@ Work over the complex numbers $\mathbb{C}$. Let $\mathbf{x} = (x_1, \dots, x_n)$
 ---
 
 ### 7. [`rigidity-tensors-disjointness-vol-r1`](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md): Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices
+
+> [!WARNING]
+> **Refuted on 2026-12-31.** See the [counterexample and independent audit](SIDE_RESULTS.md). The original text follows for reference.
 
 - **Arena**: Matrix Rigidity & Linear Circuits (`Rung 1`)
 

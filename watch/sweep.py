@@ -23,6 +23,10 @@ ID = re.compile(r'(?i)(?:(hexagon(?:math\.org/|:))?(\b\d{4}\.\d{4,5}|math/\d{7})
 
 
 def identifiers(text):
+    # Hexagon and arXiv can assign the same number to unrelated papers.
+    # A Markdown link's numeric caption is not a second, arXiv citation.
+    text = re.sub(r'\[(\d{4}\.\d{4,5})(?:v\d+)?\]\((https?://hexagonmath\.org/\1(?:v\d+)?/?)\)',
+                  r'\2', text, flags=re.I)
     for h, ax, tr in ID.findall(text):
         yield tr.upper() if tr else ('hexagon:' if h else 'arxiv:') + ax
 

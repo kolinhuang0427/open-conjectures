@@ -1,9 +1,9 @@
 # 2026-12-31 public GitHub snapshots. SHA is the blob or tree when available.
 gh-1337isnot1337-solved-conjectures-CONTENTS.md	https://github.com/1337isnot1337/solved-conjectures/blob/main/CONTENTS.md	22c9efb26333a03b8b96afc6204651397dd88acc
 gh-1337isnot1337-solved-conjectures-HISTORY.md	https://github.com/1337isnot1337/solved-conjectures/blob/main/HISTORY.md	68f5206a64eafdd51dc4d8b444fa03fa35272fe0
-gh-openai-math-README.md	https://github.com/openai/math/blob/main/README.md	a562c93476883e92700b4d5c0f9a5c9dd153ed23
-gh-openai-math-CONTENTS.md	https://github.com/openai/math/blob/main/CONTENTS.md	4a17f5a546ac56194236ec1f8c0c47b37da9f375
-gh-openai-math-history.md	https://github.com/openai/math/blob/main/history.md	13684188e0a38dd9a8992050bc096cd588cbab35
+gh-openai-math-README.md	https://github.com/openai/math/blob/main/README.md	b57a90f3bc4e8e8561a4f82f86d1a15253e4be61
+gh-openai-math-CONTENTS.md	https://github.com/openai/math/blob/main/CONTENTS.md	89355037a3d6f344f8492c1ed63ff59bf2e1099c
+gh-openai-math-history.md	https://github.com/openai/math/blob/main/history.md	46b5d8f947bb508dc80f8b37d37bae998912667f
 gh-google-deepmind-formal-conjectures-README.md	https://github.com/google-deepmind/formal-conjectures/blob/main/README.md	51dc418f2f0d9d2eafc538b5269bd94529b7e088
 gh-leanprover-community-mathlib4-README.md	https://github.com/leanprover-community/mathlib4/blob/master/README.md	a95ab4463d4ce2b98d2fe1602224a8b4390de24d
 gh-ArtificialZeng-AI-Has-Taste-README.md	https://github.com/ArtificialZeng/AI-Has-Taste/blob/main/README.md	e08262dbf22928e557617f0a3b0599e3f00dbd2d
@@ -47,3 +47,7 @@ gh-blakestone-x-math-symbolic-spiky.md	https://github.com/blakestone-x/math/blob
 gh-jacobalansussman-wht-fewer-operations-README.md	https://github.com/jacobalansussman/wht-fewer-operations/blob/main/README.md	3f753583075d2a5555ad34874188450887010212
 gh-jacobalansussman-periodic-table-of-obstructions-README.md	https://github.com/jacobalansussman/periodic-table-of-obstructions/blob/main/README.md	c3d03821a11d52447d7a64f815966e171c8d2df1
 gh-cslib-community-cslib-frontier-results-jukna-2012.md	https://github.com/cslib-community/cslib-frontier/blob/main/results/jukna-2012.md	1a006050b3808975e1ecf6a175a63dbffaba85c8
+gh-10m-u-open-problems-catalog-README.md	https://github.com/10m-u/open-problems-catalog/blob/main/README.md	7b5c428808401329d6d671dbfab0b18f2a1feeb0
+gh-fortnow-proof-explainer-README.md	https://github.com/fortnow/proof-explainer/blob/main/README.md	99b0f66b79cc69fe175a16423f176f98c2136146
+gh-Zollicoff-public-cs-math-results-README.md	https://github.com/Zollicoff/public-cs-math-results/blob/main/README.md	1fa4f6be609672a3e7c5762ad3b625937b182718
+gh-6-clank-lab-README.md	https://github.com/6/clank-lab/blob/main/README.md	78546ff669fe00bc30c576d511589c8b2c681153

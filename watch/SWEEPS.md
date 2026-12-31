@@ -80,3 +80,22 @@ Searched GitHub code (limit 15 per query, default branches) for the alternative 
 Fetched six new documents across five repositories through GitHub and verified each local snapshot against the returned blob ID. See the last six rows of [the manifest](github.tsv). The 22:31:32 cached sweep matched 108 internal files in 39 folders against the enlarged watch. The cs.DS listing still omitted one record. Examined identifier hits and selected alias matches. Cslib's Jukna §§5.7–5.8 entries concern the structure of protocol leaves and the characterization of cylinder intersections. The Walsh operation counts concern a different circuit model. The [spiky-rank and determinant leads](LEADS.md) distinguish algebraic inputs, bounded coefficients and formalization of already tracked results. No resolution identified here.
 
 At 22:18–22:19 the arXiv API returned HTTP 429 on each of `inclusion-exclusion formulas`, `inclusion-exclusion formula`, `inclusion-exclusion coefficients`, `Möbius functions of lattices`, `Möbius number`, `Möbius functions of finite lattices` and `Möbius function of a lattice` (quoted all-field searches). OpenAlex searches on formulas and finite lattices were also rate-limited. Crossref `query.title=Simplifying inclusion exclusion formulas` (limit 3) provided a relevant abstract. This follow-up does not exhaust citing papers or establish the novelty of either equivalence. No pre-promotion gate.
+
+## 2026-12-31 · 22:39–22:43 UTC · fast sources and new repositories
+
+The GitHub code search follow-up used the default branch, limit 20.
+
+| Query | Files returned |
+|---|---:|
+| `"monomial complexity" "coefficient" "Boolean functions"` | 1 |
+| `"Möbius function" "spiky" "lattice"` | 2 |
+| `"spiky rank" "gamma2"` | 0 |
+| `"gamma_2" "linear circuits" "depth"` | 20 |
+| `"volume" "spiky rank" "degree"` | 6 |
+| `"determinant" "depth-two" "wire" "Hadamard"` | 20 |
+
+Inspected selected snippets and added three repository indexes and the [companion readings](LEADS.md). Read the source TeX for sections of Hampton–Khan papers 03, 05, 11 and 12 via GitHub at `MCSP_Threshold_LowerBounds/main.tex`, `Threshold_Magnification_Compilers/main.tex`, `KW_PhaseTransitions/main.tex` and `UniformMarginal_SoS_PC/main.tex`. Their IDs are Hexagon IDs. A preliminary arXiv lookup instead gave unrelated papers such as a Liénard equation article at 2612.11617v1. Updated the parser so numeric link captions to Hexagon do not create false arXiv matches. Verified all twelve links in this index and a mixed test with both repositories using the same number. The public index files are in the [manifest](github.tsv). The four TeX files were ad hoc snapshots.
+
+At 22:42:27 the ECCC refresh found no new or changed year-list items. The GitHub connector found three changes among 44 tracked files. Replaced the three OpenAI Math snapshots (README, history and CONTENTS) after comparing blob IDs and inspecting the differences. The [31 December additions](https://github.com/openai/math/blob/main/history.md) announce families 388–391 on Navier–Stokes, the arithmetic tensor curve, cosmic censorship and Newtonian dynamics. The determinant references in the arithmetic collection concern spectral or regularized determinants. No direct resolution identified. These are announcements, with no assessment of their validity.
+
+GitHub issues and PR queries repeated the 22:14 sweep with `updated:>=2026-12-31T22:14:00Z`. Both searches returned the Kelly–Ulam reconstruction title. The six repository queries from that sweep with `pushed:>=2026-12-31T22:14:00Z` returned one repository, [Clank Lab](https://github.com/6/clank-lab). Added its README. Rectangle and composite-modulus hits concern tiling and graph homomorphisms respectively. The final cached pass at 22:43:11 matched 119 files in 39 folders, with 52 GitHub snapshots. One cs.DS item is still absent. Directory listings and the older issue-list snapshots were not replaced. Search completeness remains limited by indexing, caps and reliance on selected excerpts.

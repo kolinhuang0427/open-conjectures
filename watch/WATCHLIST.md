@@ -16,6 +16,8 @@ Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/y
 
 - The [22:31 follow-up](SWEEPS.md) adds five repositories for **64 distinct sources** in all. Track [Tomar's accompanying Lean notes](https://github.com/tejasvi/inner-product-kronecker-lean), [the Blakestone scoreboard and symbolic spiky-rank proof](https://github.com/blakestone-x/math), [Walsh circuits](https://github.com/jacobalansussman/wht-fewer-operations), [the obstruction catalogue](https://github.com/jacobalansussman/periodic-table-of-obstructions) and [the Cslib Jukna coverage audit](https://github.com/cslib-community/cslib-frontier). Six new files, including two from Blakestone, are in the manifest.
 
+- Also watch the indexes of [10m-u/open-problems-catalog](https://github.com/10m-u/open-problems-catalog), [fortnow/proof-explainer](https://github.com/fortnow/proof-explainer) and [Zollicoff/public-cs-math-results](https://github.com/Zollicoff/public-cs-math-results). The last collection uses Hexagon identifiers. Numeric overlap with arXiv does occur. Adding [Clank Lab](https://github.com/6/clank-lab) brings the watch to **68 distinct sources** including 36 repositories.
+
 ## Slower sources
 
 Check several times per day. [Additional endpoints and exact search URLs](sources.tsv) record the 2026 pass, including the venue pages and citation requests.

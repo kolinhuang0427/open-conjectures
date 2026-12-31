@@ -13,7 +13,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 6 | [Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) | algebraic-gct | 2 | promoted |
 | 7 | [Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) | rigidity-tensors | 1 | settled-elsewhere |
 | 8 | [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) | magnification-meta | 2 | settled-elsewhere |
-| 9 | [Quadratic Gamma-2 Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) | rigidity-tensors | 1 | promoted |
+| 9 | [Quadratic Gamma-2 Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) · [calibration note](conjectures/rigidity-tensors-spiky-rank-r1/CALIBRATION.md) | rigidity-tensors | 1 | promoted |
 | 10 | [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) | algorithmic-method | 1 | settled-elsewhere |
 | 11 | [Two-Thirds Polynomial Replacement-Rank Lower Bound for the Explicit Trace-of-Inverse Matrix](conjectures/non-relativizing-trinv-rrank-r1/CONJECTURE.md) | non-relativizing | 1 | promoted |
 | 12 | [Boolean-Ideal Cancellation Rank for Non-Linear roABP-IPS](conjectures/proof-complexity-roabp-cancel-rank-r1/CONJECTURE.md) | proof-complexity | 1 | promoted |

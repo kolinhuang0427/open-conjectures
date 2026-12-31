@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **32 numbered entries** (25 open, 3 settled elsewhere, 4 under review) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **32 numbered entries** (25 open, 5 settled elsewhere, 2 under review) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Open entries are **unproved mathematical conjectures**. Internal checks are not external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -289,8 +289,8 @@ Let $N \ge 1$ be an integer. All matrices below have entries in $\mathbb{R}$.
 
 ### 8. [`magnification-meta-nonadaptive-mkp-r2`](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md): Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs
 
-> [!IMPORTANT]
-> **Under review.** [Open Math Results #336](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #336](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md) · [Local audit](conjectures/magnification-meta-nonadaptive-mkp-r2/AUDIT.md). The original text follows for reference.
 
 
 - **Arena**: Hardness Magnification & Meta-Complexity (`Rung 2`)
@@ -836,8 +836,8 @@ where $u, v \in \mathbb{C}^w$ and each matrix $M^{(k)}(x) = A_0^{(k)} + \sum_{i=
 
 ### 21. [`communication-krw-kparty-slice-removal-r2`](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md): Polynomial-Exponent $k$-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections
 
-> [!IMPORTANT]
-> **Under review.** [Open Math Results #737](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #737](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md) · [Local audit](conjectures/communication-krw-kparty-slice-removal-r2/AUDIT.md). The original text follows for reference.
 
 
 - **Arena**: Communication Complexity & KRW (`Rung 2`)

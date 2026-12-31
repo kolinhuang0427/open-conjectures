@@ -12,7 +12,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 5 | [Quadratic-in-Degree Fourier Growth for Degree-d Polynomials Modulo 6](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md) | algorithmic-method | 1 | promoted |
 | 6 | [Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) | algebraic-gct | 2 | promoted |
 | 7 | [Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) | rigidity-tensors | 1 | settled-elsewhere |
-| 8 | [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) | magnification-meta | 2 | contested |
+| 8 | [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) | magnification-meta | 2 | settled-elsewhere |
 | 9 | [Quadratic Gamma-2 Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) | rigidity-tensors | 1 | promoted |
 | 10 | [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) | algorithmic-method | 1 | settled-elsewhere |
 | 11 | [Two-Thirds Polynomial Replacement-Rank Lower Bound for the Explicit Trace-of-Inverse Matrix](conjectures/non-relativizing-trinv-rrank-r1/CONJECTURE.md) | non-relativizing | 1 | promoted |
@@ -25,7 +25,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 18 | [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) | proof-complexity | 1 | settled-elsewhere |
 | 19 | [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) | proof-complexity | 1 | contested |
 | 20 | [Quadratic-in-Width Logarithmic Power-Series Vanishing Order Bound for Commutative Algebraic Branching Programs](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md) | non-relativizing | 2 | promoted |
-| 21 | [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) | communication-krw | 2 | contested |
+| 21 | [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) | communication-krw | 2 | settled-elsewhere |
 | 22 | [Sharp Degree-k PTF Parity-Covering Bound for k-Equality and Exponential Separation of the Semantic Q-PTF_k QBF Hierarchy](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md) | proof-complexity | 2 | promoted |
 | 23 | [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) | algebraic-gct | 2 | promoted |
 | 24 | [Mod-2 Eisenstein Lattice Nuclear-Norm Lower Bound for F_4 Kronecker Powers](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md) | algorithmic-method | 2 | promoted |
@@ -37,7 +37,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 30 | [Composite-Modulus MOD_6 Accepting-Set Lattice Nuclear Norm for IP_5](conjectures/algorithmic-method-mod6-ip5-nuc-r2/CONJECTURE.md) | algorithmic-method | 2 | promoted |
 | 31 | [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) | communication-krw | 2 | promoted |
 | 32 | [Characteristic-p Multiplicative-Shift Vanishing Order Bound for Unbounded-Internal-Degree Border Arithmetic Circuits](conjectures/non-relativizing-border-vp-charp-shift-ord0-r3/CONJECTURE.md) | non-relativizing | 3 | promoted |
-| — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/PITCH.md) | algebraic-gct | 2 | pitched |
+| — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | checking |
 | — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/PITCH.md) | algorithmic-method | 2 | pitched |
-| — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/PITCH.md) | proof-complexity | 2 | pitched |
+| — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | checking |
 | — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | checking |

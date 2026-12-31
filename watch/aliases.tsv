@@ -1,0 +1,34 @@
+# Baseline number, signal phrases separated by |, and selected surnames
+1	border Waring|Waring rank|error degree|tensor degeneration|debordering	Shpilka Dutta Lysikov Ganesh Koiran Oliveira
+2	KRW|strong composition|standard composition|formula size|Karchmer Wigderson	Meir Chukhin Kulikov Mihajlin Smal Tal
+3	heavy split|set multilinear|low degree PIT|integer quotient|low degree identity testing	Chukhin Gajulapalli Golovnev Mihajlin
+4	bit PHP|bit pigeonhole|Nullstellensatz|Romantica|FPHP	Pang Fleming Mikša Nordström
+5	Fourier growth|modular polynomials|Poly 2 6|polynomials modulo 6	Lee Lovett Nareddy Viola
+6	Chow rank|border depth 3|error degree|debordering|product plus power	Bhat Dutta Shringi Kumar
+7	depth 2 linear|depth two linear|balanced volume|Schatten|disjointness|colored volume	Alman Li Ye Williams
+8	non adaptive permutation|inversion conflict|permutation inversion|nonadaptive inversion|MKP|MKTP	Gajulapalli Golovnev King
+9	spiky rank|blocky rank|equality rank|factorization norm|gamma 2|nonsingular difference	Hambardzumyan Myasnikov Riazanov Shirley Shraibman Hatami
+10	indecomposable polynomials|low degree polynomials over|equidistribution of polynomials|polynomial size fields	Derksen Viola Cohen Goldgraber Doron
+11	trace of inverse|replacement rank|trace inverse|polynomial replacement	Korten Pitassi Impagliazzo
+12	roABP|roABPs|Boolean ideal|cancellation rank|ideal proof system|nonlinear IPS	Behera Limaye Ramanathan Srinivasan Chatterjee Ghosal Mukhopadhyay Sinhababu
+13	Hamming distance|low rank matrix rigidity|Boolean rigidity|gap Hamming	Alman Liang
+14	3 XOR|3XOR|zero error disperser|demi bits|proof complexity generators	Li Ren Zhong
+15	cylinder intersections|slice cover|slice removal|grid norms|number on forehead	Kelley Lyu
+16	support tree|DeMorgan|De Morgan|formula size depth|sub permutation matrix	Rossman
+17	logarithmic power series|logarithmic differentials|order of vanishing|vanishing order|depth 3 PIT|hitting sets from derivations	Bhardwaj Saptharishi Shastri Sinhababu Volkovich
+18	CPLS|coloured PLS|colored PLS|interpolation moment|Sherali Adams	Acheampong Davis Robere
+19	lossy SoD|lossy iter|Sherali Adams|pseudoexpectation|pseudo expectation	Acheampong Davis Robere
+20	logarithmic power series|order of vanishing|vanishing order|algebraic branching program|algebraic branching programs|hitting sets from derivations	Bhardwaj Saptharishi Volkovich Binyamini
+21	cylinder intersections|slice removal|grid norms|number on forehead|NOF	Kelley Lyu Meka Lovett Wang Yang
+22	parity cover|parity covering|k equality|PTF|QBF|semantic QBF|polynomial threshold function	Beyersdorff Kasche Spachmann
+23	read once formula|read once formulas|read 4|hardness of representation|ROF|ROFs	Kaplan Shpilka Volkovich
+24	Eisenstein lattice|nuclear norm|Kronecker powers|finite Fourier transforms|depth two linear	Tomar Ye Alman Guan Padaki
+25	logarithmic power series|hitting sets from derivations|vanishing order|order of vanishing|polynomial identity testing|VPSPACE	Bhardwaj Saptharishi Carmosino Gupta Volkovich
+26	Eisenstein lattice|Schatten|Kronecker powers|Walsh Hadamard|finite Fourier transforms|bounded depth linear	Tomar Alman Guan Padaki
+27	torus polynomial|torus polynomials|torus approximation|correlation bound for majority|majority vs ACC	Bhrushundi Hosseini Krishan Vishwanathan Wesonga Osaki Mori
+28	multiplicative shift|vanishing order|order of vanishing|polynomial identity testing|VPSPACE|hitting sets from derivations	Bhardwaj Saptharishi Chukhin Gajulapalli
+29	3 XOR|3XOR|zero error disperser|demi bits|proof complexity generators|3 Avoid	Li Ren Zhong Gajulapalli Saraogi
+30	accepting set|composite moduli|composite modulus|MOD 6|nuclear norm	Tomar Alman Guan Padaki Williams
+31	triangle DAG|constant gadget|monotone circuit|monotone circuits|cutting planes|lifting theorem|lifting theorems	Beame Koroth Rao Sheshadri McGuire Robere
+32	multiplicative shift|vanishing order|border arithmetic|approximate polynomial satisfiability|integral closure membership|VPSPACE	Chukhin Gajulapalli Worrell Agarwal Gupta Volkovich
+algorithmic-method-monomial-fourier-r2	monomial Fourier|Fourier growth|modular polynomials	Lee Lovett Nareddy Viola

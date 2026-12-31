@@ -1,0 +1,49 @@
+# Watch sweep log
+
+## 2026-12-31 · 21:03–21:18 UTC · initial baseline
+
+**Seven promoted entries have direct external claims pending local audit.** [Open Math Results](https://github.com/kolinhuang0427/open-math-results/blob/9e38b0df294ff9d76b13035a53a43b37ca5b7f79/README.md) lists 1,976 results. I read the seven matching source documents and verified their blob identifiers against that public commit. The links below give the exact external source and the issue to audit. I notified the coordinator. No published statement or status was changed by the watcher.
+
+| Local report | Public entry | Scope of claim |
+|---|---:|---|
+| [#7](../conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md) | 335 | Same invertible-difference counterexample found internally, including the obstruction below 4/3 |
+| [#8](../conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md) | 336 | Selector from induced matchings violates the independence bound |
+| [#10](../conjectures/algorithmic-method-small-field-prg-r1/CONTESTED.md) | 361 | Degree 546 over the field of order $17^6$ |
+| [#16](../conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md) | 374 | Five-variable monotone formula defeats concentration |
+| [#18](../conjectures/proof-complexity-cpls-cheb-psd-r1/CONTESTED.md) | 378 | Negative moment at $t=2,n=8$ |
+| [#19](../conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) | 1694 | Claimed proof of positivity over the full parameter range |
+| [#21](../conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md) | 737 | Four-party counterexample. No three-party witness for #15 here |
+
+### Coverage
+
+No earlier snapshot was available to date additions. Cache growth during the baseline is distinct from new announcements. At 21:17:57 UTC, `.venv/bin/python watch/sweep.py --save` indexed 53 text files in 36 folders. This included every promoted entry #1–32 and drafts `algebraic-gct-mixed-profile-edeg-r2`, `algorithmic-method-monomial-fourier-r2`, `proof-complexity-parity-argmax-r2` and `rigidity-tensors-weighted-load-r2`. [The watchlist](WATCHLIST.md) names sources and cache instructions. [Gate 2 for reciprocal weights](GATE2-weighted-load.md) was a separate targeted comparison.
+
+- arXiv recent pages displayed 24, 25, 29, 30 and 31 December. Counts by category were cs.CC 112, cs.LO 73, cs.DS 197, cs.DM 62, math.CO 622, math.AC 69, math.AG 266, math.LO 87, quant-ph 667 and cs.CR 309. These sum to 2,464 records with 2,207 unique IDs. The last category used only titles and IDs for proofs and draft identifiers. cs.DS advertised 198 entries but showed 29 of 30 on 24 December. The final 50-record page also ended at item 197. No missing title was inferred.
+- [ECCC 2026](https://eccc.weizmann.ac.il/year/2026/) showed 382 records through TR26-383, with authors, titles and short abstracts. [TR26-093](https://eccc.weizmann.ac.il/report/2026/093/) was retrieved separately. The RSS feed contained ten overlapping items. Direct pages for 18 earlier cited reports supplemented the index.
+- The arXiv reference lookup covered 60 modern IDs and the separate math/9702229 page. [Hexagon 2612.03044v1](https://hexagonmath.org/2612.03044v1) in #29 is a different namespace from the arXiv ID of the same digits. All 95 distinct local arXiv, Hexagon and ECCC identifiers had textual hits. A hit can simply identify a citation. Explicit version changes for promoted sources included [2511.08050v2](https://arxiv.org/abs/2511.08050v2) and [2612.00720v8](https://arxiv.org/abs/2612.00720v8).
+- Indexed 212 STOC, 174 FOCS and 243 SODA records. LIPIcs pages yielded 44 CCC, 120 ITCS, 194 ICALP, 45 SAT and 80 APPROX/RANDOM records, including any front matter matching the parser. Journal pages yielded 48 Springer article cards and 29 Theory of Computing links. These are parsed rows. Completeness against proceedings was not established. DBLP returned challenge pages, so coverage came from venue and publisher sites.
+- Citation searches used OpenAlex `filter=cites:<work>` for 2211.07055, 2506.16397, 2509.14489, 2602.23503, 2603.15565, 2608.10179, 2609.34436 and 2612.00720 (first 100 per work). The [request manifest](sources.tsv) records these and nine topic searches around #7/#9 on both arXiv and OpenAlex. No earlier #7 resolution emerged there. The direct GitHub match supersedes that preliminary negative result.
+- The 42 public GitHub index snapshots yielded seven distinct exact promoted slug matches, counting mirrors and repeated lines only once. GitHub issues #3969 through #3870 and PRs #3969 through #3868 were sampled on solved-conjectures, without comments. The Hexagon RSS feed supplied 50 items and Is it solved? supplied 35. The other sites were screened at the linked page or list level. CCC's program and the Dagstuhl Reports index do not cover all seminar handouts or problem sessions.
+
+Matching used [aliases and selected author surnames](aliases.tsv), headers, titles, slugs and IDs across all local folders. A large share of the 3,961 author and 1,202 alias matches came from common names and repeated records. The 197 ID hits and 11 exact slug hits were prioritized. These are string matches. Reading the relevant definitions remains necessary. Only selected papers received full-text inspection. No X search, private repository access or claim of exhaustive coverage.
+
+### GitHub discovery queries
+
+GitHub repository search, first page of up to 50 each. The first five returned 18, 2, 50, 50 and 29 rows respectively. Two broad searches reached the cap. The exact companion repository was absent from public-only results. The owner query found the separately named public results repository.
+
+```text
+conjectures "complexity" is:public pushed:>2026-10-01
+"open problems" "circuit" is:public pushed:>2026-10-01
+"open problems" "AI" is:public created:>2026-11-01
+"conjectures" "solved" is:public pushed:>2026-12-01
+"lower bounds" "complexity" is:public pushed:>2026-12-01
+"spiky rank" is:public
+"Schatten" "volume" is:public
+"Schatten" "linear circuits" is:public
+"linear circuits" "depth-2" is:public
+"blocky rank" is:public
+"spiky rank" in:readme is:public
+"Schatten" "linear circuits" in:readme is:public
+open-math user:kolinhuang0427 is:public in:name
+user:kolinhuang0427 is:public
+```

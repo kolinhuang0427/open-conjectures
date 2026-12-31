@@ -3,14 +3,14 @@ slug: magnification-meta-nonadaptive-mkp-r2
 title: Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs
 arena: magnification-meta
 rung: Rung 2
-status: contested
-updated: "2026-12-31T21:18:44Z"
+status: settled-elsewhere
+updated: "2026-12-31T21:22:07Z"
 ---
 
 # Conjecture: Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs (`magnification-meta-nonadaptive-mkp-r2`)
 
-> [!IMPORTANT]
-> **Under review.** [Open Math Results #336](CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #336](CONTESTED.md) · [Local audit](AUDIT.md). The original text follows for reference.
 
 ## Formal Definitions
 

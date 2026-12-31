@@ -10,7 +10,7 @@ Debordering restricted sums still leaves general arithmetic circuits and the Boo
 - R1 · #1 [Quadratic Waring Error-Degree Bound for Border Waring Rank](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md) (promoted)
 - R2 · #6 [Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) (promoted) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md)
 - R2 · #23 [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) (promoted) · Related [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md), [#20](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md)
-- R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/PITCH.md) (pitched) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md), [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md)
+- R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) (checking) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md), [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md)
 
 ## algorithmic-method
 
@@ -30,7 +30,7 @@ Transferring a communication bound to general Boolean circuit size requires more
 - R1 · #2 [Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md) (promoted)
 - R1 · #15 [Self-Normalized Polynomial Fractional Slice-Cover Inequality for 3-Cylinder Intersections](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) (promoted)
 - R1 · #16 [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) (contested)
-- R2 · #21 [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) (contested)
+- R2 · #21 [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) (settled-elsewhere)
 - R2 · #31 [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) (promoted) · Related [#2](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md), [#15](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md), [#16](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md), [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md)
 
 ## magnification-meta
@@ -38,7 +38,7 @@ Transferring a communication bound to general Boolean circuit size requires more
 Connect the restricted constructions to a magnification theorem with all size and locality hypotheses met.
 
 - R1 · #14 [Zero-Error Dispersion for Disjoint 3-XOR Linear Families at Linear Stretch and Square-Root Entropy Deficiency](conjectures/magnification-meta-disjoint-3xor-disperser-r1/CONJECTURE.md) (promoted) · Related [#8](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md)
-- R2 · #8 [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) (contested)
+- R2 · #8 [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) (settled-elsewhere)
 - R2 · #29 [Zero-Error Dispersion for Distinct Overlapping 3-XOR Linear Families up to Stretch N/2 and Deficiency Theta(N^{2/3})](conjectures/magnification-meta-distinct-3xor-disperser-r2/CONJECTURE.md) (promoted) · Related [#14](conjectures/magnification-meta-disjoint-3xor-disperser-r1/CONJECTURE.md), [#8](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md)
 
 ## non-relativizing
@@ -62,7 +62,7 @@ A lower bound in one restricted calculus leaves other propositional proof system
 - R1 · #18 [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) (settled-elsewhere)
 - R1 · #19 [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) (contested)
 - R2 · #22 [Sharp Degree-k PTF Parity-Covering Bound for k-Equality and Exponential Separation of the Semantic Q-PTF_k QBF Hierarchy](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md) (promoted) · Related [#4](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md), [#18](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md)
-- R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/PITCH.md) (pitched) · Related [#22](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md)
+- R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) (checking) · Related [#22](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md)
 
 ## rigidity-tensors
 

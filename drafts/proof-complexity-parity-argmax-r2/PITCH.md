@@ -5,7 +5,7 @@ arena: proof-complexity
 rung: Rung 2
 status: pitched
 owner: scout_proof
-updated: "2026-12-31T21:15:21Z"
+updated: "2026-12-31T21:17:51Z"
 recalibrations: 0
 links_to:
   - proof-complexity-ptfk-parity-cover-r2
@@ -71,6 +71,8 @@ multiclass parity argmax
 ~~~
 
 The arXiv hits were 2511.08050v2 above and a non-Gaussian component analysis paper, 2612.01527v1, by title. I checked OpenAlex works search labels for the first five queries with up to ten results each and the next six with up to twenty. The final six OpenAlex requests returned HTTP 429. GitHub repository metadata searches on the first five returned zero. Crossref bibliographic searches on those five were limited to ten titles each, with HTTP 429 on the second and third. The companion open-math raw README under `main` returned 404. Repository searches did not cover all code, and the checks missed private work, unindexed manuscripts, X and many equivalent formulations. No matching settlement or preemption surfaced in this bounded search.
+
+**Addendum at 21:17 UTC.** The separate [open-math-results index](https://github.com/kolinhuang0427/open-math-results) became available. Searched `QBF|k-equality|Beyersdorff|argmax|polynomial.threshold|PTF|parity-cover`, checked the stated targets of entries #452, #471 and #1479 in their `PROOF.md` files, and found bounded independence, a weight/degree tradeoff and low-weight approximation for individual thresholds. The other index matches include CAQE, QBF space versus width and games on 3CNF. The internal rerun picked up the algebraic draft citing this folder by name. No new overlap appeared. The direct enumerator `python3 drafts/proof-complexity-parity-argmax-r2/notes/enumerate_slices.py` also eliminated 28 rows in all 42 branches without invoking a solver. It shares the cube generator and slice representatives with the Z3 search.
 
 **Escalate to Rung 2.** Triage authorized the stronger hierarchy and exact fixed-$k$ rate after this screen.
 **Stop** if a winning set beats the bound, the response extraction breaks, or a prior theorem settles the full inequality.

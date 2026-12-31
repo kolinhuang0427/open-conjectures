@@ -2,7 +2,6 @@
 from itertools import combinations, permutations, product
 from collections import Counter
 
-import z3
 
 
 def require(ok, message):
@@ -61,6 +60,7 @@ def slice_representatives():
 
 
 def three_blocks():
+    import z3
     reps = slice_representatives()
     edges = cubes(2, 3)
     q = z3.Solver()

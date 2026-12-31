@@ -54,3 +54,11 @@ The following command tested 47,586 unordered pairs on four bits across six rati
 In the [mixed-profile problem](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md), take over $\mathbb C$ the closure of sums of two products of three linear forms each. For six variables and nonzero Hessian determinant, the [opening argument and symbolic replay](drafts/algebraic-gct-mixed-profile-edeg-r2/notes/attack-01.md) give output error degree at most two. This includes collisions at a cube with offsets vanishing at different orders. For those collisions, a quadratic relation forces the residual cubic to depend on at most two independent forms. The four resulting arcs have degree two, with limiting Hessian determinants $-36x^6,-4x^6,-16x^6,-64x^6$ in the respective normal forms. Contacts at products other than a cube are handled separately by arcs of degree at most one.
 
 Run the note's Python block using `.venv/bin/python` with SymPy. The four outputs and determinants were replayed, and a separate spot check found no gap in the classification. This is an internal finding for review. The argument leaves the singular quadratic case and more general profiles unresolved.
+
+## 2026-12-31 · Recovering a vertex cover LP from four-party rectangles
+
+The [transfer argument](drafts/communication-krw-bipartition-cover-r2/notes/transfer.md) gives a limit formula for an explicit family over **any finite abelian group** of order $q$. Let $T$ consist of zero-sum tuples in four specified sets and write $\mu=|T|/q^3>0$. For $\mu\le 1/q$, the cost of the rectangle cover converges to the fractional vertex cover number of $T$ divided by $q$. At higher densities the formula includes a bound on the largest weight in each part. The argument gives a finite error bound and an exact example showing why the size constraint matters for general targets.
+
+The limit formula is independent of the [four-party conjecture](drafts/communication-krw-bipartition-cover-r2/PITCH.md). The proposed rate would also bound the number of deletions needed to eliminate every zero sum. This implication remains conditional. The transfer extends the earlier bipartition construction. Internal proof and exact component checks only, pending independent review.
+
+`.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/transfer.py`

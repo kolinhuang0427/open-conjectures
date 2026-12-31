@@ -5,12 +5,12 @@ arena: communication-krw
 rung: Rung 2
 status: checking
 owner: coordinator
-updated: "2026-12-31T22:32:36Z"
+updated: "2026-12-31T22:35:38Z"
 recalibrations: 0
 links_to: [communication-krw-selfnorm-slice-removal-r1, communication-krw-kparty-slice-removal-r2]
 label: null
 verify_cmd: ".venv/bin/python drafts/communication-krw-bipartition-cover-r2/verify.py"
-identifiers: ["fractional slice removal", "cylinder intersections", "generalized rectangles", "average-free", "Behrend", "Kelley", "Lyu", "NOF", "2505.01587", "TR26-187", "2609.40273", "arithmetic removal", "sum-free", "1612.04172", "1804.08837", "2310.09584", "2309.06554"]
+identifiers: ["fractional slice removal", "cylinder intersections", "generalized rectangles", "average-free", "Behrend", "Kelley", "Lyu", "NOF", "2505.01587", "TR26-187", "2609.40273", "arithmetic removal", "sum-free", "1612.04172", "1804.08837", "2310.09584", "2309.06554", "1709.04440", "Fox", "Sauermann"]
 ---
 
 # Square-root loss for fractional rectangle covers of four-party cylinder intersections
@@ -66,6 +66,8 @@ $$
 Each $f_i$ omits party $i$. The independent shifts make the $L_{ij}$ uniform and independent. Conditional on the three edges among $1,2,3$, the other three edge labels map bijectively to $H$, so $f$ is uniform there. The predicate $E_q=[f\in\mathbb F_q c]$ has density $\rho=q^{-2}$. Equivalently all four values $f_i/c_i$ agree. Each input block has between $33$ and $36$ field elements. The cost scale in bits per block is therefore $\Theta(\log_2 q)$.
 
 In the number-on-forehead model each player sees all blocks except its own and can compute its corresponding value. Sample a public independent uniform two-bit string for each field element. Each player broadcasts the string of its value. Accept if all agree. This uses eight bits, accepts every positive input and on any negative input accepts with probability at most $1/4$ by considering a pair of distinct values.
+
+A direct reduction to a conjunction of ExactlyN tests faces a simple obstruction. A scalar visible to every player except $i$ must depend only on block $i$, since for each $j\ne i$ it must be unchanged when block $j$ varies. Set every field element to zero except $s_{12}=a e_1$ and $v_{12}=b e_1$ in blocks 3 and 4 for $a,b\in\{0,1\}$. The labels become $(ab,-ab,0,0)$, and $E_q$ accepts three corners of this square. A sum of four unary functions that is constant on those three corners is also constant on the fourth by subtraction. Any conjunction of such equalities has the same property. More general reductions or protocols remain possible.
 
 Define nondeterministic cost as $\lceil\log_2 N_q\rceil$, where $N_q$ is the least number of cylinder intersections contained in $E_q^{-1}(1)$ that cover it. A certificate specifies one piece and the four players check their own tests. Such covers exist since points are intersections. Equivalently $N_q$ is the least number of terms in an OR of ANDs of arbitrary predicates each omitting at least one entire block. For each term group its predicates by a choice of omitted block. Their conjunctions give four tests, and conversely four tests realize a term.
 
@@ -152,6 +154,7 @@ These bounds use the weaker $C(F)\ge |B|/(q+1)$ for the first estimate and $C(F)
 * [Kelley and Lyu, arXiv:2505.01587v2, §1, “An Open Question for k-party NOF”, and Theorem 4.1](https://arxiv.org/abs/2505.01587v2) ask about generalized rectangles and prove a three-party fractional result with minimum slice density $2^{-O(d)}$ and cost $2^{-\Omega(\sqrt d)}$. The present statement specifies the four-party case, the exact threshold $\mu$, a finite rate and a matching obstruction. [#15](../../conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) concerns three parties.
 * [Open Math Results #737, §§2–4](https://github.com/kolinhuang0427/open-math-results/blob/9e38b0df294ff9d76b13035a53a43b37ca5b7f79/targets/communication-krw-kparty-slice-removal-r2/COUNTEREXAMPLE.md) supplied the sphere parameters and the obstruction to #21 on singleton cuts. The [extension](notes/obstruction.md) uses private pairs on complements of edges to handle every cut.
 * [Wang, Wang and Wu, ECCC TR26-187, Theorem 1.1](https://eccc.weizmann.ac.il/report/2026/187/) give a linear nondeterministic lower bound at constant randomized cost for another function. The new target concerns the exact intermediate cost of the overlapping-label family. [Hambardzumyan, Pitassi, Sherif, Shirley and Shraibman, arXiv:2309.06554v1, Theorem 1](https://arxiv.org/abs/2309.06554v1) study ExactlyN, where each scalar input is visible to all players except one. Our label $f_i/c_i$ is computed from the other three blocks by player $i$. Other players can see partial information. A transfer of a protocol would need proof.
+* [Fox, Lovász and Sauermann, arXiv:1709.04440v3, Theorems 1.3 and 1.5](https://arxiv.org/abs/1709.04440v3) give polynomial cycle removal and disjoint-cycle estimates in $\mathbb F_p^n$ with exponents depending on $p$. These are stronger as density tends to zero with $p$ fixed. Our conditional bound is uniform over all finite abelian groups, including cyclic groups of growing prime order.
 * [Aaronson, arXiv:1612.04172v1, Theorem 1.1 and Corollary 1.2](https://arxiv.org/abs/1612.04172v1) connect a matching bound to triangle removal in cyclic groups. [Lovász and Sauermann, arXiv:1804.08837v2, Theorems 1.2–1.3](https://arxiv.org/abs/1804.08837v2) study multicolored sum-free sets in powers of cyclic groups, with matching exponential rates for fixed prime-power modulus. [Schoen, arXiv:2310.09584v1, Theorem 4](https://arxiv.org/abs/2310.09584v1) treats $x+y+z=3w$ in the integers. These address parts of the additive consequence. The proofs above use no external removal or communication estimates.
 
 ## Review record

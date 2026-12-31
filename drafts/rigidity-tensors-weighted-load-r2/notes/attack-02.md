@@ -272,3 +272,16 @@ were universal with fixed finite C, then taking \(b/d\to x-1\) for \(1\le x\le2\
 \(\alpha x^2+\beta\ge2x\)
 by the quadratic exponents of r,s and the nuclear lower bound. Interchanging the two counts gives its swapped version. Taking \(b/d\to\infty\) gives \(\alpha\ge1/2\), since \(\log_2 r=db+O(\log d)\) for \(b\ge d\), and similarly \(\beta\ge1/2\). For \(1/2\le\alpha\le1\), choose \(x=1/\alpha\) to get \(\alpha\beta\ge1\). The swapped case and the case of both exponents above one yield the same necessary condition. In particular the boundary \(\alpha+\beta=2\) forces both exponents to equal one. No sufficiency claim is made for this tradeoff.
 2026-12-31 22:46:49 UTC — checkpoint on asymmetric exponents.
+
+## Closure and receipts
+
+**KILLED for duplication.** See [the exact equivalence proof](attack-02-kill.md) for #9 in both directions, including the collision-tail estimate, exact real interpolation, weighted simulation and localization. The coordinator supplied the baseline #9 statement during the comparison. This finding ended the attack early. It is not a resolution of #9 and carries no survival verdict.
+
+The size-14 run started 22:29:25 UTC using
+
+```sh
+.venv/bin/python -u drafts/rigidity-tensors-weighted-load-r2/notes/attack-02-bound.py 14
+```
+
+At 22:48:00 UTC the last logged checkpoint was 35,000,000 visits and 1,239,989,655 branch cuts after 1109.93 CPU seconds, with incumbent 37. I interrupted my process at 22:48:04 UTC when the duplication was established. The file attack-02-bound14.log is partial. There is no size-14 optimality claim. The proposed additional experiments attack-02-ideals.py and attack-02-asymmetric.py were written but never run, and no result depends on either script. No review process is left running.
+2026-12-31 22:49:36 UTC — review closed on the equivalence finding.

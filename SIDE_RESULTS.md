@@ -126,6 +126,8 @@ $$
 $$
 Here $\mu$ is the target density and rectangles across all seven cuts must have density at least $\mu$. The exponent $5/8$ and asymptotic leading constant one are sharp. Four independent zero-sum tests, each omitting one party, attain $C(F)=\mu^{5/8}$ at arbitrarily small densities. This gives a proved regime of the [four-party draft](drafts/communication-krw-bipartition-cover-r2/DRAFT.md). Arbitrary cylinders are still open.
 
-The [independent tests](drafts/communication-krw-bipartition-cover-r2/notes/coset-review.py) check 1,012 cosets including noncommutative examples and 346,500 rectangle size pairs.
+The [independent review](drafts/communication-krw-bipartition-cover-r2/notes/coset-review.md) also gives $C(F)\le\sqrt\mu$ for all densities with equality at $\mu=1/4$. The [independent tests](drafts/communication-krw-bipartition-cover-r2/notes/coset-review.py) check 1,012 cosets including noncommutative examples and 346,500 rectangle size pairs.
 
 `.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/coset-review.py`
+
+The same review proposes the best additive term $\mu/2$ in place of $\mu$. This additional refinement awaits a separate proof review. The [integer checks](drafts/communication-krw-bipartition-cover-r2/notes/rounding-check.py) cover 595,665 possible numerical index profiles up to 60 and 10,000 odd parameters in the proposed sharpness family.

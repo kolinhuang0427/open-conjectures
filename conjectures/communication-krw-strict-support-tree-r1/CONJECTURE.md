@@ -3,11 +3,14 @@ slug: communication-krw-strict-support-tree-r1
 title: Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion
 arena: communication-krw
 rung: Rung 1
-status: promoted
-updated: "2026-12-02T14:51:57Z"
+status: contested
+updated: "2026-12-31T21:18:44Z"
 ---
 
 # Conjecture: Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion (`communication-krw-strict-support-tree-r1`)
+
+> [!IMPORTANT]
+> **Under review.** [Open Math Results #374](CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
 
 ## Definitions and Notation
 

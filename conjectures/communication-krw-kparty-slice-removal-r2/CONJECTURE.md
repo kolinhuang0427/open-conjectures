@@ -3,11 +3,14 @@ slug: communication-krw-kparty-slice-removal-r2
 title: "Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections"
 arena: communication-krw
 rung: Rung 2
-status: promoted
-updated: "2026-12-06T15:51:00Z"
+status: contested
+updated: "2026-12-31T21:18:44Z"
 ---
 
 # Polynomial-Exponent $k$-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections
+
+> [!IMPORTANT]
+> **Under review.** [Open Math Results #737](CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
 
 ## Setup and Definitions
 

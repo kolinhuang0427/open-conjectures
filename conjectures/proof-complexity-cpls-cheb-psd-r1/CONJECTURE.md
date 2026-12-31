@@ -3,11 +3,14 @@ slug: proof-complexity-cpls-cheb-psd-r1
 title: Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares
 arena: proof-complexity
 rung: Rung 1
-status: promoted
-updated: "2026-12-02T22:10:03Z"
+status: settled-elsewhere
+updated: "2026-12-31T21:18:44Z"
 ---
 
 # Conjecture: Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for $\mathsf{CPLS}_n$ in Sum-of-Squares (`proof-complexity-cpls-cheb-psd-r1`)
+
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #378](CONTESTED.md) · [Local audit](AUDIT.md). The original text follows for reference.
 
 ## Formal Definitions
 

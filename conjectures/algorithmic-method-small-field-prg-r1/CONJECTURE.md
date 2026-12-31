@@ -3,13 +3,16 @@ slug: algorithmic-method-small-field-prg-r1
 title: Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields
 arena: algorithmic-method
 rung: Rung 1
-status: promoted
-updated: 2026-12-01T07:24:00Z
+status: settled-elsewhere
+updated: "2026-12-31T21:18:44Z"
 links_to:
   - algorithmic-method-poly6-fourier-r1
 ---
 
 # Conjecture: Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields (`algorithmic-method-small-field-prg-r1`)
+
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #361](CONTESTED.md) · [Local audit](AUDIT.md). The original text follows for reference.
 
 ## Formal Definitions
 

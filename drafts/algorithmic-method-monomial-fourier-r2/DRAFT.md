@@ -5,7 +5,7 @@ arena: algorithmic-method
 rung: Rung 2
 status: checking
 owner: coordinator
-updated: "2026-12-31T21:26:57Z"
+updated: "2026-12-31T21:30:10Z"
 recalibrations: 0
 links_to: [algorithmic-method-poly6-fourier-r1]
 label: null
@@ -54,7 +54,7 @@ Rationals suffice. Rounding weights down preserves feasibility and eventually pr
 
 **Optimal uniform base.** For any integer $d\ge1$ and $\deg P\le d$, take every $z_i=\rho_d=2^{1/d}-1$. Then $D\le2$ and each $k\ge1$ satisfies
 $$\sum_{|S|=k}|\widehat F(S)|\le (1-|\mu|)\rho_d^{-k}\le(d/\ln 2)^k.$$
-Here $\exp(u)-1\ge u$. This implies Błasiok et al., Conjecture 7. Moreover for fixed $d$ no bound $C_d b^k$ with $0<b<\rho_d^{-1}$ and $C_d$ independent of $n,k$ can hold. When $d=1$, parity on $k$ bits has level mass one. Otherwise choose $\rho_d<z<\min(1,1/b)$. A single degree-$d$ monomial has total weighted mass greater than one, as calculated below. XOR of $m$ copies on disjoint coordinates takes its $m$th power by factorization of expectations. This is unbounded, contradicting the uniform bound $1+C_d\sum_{k\ge1}(bz)^k$. Sharpness here refers to the exponential base over all levels together.
+Here $\exp(u)-1\ge u$. This implies Błasiok et al., Conjecture 7, since their Definition 1 uses the indicator $(1-F)/2$, halving every nonconstant magnitude. Moreover for fixed $d$ no bound $C_d b^k$ with $0<b<\rho_d^{-1}$ and $C_d$ independent of $n,k$ can hold. When $d=1$, parity on $k$ bits has level mass one. Otherwise choose $\rho_d<z<\min(1,1/b)$. A single degree-$d$ monomial has total weighted mass greater than one, as calculated below. XOR of $m$ copies on disjoint coordinates takes its $m$th power by factorization of expectations. This is unbounded, contradicting the uniform bound $1+C_d\sum_{k\ge1}(bz)^k$. Sharpness here refers to the exponential base over all levels together.
 
 **Nonidentical coins.** Let $X$ have independent bits with $\mathbb E(-1)^{X_i}=b_i\in[-1,1]$. Let $U$ be uniform. Define the distinguishing advantage $\Delta(P)=|\Pr[P(X)=1]-\Pr[P(U)=1]|$. For any $0\le\eta\le1$ with $|b_i|\le\eta z_i$ on all used variables and $D(P,z)\le2$,
 $$2\Delta(P)\le\eta(1-|\mu|)(D(P,z)-1).$$
@@ -83,6 +83,8 @@ Indeed $\delta(h+1)\to 2a\ln 2$. The coefficient need not be optimal. The expone
 $$|\widehat F(S)|^2=2^{-n}\sum_{h\in\ker B}(-1)^{P(h)+P(0)+S\cdot h},$$
 where $S$ denotes its indicator. The average over $x$ kills all other $h$. Since $P(h)+P(0)$ is linear on the kernel, the Fourier support is a coset of $\operatorname{im}B$ with common magnitude $2^{-r/2}$. Select $r$ coordinate vectors forming a basis modulo the kernel. Their principal minor is nonsingular by nondegeneracy of the form on the quotient, so projection onto those coordinates is a bijection on the coset. The minor has a perfect matching of nonzero entries. In the determinant, permutations distinct from their inverses cancel in pairs and diagonal terms vanish. Dropping weights outside the minor bounds total mass by $2^{-r/2}$ times the product of $1+z_i$ on it, at most one by the matching. This covers rank zero too.
 
+The boxed form also follows directly, since adjoining a bit can increase the degree. Put $h=r/2$. The matching argument bounds the contribution from all **nonzero projections** by $2^{-h}(D^h-1)\le(1-2^{-h})(D-1)$, using $1+D+\dots+D^{h-1}\le2^h-1$ (empty for $h=0$). If $\mu\ne0$, the unique zero projection is the constant term and $|\mu|=2^{-h}$. Otherwise its index is nonempty and includes a used variable $i$, so its weight is at most $z_i\le D-1$. This adds at most $2^{-h}(D-1)$, as required.
+
 **Arbitrary binary read-once formulas.** Suppose each variable occurs at most once in a Boolean formula with fan-in at most two. Then the boxed inequality holds. Remove constants and unused arguments by simplification. Each remaining binary gate is XOR or AND up to input and output negations, by listing the truth tables (adjacent pairs of ones would ignore one input). Negations preserve $D$, $A$ and the absolute mean. A single variable satisfies the claim with equality.
 
 For disjoint nonconstant subformulas with parameters $D_1,D_2$, XOR gives $D=\max(D_1,D_2)$ and AND gives $D=D_1D_2$. Indeed the nonempty monomials do not cancel across disjoint blocks under XOR. A maximizing nonempty monomial on each side exists even if all weights vanish, and the product of these monomials occurs uniquely under AND. Thus $D\le2$ propagates to both branches. Put $u_i=D_i-1$.
@@ -96,7 +98,7 @@ Each of $b m(a),a m(b),m(a)m(b)$ is at most $m(ab)$, since each is at most $ab$ 
 
 This argument permits overlapping monomials after expansion, such as a common factor times a disjoint XOR. It leaves arbitrary reuse of the input variables unresolved.
 
-**Finite scouting.** The [probe](notes/probe.py) uses integer Walsh transforms with rational weights. Six exhaustive four-bit profiles, up to complementation, gave 4,096, 2,048, 512, 16,384, 32,768 and 32,768 admissible polynomials, with 45, 37, 29, 61, 77 and 77 equalities in the boxed inequality. It also sampled 12,000 sparse instances on six, eight and ten bits. No violation was observed. These are tests by the drafter.
+**Finite scouting.** The [probe](notes/probe.py) uses integer Walsh transforms with rational weights. The four-bit profiles were $(1/5,1/4,1/3,r)$ for $r=1/3,1/2,2/3$, then uniform $2599/10000$ and $1892/10000$, then $(1/100,1/33,1/10,17/24)$. Exhaustion up to complementation gave 4,096, 2,048, 512, 16,384, 32,768 and 32,768 admissible polynomials, with 45, 37, 29, 61, 77 and 77 equalities in the boxed inequality. It also sampled 12,000 sparse instances on six, eight and ten bits, with seed 1943 per batch. No violation was observed. These are tests by the drafter.
 
 ## Barrier analysis
 
@@ -108,7 +110,8 @@ This argument permits overlapping monomials after expansion, such as a common fa
 ## Closest published relatives and references
 
 * [Błasiok et al., arXiv:2107.10797v2, §1, Conjecture 7 and Theorem 8](https://arxiv.org/abs/2107.10797v2) ask for an unspecified linear-in-degree base and prove bounds for symmetric polynomials. Our candidate specifies the best uniform base and a separate region depending on all monomials.
-* [Becker et al., arXiv:2412.10842v2, Theorems 1–2 and §6](https://arxiv.org/abs/2412.10842v2) prove the quadratic level bound with base $1+\sqrt2=\rho_2^{-1}$, including a sharper level-dependent prefactor. Our conditional level estimate alone does not give that prefactor.
+* [Becker et al., arXiv:2412.10842v2, Theorems 1–2 and §6](https://arxiv.org/abs/2412.10842v2) give an induction proof of the quadratic level bound with base $1+\sqrt2=\rho_2^{-1}$ in §2. Treat Theorem 2's sharper prefactor as a statement of the paper. As Correia points out, §3.1 Lemma 5 fails for the affine plane $(a,b,1+a,1+b)$ over $\mathbb F_2$. All four points have weight two, exceeding $\binom{3}{2}=3$. This issue concerns the proof, and does not itself refute Theorem 2.
+* [Tomás Correia, public manuscript, 16 December 2026, Theorems 1–2 and §§3.1–3.2](https://github.com/Toolbloxindex/solved-problems/blob/1f43f2f56d7e04782698f1c5e02177b4b6489d57/research/fourier-growth-f2-polynomials/paper.tex#L76-L102) states the sharp level-one bound $d(1-|\mu|)$, and a uniform series bound with cubic base $5731/1000$, doubling and adding one per further degree. The information-coordinate argument for uniform quadratics, tensor amplification and the AND lower obstruction are already there. The proposed new content is the full monomial region, which in particular would attain the smaller cubic base $(2^{1/3}-1)^{-1}$ and the corresponding optimal bases in all higher degrees. This comparison concerns the reported results only.
 * [Chattopadhyay et al., arXiv:2609.28839v2, Corollary 4.2 and §5](https://arxiv.org/abs/2609.28839v2) distinguish signed level growth, including after shifts, from absolute growth. Shifting inputs only chooses signs realizable as one character on the level.
 * [Lee et al., ECCC TR26-251, 14 October 2026, Theorem 1.2 and Corollary 1.3](https://eccc.weizmann.ac.il/report/2026/251/) give exponential dependence on degree for modular polynomials and their coin test. The result applies to other moduli too. No external reduction is needed for the size implication here.
 

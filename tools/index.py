@@ -50,7 +50,12 @@ def registry():
                 continue
             if (area == "conjectures") != (slug in numbers):
                 raise ValueError(f"Publication mismatch for {slug}")
+            if "number" in data and data["number"] != numbers.get(slug):
+                raise ValueError(f"Wrong publication number in {path}")
             contested = folder / "CONTESTED.md"
+            audit = folder / "AUDIT.md"
+            if data["status"] == "settled-elsewhere" and not (contested.is_file() and audit.is_file()):
+                raise ValueError(f"Missing external source or local audit for {slug}")
             entries[slug] = dict(data, rung=int(rung), number=numbers.get(slug),
                                  path=path.relative_to(ROOT), flag=contested.relative_to(ROOT)
                                  if contested.exists() else None)
@@ -71,7 +76,9 @@ def link(d):
 def render(items):
     index = ["# Research index", "", "See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.", "",
              "| No. | Entry | Arena | Rung | Status |", "|---|---|---|---|---|"]
-    status = ["# Research status", "", "Published entries and drafts are counted once each. A flag links to the evidence for review.", ""]
+    status = ["# Research status", "", "[Index](INDEX.md) · [Ladders](LADDER.md) · [Watch log](watch/SWEEPS.md)", "",
+              "Rung counts include all numbered entries and drafts, counting each slug once. "
+              "Published entries keep their numbers after resolution. Independent checks cover only the stated cases.", ""]
     ladder = ["# Complexity ladders", "", "Links record research dependencies or comparisons. Check each statement for the direction of implication. An open conjecture supplies no unconditional lower bound."]
     by_slug = {d["slug"]: d for d in items}
     counts = Counter(d["status"] for d in items)
@@ -96,14 +103,21 @@ def render(items):
         index.append(f"| {d['number'] or '—'} | {link(d)} | {d['arena']} | {d['rung']} | {d['status']} |")
     for label, group in [
         ("In progress", [d for d in items if not d["number"] and d["status"] not in CLOSED]),
-        ("Review flags", [d for d in items if d["flag"]]),
+        ("Awaiting a ruling", [d for d in items if d["flag"] and d["status"] == "contested"]),
         ("Recent closures", sorted((d for d in items if d["status"] in CLOSED),
                                    key=lambda d: str(d["updated"]), reverse=True)[:10]),
     ]:
         status += ["", "## " + label, ""]
         for d in group:
-            evidence = f" · [review]({d['flag']})" if d["flag"] else ""
-            status.append(f"- {d['status']} · R{d['rung']} · {link(d)} · {d.get('owner', d['arena'])}{evidence}")
+            evidence = []
+            for name, title in (("CONTESTED.md", "source"), ("CHECK.md", "check"),
+                                ("REDTEAM.md", "red team"), ("AUDIT.md", "audit")):
+                path = d["path"].with_name(name)
+                if (ROOT / path).is_file():
+                    evidence.append(f"[{title}]({path})")
+            number = f"#{d['number']} " if d["number"] else ""
+            status.append(" · ".join([f"- {number}{d['status']}", f"R{d['rung']}", link(d),
+                                      d.get("owner", d["arena"]), *evidence]))
         if not group:
             status.append("None recorded.")
     status += ["", "## Capacity", "", "The approved GPT run uses up to three workers in waves. Gemini quota readings are unavailable."]

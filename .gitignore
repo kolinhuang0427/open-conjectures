@@ -1,0 +1,8 @@
+.venv/
+lean/.lake/
+watch/snapshots/
+scratch/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/

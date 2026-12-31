@@ -10,7 +10,7 @@ Take any fixed $\delta>0,\lambda>0$ in the proposed region. Let $r$ be the great
 
 On $u^2$ bits with $u$ even, consider the $2u$ thresholds of the Hamming weight from $u^2/2-u+1$ through $u^2/2+u$ inclusive. Their alternating sum starting with positive sign is always a bit, and it changes with a single input flip whenever the weight $k$ on the other bits satisfies $u^2/2-u\le k\le u^2/2+u-1$. For any prescribed point and input, randomly complement each input independently with probability $1/2$. The other weight has mean $(u^2-1)/2$ and variance $(u^2-1)/4$. Being outside the stated interval requires deviation at least $u+1/2$, with probability below $1/4$ by Chebyshev. The central-threshold construction for a single block is related to [Kane–Williams v1, §4, Theorem 1.4](https://arxiv.org/abs/1511.07860v1).
 
-1. Install the $u=r$ thresholds on every little block with independent random complements. Write $b_s$ for the alternating sum for little block $s$. This is an expression, with no added physical gate.
+1. For each little block $s$, draw one complement mask of $r^2$ independent fair bits, independently across blocks and copies. All $2r$ first-layer thresholds in that little block use **the same mask**. They compare the same masked Hamming weight to different cutoffs, so their alternating sum is a bit. Write $b_s$ for the alternating sum for little block $s$. This is an expression, with no added physical gate.
 2. In each large block install the $2r^2$ central thresholds on the $r^4$ bits $b_s$ with $u=r^2$. Complement each $b_s$ by a fresh independent fair bit, common to the thresholds in that block. Substitute the signed affine expressions for $b_s$ directly into the thresholds. Each actual second gate reads $2r^5$ first outputs. Set **each second output's demand to $r^5$**.
 
 The pin counts per large block are $2r^7$ for layer one, $4r^7$ for layer two and $2r^7$ in demands. Total cost for one copy is $8Nr$. At any fixed full table $x$ and bit $i$, with probability at least $9/16$ over the bank some output is sensitive to $i$ there. The first test changes its little-block bit with probability at least $3/4$. Conditional on success and all first choices, the other little-block bits seen at the next stage are independently randomized by the new complements and the second test succeeds with probability at least $3/4$.
@@ -19,7 +19,7 @@ Take $m^6$ independent copies. Their total cost is at most $8N^{1+\delta}$. For 
 
 On every allowable face where the second outputs fold, sensitivity at the base table to a live site forces that output to be a literal of that very site. Thus $L_i\ge r^5$ at every live coordinate. For any $\alpha>1/5$, the average of $L_i^\alpha$ is at least $r^{5\alpha}=N^{5\alpha\delta-o(1)}$. This violates an upper bound of $N^{\delta+\varepsilon}$ for any fixed $0<\varepsilon<(5\alpha-1)\delta$. The demands could be realized by separate receiving pins. An argument merging consumers or counting only gates changes the question.
 
-The construction does not defeat the fifth root. Nor does it contradict the possibility of a different choice of $x$ when the description bound is dropped. It is a candidate calibration for independent review.
+The construction does not defeat the fifth root. Nor does it contradict the possibility of a different choice of $x$ when the description bound is dropped. The [independent sharpness review](sharpness-review.md) checks this construction, including the existence of valid affine faces.
 
 ## Four failed shortcuts
 

@@ -109,3 +109,11 @@ The second script checks 1,797,403 ordered three-by-three pairs of exact layers 
 .venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support.py
 .venv/bin/python conjectures/rigidity-tensors-spiky-rank-r1/support-review.py
 ```
+
+## 2026-12-31 · Why the fifth root appears in the threshold pitch
+
+For every admissible $\delta>0$, the [threshold pitch](drafts/magnification-meta-threshold-load-r2/PITCH.md) fails if the exponent on outgoing pin loads is raised above $1/5$ with the same target bound. The [construction](drafts/magnification-meta-threshold-load-r2/notes/02-attacks.md) uses Xie's [central threshold lists](https://doi.org/10.5281/zenodo.25245220) and a family of complemented copies covering every low-complexity basepoint and every site. Its aligned blocks also admit valid affine faces, so the obstruction concerns load even where the gates simplify. The $1/5$ estimate remains conjectural.
+
+The [independent sharpness review](drafts/magnification-meta-threshold-load-r2/notes/sharpness-review.md) covers that obstruction only. The shared complement mask it requires is now explicit. For the smallest block setting, 63,232 of 65,536 masks changed exactly one output in the tested comparison.
+
+`.venv/bin/python drafts/magnification-meta-threshold-load-r2/notes/sharpness-review.py`

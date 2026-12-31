@@ -5,7 +5,7 @@ arena: magnification-meta
 rung: Rung 2
 status: pitched
 owner: scout_magnification
-updated: "2026-12-31T22:59:51Z"
+updated: "2026-12-31T23:08:09Z"
 recalibrations: 0
 links_to: []
 label: null
@@ -47,12 +47,13 @@ This would advance the wire lower bound for an NP language meeting the sparsity 
 
 * [Uniform-table proof](notes/01-uniform.md). Without a description bound, thin at density $p=t^{-2/5}$ to estimate how many coordinates have sensitive outputs of total demand at least $t$. Exposed sites cost $O(m^3 Wp^{3/2})$. The remaining thresholds cost $O(W p^{1/4}/\sqrt t)$. Dividing by $p$ and summing dyadically gives the fifth-root moment up to logarithms. Separately, one can already fold both layers on a small-circuit table. Combining these facts would require controlling sensitivity after fixing a large dependent set of sites.
 * [Restricted case with simple basepoint](notes/01-uniform.md#a-restricted-case-with-the-full-description-requirement). If $\sum_j D_j\,\mathrm{fanin}(h_j)\le N^{1+4\delta+o(1)}$, route each demand back to its first-layer suppliers. Cauchy–Schwarz bounds the square-root costs and concavity gives the desired fifth-root estimate. This includes second-layer fan-in up to $N^{3\delta}$ with arbitrary sharing. The same note derives the stronger region $164\delta+75\gamma<1$ under this additional restriction for adjacent layers, pending verification.
-* [Higher powers fail](notes/02-attacks.md). For every admissible positive $\delta$, central comparisons on $r^2$ bits grouped into blocks of $r^6$ bits, $r=N^{\delta-o(1)}$, can force $L_i\ge r^5$ at **every** live site of **every** valid face containing a small-circuit table. Independent complements and repeated copies cover all those tables by a union bound. Thus $1/5$ is the largest possible moment exponent with this right-hand side. The underlying blocks are from Xie's parity construction. The simultaneous demand bound is the relevant adaptation.
+* [Higher powers fail](notes/02-attacks.md). For every admissible positive $\delta$, central comparisons on $r^2$ bits grouped into blocks of $r^6$ bits, $r=N^{\delta-o(1)}$, can force $L_i\ge r^5$ at **every** live site of **every** valid face containing a small-circuit table. Each little block shares one complement mask across all its thresholds. Independent copies cover all those tables by a union bound. Thus $1/5$ is the largest possible moment exponent with this right-hand side. The underlying blocks are from Xie's parity construction. The simultaneous demand bound is the relevant adaptation.
+* [Independent sharpness review](notes/sharpness-review.md) on 31 December 2026 checked the construction, pin costs, simultaneous coverage and existence of valid affine faces. Its exact tests passed. The review confirms the obstruction for $\alpha>1/5$ at admissible $\delta>0$. The endpoint conjecture and the depth-four implication remain outside its scope.
 * [Exact scout checks](notes/probe.py) use rational arithmetic and real linear quantifier elimination for the schedule, sum the binomial crossing probabilities at $r=2,4,8$ and enumerate 1,771,903 four-input gate pairs. The two-live-site toy has 3,360 pairs without a valid face. This is outside the asymptotic size prescription. It tests a stronger finite variant.
 
 ## Gate 1 · 2026-12-31 22:46–22:55 UTC
 
-**Bounded search.** No matching statement, proof or refutation found in the material screened. No independent check, later gate or priority certification.
+**Bounded search.** No matching statement, proof or refutation found in the material screened. The Gate 1 search alone supplies no independent verification, later gate or priority certification.
 
 **Internal.** At 22:49:10 UTC before claiming the slug, searched with `tools/novelty_grep.py` and repeated after lowercasing and deleting non-alphanumerics across 48 files of #1–32 and 79 files in the seven other drafts. Excluded Python bytecode caches. Terms were
 

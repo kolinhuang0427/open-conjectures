@@ -65,7 +65,7 @@ L(T)\le 2^{-\Phi(\log_2(1/\mu))}.
 $$
 Use the lifting inequality for one direction and take the limit in the lower estimate for the other. A strict violation of the smaller linear program would therefore give finite counterexamples by choosing $m$ large enough. This equivalence is restricted to the lifted family. There is no reduction here of arbitrary cylinder intersections to zero-sum sets.
 
-Consequently the conjecture would imply an arithmetic removal bound for *every* finite abelian group, with at most $4q\,2^{-\Phi(\log_2(1/\mu))}$ deletions in total. In particular if the edges form a matching of size $t$ then $qL(T)=t$ by summing its disjoint constraints and using one vertex per edge. Since $t\le q$ and $\mu=t/q^3$, the bound forces
+Consequently the conjecture would imply an arithmetic removal bound for *every* finite abelian group, with at most $4q\,2^{-\Phi(\log_2(1/\mu))}$ deletions in total. In particular if $T=H\cap\prod_i A_i$ itself forms a matching of size $t$ then $qL(T)=t$ by summing its disjoint constraints and using one vertex per edge. Since $t\le q$ and $\mu=t/q^3$, the bound forces
 $$
 t\le q\,2^{-(\sqrt{49+8\log_2 q}-7)/2}.
 $$
@@ -87,4 +87,4 @@ Without the size constraint use $g_1(0)+g_2(0)\le qB$ to deduce $2\le q(B+E)$, a
 
 ### Reproduction
 
-`.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/transfer.py` checks 448 row-pair and character combinations, all product restrictions for cyclic groups of orders two and three up to reordering the four masks, and selected matchings and star unions through order eight. It solves the small LPs with exact rational primal and dual constraints at equal objective values. The program checks components of the argument and does not solve the large lifted LP. Independent review of the general transfer remains pending.
+`.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/transfer.py` checks 448 row-pair and character combinations, all product restrictions for cyclic groups of orders two and three up to reordering the four masks, and selected matchings and star unions through order eight. It solves the small LPs with exact rational primal and dual constraints at equal objective values. The program checks components of the argument and does not solve the large lifted LP. The [independent review](transfer-review.md) covers the general transfer, the product restriction needed for the matching consequence and the star calculation.

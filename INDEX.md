@@ -40,7 +40,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | redteaming |
 | — | [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/PITCH.md) | algebraic-gct | 2 | pitched |
 | — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) | algorithmic-method | 2 | redteaming |
-| — | [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) | communication-krw | 2 | checking |
+| — | [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) | communication-krw | 2 | redteaming |
 | — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) | non-relativizing | 2 | pitched |
 | — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | redteaming |
 | — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | redteaming |

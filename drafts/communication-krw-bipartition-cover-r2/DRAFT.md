@@ -3,12 +3,12 @@ slug: communication-krw-bipartition-cover-r2
 title: "Square-root loss for fractional rectangle covers of four-party cylinder intersections"
 arena: communication-krw
 rung: Rung 2
-status: checking
+status: redteaming
 owner: coordinator
-updated: "2026-12-31T22:35:38Z"
+updated: "2026-12-31T22:39:46Z"
 recalibrations: 0
 links_to: [communication-krw-selfnorm-slice-removal-r1, communication-krw-kparty-slice-removal-r2]
-label: null
+label: "conjecture, exact finite checks only, pending adversarial review and audit"
 verify_cmd: ".venv/bin/python drafts/communication-krw-bipartition-cover-r2/verify.py"
 identifiers: ["fractional slice removal", "cylinder intersections", "generalized rectangles", "average-free", "Behrend", "Kelley", "Lyu", "NOF", "2505.01587", "TR26-187", "2609.40273", "arithmetic removal", "sum-free", "1612.04172", "1804.08837", "2310.09584", "2309.06554", "1709.04440", "Fox", "Sauermann"]
 ---
@@ -161,4 +161,4 @@ These bounds use the weaker $C(F)\ge |B|/(q+1)$ for the first estimate and $C(F)
 
 [Gate 1](PITCH.md) covers the initial pitch. Additional scouting on 2026-12-31 at 22:15–22:16 UTC used the arXiv API with `all:"term"`, newest 60 by submission for each of `arithmetic removal lemma`, `arithmetic removal`, `colored sum-free`, `coloured sum-free`, `average-free sets`, `induced matching` and `Behrend`. Compared the additional primary texts cited above. The API results omit some papers with other terminology. This scan does not replace independent review.
 
-Independent computation, Gate 2, adversarial review, audit and Gate 3 pending. No external peer review.
+The [independent check](CHECK.md) and [Gate 2 search](../../watch/GATE2-bipartition-cover.md) apply to the mathematical text in [d511358](https://github.com/kolinhuang0427/open-conjectures/blob/d511358/drafts/communication-krw-bipartition-cover-r2/DRAFT.md). The coordinator reran the checker on 2026-12-31 at 22:39 UTC. Its two four-symbol examples outside the dense and small-alphabet regimes gave exact costs $135/352$ and $10297/26368$. A full adversarial pass, independent audit and Gate 3 remain pending. No external peer review.

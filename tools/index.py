@@ -116,12 +116,26 @@ def render(items):
                 path = d["path"].with_name(name)
                 if (ROOT / path).is_file():
                     evidence.append(f"[{title}]({path})")
-            if d["status"] == "redteaming":
-                for extension in ("md", "py"):
-                    path = d["path"].parent / "notes" / ("attack-01." + extension)
-                    if (ROOT / path).is_file():
-                        evidence.append(f"[opening attack]({path})")
-                        break
+            if not d["number"]:
+                folder = ROOT / d["path"].parent
+                notes = folder / "notes"
+                triage = notes / "triage.md"
+                if triage.is_file():
+                    evidence.append(f"[triage]({triage.relative_to(ROOT)})")
+                # Only display receipts the owner has actually linked in the draft.
+                body = (ROOT / d["path"]).read_text()
+                for name in sorted(set(re.findall(r"\(\.\./\.\./watch/(GATE[23]-[\w-]+\.md)\)", body))):
+                    if not (ROOT / "watch" / name).is_file():
+                        raise ValueError(f"Missing novelty receipt {name} for {d['slug']}")
+                    evidence.append(f"[Gate {name[4]}](watch/{name})")
+                # Prefer a written account. Do not count experiment scripts or logs as reviews.
+                seen = set()
+                for path in sorted(notes.glob("attack-[0-9][0-9].*")):
+                    if path.suffix not in {".md", ".py"} or path.stem in seen:
+                        continue
+                    title = "opening attack" if path.stem == "attack-01" else "attack " + path.stem[-2:]
+                    evidence.append(f"[{title}]({path.relative_to(ROOT)})")
+                    seen.add(path.stem)
             number = f"#{d['number']} " if d["number"] else ""
             status.append(" · ".join([f"- {number}{d['status']}", f"R{d['rung']}", link(d),
                                       d.get("owner", d["arena"]), *evidence]))

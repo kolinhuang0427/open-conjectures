@@ -33,7 +33,7 @@ Transferring a communication bound to general Boolean circuit size requires more
 - R1 · #16 [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) (settled-elsewhere)
 - R2 · #21 [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) (settled-elsewhere)
 - R2 · #31 [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) (promoted) · Related [#2](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md), [#15](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md), [#16](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md), [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md)
-- R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) (checking) · Related [#15](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md), [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md)
+- R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) (redteaming) · Related [#15](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md), [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md)
 
 ## magnification-meta
 

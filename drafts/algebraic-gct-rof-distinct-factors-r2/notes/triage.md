@@ -1,0 +1,7 @@
+# Triage · 2026-12-31 22:37 UTC
+
+**Advance subject to independent boundary review.** Rung 2 in algebraic-gct, linked to [#23](../../../conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md). The claim trades read count for distinct factors per variable and permits powers. Its numerical bound is incomparable with #23 at some parameters. The main gain is the formal-shift hitting set for fixed top fan-in and a fixed distinct-factor budget regardless of powers.
+
+Keep the tensor example at $(m,k)=(4,8)$ as the reason the first smooth envelope fails. Verify the exact integer maximum, the treatment of empty products and zero restrictions, and the distinction between the degree of the final black box and the individual summand degrees. The principal attack is a three-term cancellation in small characteristic. In particular, identical deletions of two coprime products do not account for an arbitrary additive dependence among three.
+
+Before relying on the claimed improvements at two terms and at one read, have a separate reviewer check the arguments and the cited versions. A calibration issue in #23 is tracked in [the small-field note](03-calibration.md). It does not resolve that conjecture. Stop on an exact counterexample that also rules out logarithmic dependence, a preempting theorem, or failure of the shift argument for arbitrary powers. A numerical revision after drafting must follow the charter's recalibration rules.

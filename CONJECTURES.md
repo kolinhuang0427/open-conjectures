@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **32 numbered entries** (31 open, 1 refuted) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **32 numbered entries** (25 open, 3 settled elsewhere, 4 under review) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Open entries are **unproved mathematical conjectures**. Internal checks are not external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -246,7 +246,8 @@ Work over the complex numbers $\mathbb{C}$. Let $\mathbf{x} = (x_1, \dots, x_n)$
 ### 7. [`rigidity-tensors-disjointness-vol-r1`](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md): Schatten-$6/5$ Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices
 
 > [!WARNING]
-> **Refuted on 2026-12-31.** See the [counterexample and independent audit](SIDE_RESULTS.md). The original text follows for reference.
+> **Refuted elsewhere.** [Open Math Results #335](conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md) · [Local audit](conjectures/rigidity-tensors-disjointness-vol-r1/AUDIT.md). The original text follows for reference.
+
 
 - **Arena**: Matrix Rigidity & Linear Circuits (`Rung 1`)
 
@@ -287,6 +288,10 @@ Let $N \ge 1$ be an integer. All matrices below have entries in $\mathbb{R}$.
 ---
 
 ### 8. [`magnification-meta-nonadaptive-mkp-r2`](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md): Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs
+
+> [!IMPORTANT]
+> **Under review.** [Open Math Results #336](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+
 
 - **Arena**: Hardness Magnification & Meta-Complexity (`Rung 2`)
 
@@ -366,6 +371,10 @@ Let $N \ge 1$ be an integer, and let $[N] := \{1, \dots, N\}$. All matrices belo
 ---
 
 ### 10. [`algorithmic-method-small-field-prg-r1`](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md): Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields
+
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #361](conjectures/algorithmic-method-small-field-prg-r1/CONTESTED.md) · [Local audit](conjectures/algorithmic-method-small-field-prg-r1/AUDIT.md). The original text follows for reference.
+
 
 - **Arena**: Algorithmic Method & Circuit Lower Bounds (`Rung 1`)
 
@@ -575,6 +584,10 @@ Let $X, Y, Z$ be nonempty finite sets and set $\Omega := X \times Y \times Z$. F
 
 ### 16. [`communication-krw-strict-support-tree-r1`](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md): Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion
 
+> [!IMPORTANT]
+> **Under review.** [Open Math Results #374](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+
+
 - **Arena**: Communication Complexity & KRW (`Rung 1`)
 
 #### Summary
@@ -663,6 +676,10 @@ Let $n \ge 1$, $d \ge 1$, and $s \ge 1$ be positive integers.
 
 ### 18. [`proof-complexity-cpls-cheb-psd-r1`](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md): Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for $\mathsf{CPLS}_n$ in Sum-of-Squares
 
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #378](conjectures/proof-complexity-cpls-cheb-psd-r1/CONTESTED.md) · [Local audit](conjectures/proof-complexity-cpls-cheb-psd-r1/AUDIT.md). The original text follows for reference.
+
+
 - **Arena**: Proof Complexity (`Rung 1`)
 
 #### Summary
@@ -715,6 +732,10 @@ Let $t \ge 1$ and $n \ge t^2 + 4$ be integers, and set $d := 2t$ (note $d + 2 = 
 ---
 
 ### 19. [`proof-complexity-lossy-sod-cheb-sos-r1`](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md): Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for $\mathrm{Lossy}(\mathrm{SoD})$
+
+> [!IMPORTANT]
+> **Under review.** [Open Math Results #1694](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) reports a proof. Local review is pending. The original text follows for reference.
+
 
 - **Arena**: Proof Complexity (`Rung 1`)
 
@@ -814,6 +835,10 @@ where $u, v \in \mathbb{C}^w$ and each matrix $M^{(k)}(x) = A_0^{(k)} + \sum_{i=
 ---
 
 ### 21. [`communication-krw-kparty-slice-removal-r2`](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md): Polynomial-Exponent $k$-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections
+
+> [!IMPORTANT]
+> **Under review.** [Open Math Results #737](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+
 
 - **Arena**: Communication Complexity & KRW (`Rung 2`)
 

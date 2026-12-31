@@ -1,6 +1,8 @@
-# Internal challenge to #7 · 2026-12-31 UTC
+# External counterexample claim for #7 · 2026-12-31 UTC
 
-**For audit.** The coordinator identified a counterexample using the family in [#9, Known Regimes & Open Frontier, item 2, first bullet](../rigidity-tensors-spiky-rank-r1/CONJECTURE.md#known-regimes--open-frontier), specialized to $(d,p)=(11,2)$. This is an internal finding. No external resolution or priority claim is implied. The [published statement](CONJECTURE.md#main-conjecture-statement) quantifies over every Boolean square matrix and permits arbitrary real coefficients.
+**For independent audit.** [Open Math Results, entry 335](https://github.com/kolinhuang0427/open-math-results/blob/9e38b0df294ff9d76b13035a53a43b37ca5b7f79/targets/rigidity-tensors-disjointness-vol-r1/COUNTEREXAMPLE.md) targets the [published statement](CONJECTURE.md) by its exact slug. The watch matched the statement and parameters. The source's own verification labels do not settle the local audit.
+
+Sections 2–4, Theorems 1–2 give exactly the $d=11$ invertible-difference example below, and the same obstruction for $1\le q<4/3$. The coordinator independently identified this family from [#9, Known Regimes & Open Frontier, item 2](../rigidity-tensors-spiky-rank-r1/CONJECTURE.md#known-regimes--open-frontier) before the watch located the public result. The following is a local cross-check. No priority claim is made.
 
 ## Circuit and spectrum
 

@@ -3,12 +3,12 @@
 
 Published entries and drafts are counted once each. A flag links to the evidence for review.
 
-**1** checking · **2** pitched · **31** promoted · **1** refuted
+**1** checking · **4** contested · **3** pitched · **25** promoted · **3** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
 | algebraic-gct | 3 | 1 | 1 | 3 | 0 | 0 |
-| algorithmic-method | 5 | 0 | 3 | 2 | 0 | 0 |
+| algorithmic-method | 5 | 1 | 3 | 3 | 0 | 0 |
 | communication-krw | 5 | 0 | 3 | 2 | 0 | 0 |
 | magnification-meta | 3 | 0 | 1 | 2 | 0 | 0 |
 | non-relativizing | 7 | 0 | 2 | 2 | 3 | 0 |
@@ -18,16 +18,25 @@ Published entries and drafts are counted once each. A flag links to the evidence
 ## In progress
 
 - pitched · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/PITCH.md) · scout_algebraic
+- pitched · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/PITCH.md) · coordinator
 - pitched · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/PITCH.md) · scout_proof
 - checking · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator
 
 ## Review flags
 
-- refuted · R1 · [Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) · rigidity-tensors · [review](conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md)
+- settled-elsewhere · R1 · [Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) · rigidity-tensors · [review](conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md)
+- contested · R2 · [Involution-Scaled Independence Bound for Non-Adaptive Permutation-Inversion Conflict Graphs](conjectures/magnification-meta-nonadaptive-mkp-r2/CONJECTURE.md) · magnification-meta · [review](conjectures/magnification-meta-nonadaptive-mkp-r2/CONTESTED.md)
+- settled-elsewhere · R1 · [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) · algorithmic-method · [review](conjectures/algorithmic-method-small-field-prg-r1/CONTESTED.md)
+- contested · R1 · [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) · communication-krw · [review](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md)
+- settled-elsewhere · R1 · [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-cpls-cheb-psd-r1/CONTESTED.md)
+- contested · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md)
+- contested · R2 · [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) · communication-krw · [review](conjectures/communication-krw-kparty-slice-removal-r2/CONTESTED.md)
 
 ## Recent closures
 
-- refuted · R1 · [Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) · rigidity-tensors · [review](conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md)
+- settled-elsewhere · R1 · [Schatten-6/5 Volume Lower Bound for Depth-2 Real Linear Circuits of Boolean Matrices](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md) · rigidity-tensors · [review](conjectures/rigidity-tensors-disjointness-vol-r1/CONTESTED.md)
+- settled-elsewhere · R1 · [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) · algorithmic-method · [review](conjectures/algorithmic-method-small-field-prg-r1/CONTESTED.md)
+- settled-elsewhere · R1 · [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) · proof-complexity · [review](conjectures/proof-complexity-cpls-cheb-psd-r1/CONTESTED.md)
 
 ## Capacity
 

@@ -23,3 +23,7 @@ PY
 ~~~
 
 Output was `8933488744 768105432118265670534631586896281600 True`.
+
+## External attribution addendum · 2026-12-31 21:17 UTC
+
+**Mark #7 settled-elsewhere.** [open-math-results #335, Theorem 1](https://github.com/kolinhuang0427/open-math-results/blob/main/targets/rigidity-tensors-disjointness-vol-r1/COUNTEREXAMPLE.md) explicitly refutes the identical universal balanced-volume inequality. Its $M_{11}$ agrees entrywise with the matrix audited above because $X+Y=X-Y$ over $\mathbb F_2$ and invertibility is equivalent to a trivial kernel. Its Lemmas 1–3 use the same restriction fibers and full-rank characters, with identical $r$ and $g$ and strict inequality $g^5>r^6 2^{396}$. This confirms an existing public counterexample. The comparison covers the written refutation of #7 only. I did not audit the external Lean files or additional claims.

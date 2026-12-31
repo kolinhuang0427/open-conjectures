@@ -37,7 +37,8 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 30 | [Composite-Modulus MOD_6 Accepting-Set Lattice Nuclear Norm for IP_5](conjectures/algorithmic-method-mod6-ip5-nuc-r2/CONJECTURE.md) | algorithmic-method | 2 | promoted |
 | 31 | [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) | communication-krw | 2 | promoted |
 | 32 | [Characteristic-p Multiplicative-Shift Vanishing Order Bound for Unbounded-Internal-Degree Border Arithmetic Circuits](conjectures/non-relativizing-border-vp-charp-shift-ord0-r3/CONJECTURE.md) | non-relativizing | 3 | promoted |
-| — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | checking |
-| — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) | algorithmic-method | 2 | checking |
-| — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | checking |
-| — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | checking |
+| — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | redteaming |
+| — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) | algorithmic-method | 2 | redteaming |
+| — | [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/PITCH.md) | communication-krw | 2 | pitched |
+| — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | redteaming |
+| — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | redteaming |

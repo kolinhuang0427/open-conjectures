@@ -3,14 +3,14 @@ slug: algebraic-gct-mixed-profile-edeg-r2
 title: "Error degree for sums of powers, tangent forms and split products"
 arena: algebraic-gct
 rung: Rung 2
-status: checking
+status: redteaming
 owner: scout_algebraic
-updated: "2026-12-31T21:19:18Z"
+updated: "2026-12-31T21:35:53Z"
 recalibrations: 0
 links_to:
   - algebraic-gct-waring-edeg-r1
   - algebraic-gct-chow-edeg-r2
-label: null
+label: "conjecture, exact finite checks only, pending adversarial review and audit"
 verify_cmd: ".venv/bin/python drafts/algebraic-gct-mixed-profile-edeg-r2/verify.py"
 identifiers:
   - "Chow-Veronese"
@@ -240,4 +240,14 @@ This conjecture is unproved. Neither it nor the calibration arguments have under
 
 ## Internal review
 
-Drafting began at 2026-12-31 21:15 UTC. [The Gate 1 receipt](PITCH.md#gate-1-receipt) records the bounded search, exact queries, near misses and coverage limits. Independent verification, subsequent novelty gates, red-team review and audit are pending.
+Drafting began on 2026-12-31 at 21:15 UTC. [The Gate 1 receipt](PITCH.md#gate-1-receipt) records the initial search.
+
+**Independent check.** The [checker’s report](CHECK.md) records a `PASS` at 21:29 UTC on 2026-12-31 for the exact finite tests. The checker also reviewed the citations and formatting. The tests include 12,951 coalescing pairs across all six pairs of slot types in degrees 3–7, simultaneous three-type contacts in degrees 3–12, and the cubic Hessian and pole constraints. These computations leave the universal bound open, including general multiscale limits.
+
+**Gate 2.** From 21:27 to 21:34 UTC on 2026-12-31 the watcher found no equivalent proposal, proof or counterexample in a bounded search. The [full Gate 2 receipt](../../watch/GATE2-mixed-profile.md) lists the exact queries, internal entries and individual comparisons. It covers #1–32, all five draft folders then present, the cached watch records and 42 GitHub snapshots, with additional arXiv, Crossref and GitHub searches and selected OpenAlex citation lists.
+
+Ballico (2106.00450v1, §1, equation (1) and Theorem 1.1) studies dimensions and general decompositions for the power-plus-tangent join. The bound here concerns curves through every border point. The restricted binomials of [DGIJL, §3.1] allow arbitrary binary products in the restricted slot at rank two, so their result does not retain a prescribed tangent. Large poles in tensor degenerations can coexist with low output degree. Entries #1 and #6 treat single-type budgets, as detailed above.
+
+Only selected sources received full-text review. Search caps, a failed GitHub query, rate limits at OpenAlex and Semantic Scholar, and a missing cs.DS listing row restricted coverage. Private, unindexed and later work may be absent. This search cannot establish priority.
+
+**Next review.** Full independent adversarial review is queued. No outcome has been recorded. Audit and Gate 3 remain pending.

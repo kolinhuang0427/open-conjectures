@@ -10,7 +10,7 @@ Debordering restricted sums still leaves general arithmetic circuits and the Boo
 - R1 · #1 [Quadratic Waring Error-Degree Bound for Border Waring Rank](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md) (promoted)
 - R2 · #6 [Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) (promoted) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md)
 - R2 · #23 [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) (promoted) · Related [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md), [#20](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md)
-- R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) (checking) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md), [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md)
+- R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) (redteaming) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md), [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md)
 
 ## algorithmic-method
 
@@ -21,7 +21,7 @@ Move from special gates and polynomial phases to algorithms for unrestricted cir
 - R1 · #10 [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) (settled-elsewhere) · Related [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
 - R2 · #24 [Mod-2 Eisenstein Lattice Nuclear-Norm Lower Bound for F_4 Kronecker Powers](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md) (promoted) · Related [#3](conjectures/algorithmic-method-sm-heavy-quotient-r1/CONJECTURE.md), [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
 - R2 · #30 [Composite-Modulus MOD_6 Accepting-Set Lattice Nuclear Norm for IP_5](conjectures/algorithmic-method-mod6-ip5-nuc-r2/CONJECTURE.md) (promoted) · Related [#24](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md), [#26](conjectures/rigidity-tensors-f4-depthd-schatten-r2/CONJECTURE.md), [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
-- R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) (checking) · Related [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
+- R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) (redteaming) · Related [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
 
 ## communication-krw
 
@@ -32,6 +32,7 @@ Transferring a communication bound to general Boolean circuit size requires more
 - R1 · #16 [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) (settled-elsewhere)
 - R2 · #21 [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) (settled-elsewhere)
 - R2 · #31 [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) (promoted) · Related [#2](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md), [#15](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md), [#16](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md), [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md)
+- R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/PITCH.md) (pitched) · Related [#15](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md), [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md)
 
 ## magnification-meta
 
@@ -62,7 +63,7 @@ A lower bound in one restricted calculus leaves other propositional proof system
 - R1 · #18 [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) (settled-elsewhere)
 - R1 · #19 [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) (settled-elsewhere)
 - R2 · #22 [Sharp Degree-k PTF Parity-Covering Bound for k-Equality and Exponential Separation of the Semantic Q-PTF_k QBF Hierarchy](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md) (promoted) · Related [#4](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md), [#18](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md)
-- R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) (checking) · Related [#22](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md)
+- R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) (redteaming) · Related [#22](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md)
 
 ## rigidity-tensors
 
@@ -72,4 +73,4 @@ Depth-two linear or threshold lower bounds leave nonlinear, unbounded-depth poly
 - R1 · #9 [Quadratic Gamma-2 Factorization-Norm Ceiling for Real Spiky Rank of Boolean Matrices](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md) (promoted) · Related [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md)
 - R2 · #13 [Low-Rank Boolean Rigidity of the Hamming-Distance Majority Matrix at Logarithmic Rank](conjectures/rigidity-tensors-distance-logrank-r2/CONJECTURE.md) (promoted) · Related [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md)
 - R2 · #26 [Mod-2 Eisenstein Lattice Schatten-(2/d) Quasi-Norm Lower Bound for F_4 Kronecker Powers](conjectures/rigidity-tensors-f4-depthd-schatten-r2/CONJECTURE.md) (promoted) · Related [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md), [#24](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md)
-- R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) (checking) · Related [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md), [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md)
+- R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) (redteaming) · Related [#9](conjectures/rigidity-tensors-spiky-rank-r1/CONJECTURE.md), [#7](conjectures/rigidity-tensors-disjointness-vol-r1/CONJECTURE.md)

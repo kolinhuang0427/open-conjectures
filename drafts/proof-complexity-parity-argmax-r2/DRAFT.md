@@ -3,13 +3,14 @@ slug: proof-complexity-parity-argmax-r2
 title: "Block parity as a unique maximizer with bounded mixed degree"
 arena: proof-complexity
 rung: Rung 2
-status: checking
+status: redteaming
 owner: scout_proof
-updated: "2026-12-31T21:21:21Z"
+updated: "2026-12-31T21:35:57Z"
 recalibrations: 0
 links_to:
   - proof-complexity-ptfk-parity-cover-r2
-verify_cmd: null
+label: "conjecture, exact finite checks only, pending adversarial review and audit"
+verify_cmd: ".venv/bin/python drafts/proof-complexity-parity-argmax-r2/verify.py"
 identifiers: ["TR26-219", "2511.08050", "Beyersdorff", "Kasche", "Spachmann", "k-Equality", "Q-PTF", "parity-covering", "argmax", "mixed degree", "block parity", "semantic QBF"]
 ---
 
@@ -129,7 +130,7 @@ There exists a cover by at most $m$ boxes since the number uncovered is a nonneg
 
 **Consequences.** For fixed $k$, the upper bounds have polynomial encoding overhead per line. Each polynomial used for the upper bounds has $O_k(n)$ monomials with coefficients of $O_k(\log(n+1))$ bits, and the total number of premise indices in the explicit derivations is at most polynomial in $n$ times the line count. Thus the fixed-$k$ exponential rates apply to the usual explicit encoding as well. Inclusion gives a literal line-by-line simulation from level $k$ into $k+1$ within either hierarchy. The two bounds give a conditional exponential separation in each, even comparing the enlarged lower level with the ordinary upper level on this family.
 
-For the ordinary strategy-cost formulation in TR26-219 Definitions 3.7–3.8 and Section 5, every response relation selected on a row must offer at least one answer and every offered answer must win. The only possible winning answer is $p(x)$. Each distinct degree-$k$ relation in the range can thus serve at most $(q-1)^n$ rows, giving cost at least $\lceil r^n\rceil$ under the unit-cost convention. This resolves their Conjecture 5.6 conditionally. The direct proof above establishes the hierarchy consequence of their Corollary 5.7 without needing a capacity theorem for the enlarged model.
+In TR26-219 Definition 4.4, every response accepted by a Boolean relation on a given row is a possible output on that row. Under Definitions 3.7–3.8 and the unit-cost convention of Section 5, the relation selected for that row must offer at least one answer and every offered answer must win. The only possible winning answer is $p(x)$. Each distinct degree-$k$ relation in the range can thus serve at most $(q-1)^n$ rows, giving cost at least $\lceil r^n\rceil$ under the unit-cost convention. This resolves their Conjecture 5.6 conditionally. The direct proof above establishes the hierarchy consequence of their Corollary 5.7 without needing a capacity theorem for the enlarged model.
 
 ## Known Regimes & Calibrations
 
@@ -229,12 +230,18 @@ Give positive integers $k,n$, the integer table $B$, all mixed integer coefficie
 
 ## References
 
-1. O. Beyersdorff, L. Kasche and L. N. Spachmann, [Fine-Grained Size-Cost-Capacity for Strong Semantic QBF Proof Systems](https://eccc.weizmann.ac.il/report/2026/219/download/), ECCC TR26-219, 28 September 2026. Definitions 3.1, 3.2, 3.7, 3.8, 4.2 and 5.1, Lemmas 4.3 and 4.6, Remark 5.2, Proposition 5.5, Conjecture 5.6 and Corollary 5.7.
+1. O. Beyersdorff, L. Kasche and L. N. Spachmann, [Fine-Grained Size-Cost-Capacity for Strong Semantic QBF Proof Systems](https://eccc.weizmann.ac.il/report/2026/219/download/), ECCC TR26-219, 28 September 2026. Definitions 3.1, 3.2, 3.7, 3.8, 4.2, 4.4 and 5.1, Lemmas 4.3 and 4.6, Remark 5.2, Proposition 5.5, Conjecture 5.6 and Corollary 5.7.
 2. O. Beyersdorff, I. Bonacina, L. Kasche, M. Mahajan and L. N. Spachmann, [Semi-Algebraic Proof Systems for QBF](https://arxiv.org/abs/2511.08050v2), v2, 16 December 2026. Sections 3.1, 4 and 5.
 3. O. Beyersdorff, J. Blinkhorn and L. Hinde, [Size, Cost, and Capacity: A Semantic Technique for Hard Random QBFs](https://lmcs.episciences.org/5184/pdf), LMCS 15(1:13), 2019. Sections 3, 5 and 6.1.
 
-The conjecture is unproved. The finite tests are internal scout calculations pending independent verification. The draft has no external peer review.
+The general conjecture remains unproved. The draft has no external peer review.
 
 ## Draft record
 
-Scouting started 2026-12-31 21:03 UTC and drafting began at 21:18 UTC. [Gate 1 receipt](PITCH.md) gives exact queries, source limitations and the comparison against all prior repository entries. The scout scripts are `notes/scout.py`, `notes/cubes.py` and `notes/enumerate_slices.py`. The last repeats the $(2,3)$ search with integer bit sets, sharing the cube generator and slice representatives. Independent checking, the next novelty search, adversarial review and audit remain pending.
+Scouting started 2026-12-31 21:03 UTC and drafting began at 21:18 UTC. [Gate 1 receipt](PITCH.md) gives exact queries, source limitations and the comparison against all prior repository entries. The scout scripts are `notes/scout.py`, `notes/cubes.py` and `notes/enumerate_slices.py`. The last repeats the $(2,3)$ search with integer bit sets, sharing the cube generator and slice representatives.
+
+**Independent check, 31 December 2026.** The [verification report](CHECK.md) records a pass for the finite calibrations, implication checks and citations. The [independent verifier](verify.py) reproduced exact maxima of 9, 27 and 49 at $(k,n)=(2,2),(2,3),(3,2)$, respectively. Its larger cases at $(2,4)$ and $(3,3)$ cover only selected families of scores. Run from the repository root with `.venv/bin/python drafts/proof-complexity-parity-argmax-r2/verify.py`.
+
+**Gate 2, 31 December 2026, 21:27–21:29 UTC.** The [independent search receipt](../../watch/GATE2-parity-argmax.md) records the reviewed version, exact queries and comparisons. It covers all 67 text files across #1–32 and the four then-current draft folders, watch listings, 42 GitHub snapshots, GitHub code search, arXiv and Crossref. No equivalent proposal, proof or disproof surfaced. The closest match, #22, restricts the total degree of the whole threshold. The eight-row example above separates its attainable sets from those with arbitrary output offsets. TR26-219 Conjecture 5.6 asks for an exponential strategy cost and does not give the individual score bound. The search used limited result sets and selected full texts. One cs.DS row was missing, and OpenAlex and Semantic Scholar returned HTTP 429. Unindexed work, alternate terminology, revisions and private material may have been missed. This search establishes no priority claim.
+
+**Queued for full adversarial review.** The required red-team pass has yet to begin. Independent audit, Gate 3 and the coordinator's final check remain pending.

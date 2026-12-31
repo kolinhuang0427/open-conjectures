@@ -13,3 +13,14 @@ python3 tools/check_volume_obstruction.py
 ```
 
 The check compares integer sixth powers without allocating the full matrix. This check reproduces an earlier public result. It is not external peer review.
+
+## 2026-12-31 · No power law even for arbitrary bipartitions
+
+**New extension for review.** For every fixed $k\ge4$ there are $k$-party cylinder intersections of vanishing density $\mu$ whose fractional cover by rectangles across **any** nontrivial cut, each of density at least $\mu$, costs at least $2^{-O_k(\sqrt{\log_2(1/\mu)})}$. Restricting both sides to at least two players makes the cost tend to one. This sharpens the negative result underlying [#21](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md). [Open Math Results #737](https://github.com/kolinhuang0427/open-math-results/blob/9e38b0df294ff9d76b13035a53a43b37ca5b7f79/targets/communication-krw-kparty-slice-removal-r2/COUNTEREXAMPLE.md) already supplied the Behrend construction and the obstruction for four parties and singleton cuts.
+
+The extension assigns separate dot products to each pair of participating indices for each pair of omitted indices. This makes every nonexceptional Fourier character small on the chosen cut. For four parties the same prime and digit sphere as in #737 give $C^7/\mu\ge1604$ for this construction. The [proof](drafts/communication-krw-bipartition-cover-r2/notes/obstruction.md) and [independent calculation](drafts/communication-krw-bipartition-cover-r2/notes/independent.md) are internal. No priority claim. The [matching upper bound](drafts/communication-krw-bipartition-cover-r2/PITCH.md) is a separate, unproved conjecture.
+
+```sh
+.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/probe.py
+.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/independent.py
+```

@@ -3,12 +3,12 @@ slug: algorithmic-method-monomial-fourier-r2
 title: "Sharp weighted Fourier growth from the monomials of a binary polynomial"
 arena: algorithmic-method
 rung: Rung 2
-status: checking
+status: redteaming
 owner: coordinator
-updated: "2026-12-31T21:30:10Z"
+updated: "2026-12-31T21:36:16Z"
 recalibrations: 0
 links_to: [algorithmic-method-poly6-fourier-r1]
-label: null
+label: "conjecture, exact finite checks only, pending adversarial review and audit"
 verify_cmd: ".venv/bin/python drafts/algorithmic-method-monomial-fourier-r2/verify.py"
 identifiers: ["Fourier growth", "weighted Fourier mass", "Bohr radius", "binary polynomial", "coin problem", "Błasiok", "Becker", "Slote", "Viola", "2107.10797", "2412.10842", "2609.28839", "TR26-251"]
 ---
@@ -71,7 +71,7 @@ In particular, suppose $0<\delta<2a<2\Delta_0\le1$, $|b_i|\le\delta$ and the adv
 $$ s\ \ge\ \frac{\Delta_0-a}{2}\left(\frac{2}{1+\delta}\right)^{h+1}.$$
 For any sequence with $\delta\downarrow0$ and fixed advantage threshold, taking $\liminf$ first and then $a\uparrow\Delta_0$ gives
 $$\liminf_{\delta\downarrow0}\delta\log_2 s\ \ge\ 2\Delta_0\ln 2.$$
-Indeed $\delta(h+1)\to 2a\ln 2$. The coefficient need not be optimal. The exponential scale is necessary for some constant advantages. Take $m=2^{d-2}$ disjoint width-$d$ AND gates, $d\ge2$, and XOR them. If bits are independently one with probability $(1+1/d)/2$, the phase expectation is $(1-2^{1-d}(1+1/d)^d)^m\to e^{-e/2}$. With uniform bits it tends to $e^{-1/2}$. This gives a positive limiting advantage with $\delta=1/d$ and $\delta\log_2 m\to1$.
+Indeed $\delta(h+1)\to 2a\ln 2$. The coefficient is illustrative. In fact, the [independent check](CHECK.md#implication-arithmetic-and-scope) derives the stronger constant $2\Delta_0$ using just the level-one result stated by Correia. The research target is the full weighted sum. The exponential scale is necessary for some constant advantages. Take $m=2^{d-2}$ disjoint width-$d$ AND gates, $d\ge2$, and XOR them. If bits are independently one with probability $(1+1/d)/2$, the phase expectation is $(1-2^{1-d}(1+1/d)^d)^m\to e^{-e/2}$. With uniform bits it tends to $e^{-1/2}$. This gives a positive limiting advantage with $\delta=1/d$ and $\delta\log_2 m\to1$.
 
 **Scope of the complexity implication.** This is a depth-two lower bound for a distributional task and a growth bound for one component of [#5](../../conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md). Substituting $3P$ in #5 yields the binary phase, with a quadratic degree loss in its level base. The conjecture here would give linear dependence for that entire subclass and additionally control nonuniform weights. It does not settle the ternary factor, arbitrary products of the phases, or general Boolean circuit lower bounds. The restricted model is part of the program of proving lower bounds and constructing generators for circuits with modular counting gates. Proving superpolynomial lower bounds for a language in NP against unrestricted Boolean circuits would suffice to separate P and NP. No such transfer is claimed.
 
@@ -98,7 +98,7 @@ Each of $b m(a),a m(b),m(a)m(b)$ is at most $m(ab)$, since each is at most $ab$ 
 
 This argument permits overlapping monomials after expansion, such as a common factor times a disjoint XOR. It leaves arbitrary reuse of the input variables unresolved.
 
-**Finite scouting.** The [probe](notes/probe.py) uses integer Walsh transforms with rational weights. The four-bit profiles were $(1/5,1/4,1/3,r)$ for $r=1/3,1/2,2/3$, then uniform $2599/10000$ and $1892/10000$, then $(1/100,1/33,1/10,17/24)$. Exhaustion up to complementation gave 4,096, 2,048, 512, 16,384, 32,768 and 32,768 admissible polynomials, with 45, 37, 29, 61, 77 and 77 equalities in the boxed inequality. It also sampled 12,000 sparse instances on six, eight and ten bits, with seed 1943 per batch. No violation was observed. These are tests by the drafter.
+**Finite scouting.** The [probe](notes/probe.py) uses integer Walsh transforms with rational weights. The four-bit profiles were $(1/5,1/4,1/3,r)$ for $r=1/3,1/2,2/3$, then uniform $2599/10000$ and $1892/10000$, then $(1/100,1/33,1/10,17/24)$. Exhaustion up to complementation gave 4,096, 2,048, 512, 16,384, 32,768 and 32,768 admissible polynomials, with 45, 37, 29, 61, 77 and 77 equalities in the boxed inequality. These counts were [independently reproduced](CHECK.md). The checker also ran its own 12,000 overlap-biased samples on six, eight and ten bits, independently of the exploratory sample in the scout probe. No violation was observed.
 
 ## Barrier analysis
 
@@ -117,4 +117,4 @@ This argument permits overlapping monomials after expansion, such as a common fa
 
 ## Review record
 
-Scouting started at 21:13 UTC on 2026-12-31 and drafting at 21:25 UTC. The [Gate 1 receipt](PITCH.md) records internal entries, exact queries and coverage limits. The boxed refinement is equivalent to the screened statement by adjoining one variable. Independent verification, Gate 2, red-team review, audit and the final novelty check are pending.
+Scouting started at 21:13 UTC on 2026-12-31 and drafting at 21:25 UTC. The [Gate 1 receipt](PITCH.md) records internal entries, exact queries and coverage limits. The boxed refinement is equivalent to the screened statement by adjoining one variable. [Independent verification](CHECK.md) passed on finite tests. The [Gate 2 receipt, 21:27–21:32 UTC](../../watch/GATE2-monomial-fourier.md) gives queries, snapshots, comparisons and limitations. In particular, the prior uniform bound $1/(11d^2)$ and the quadratic-slice criterion leave a gap for sparse cubic supports like $123,345,561$ at $z_i=2^{1/3}-1$. At least two controls are needed to lower all three degrees by one, so the control criterion would test at least four factors. The conjecture tests three. This is a difference of hypotheses. Neither the bounded literature search nor the tests establish openness. Queued for a full adversarial pass. No verdict, audit or final novelty clearance yet.

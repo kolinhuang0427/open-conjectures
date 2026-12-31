@@ -99,3 +99,20 @@ Inspected selected snippets and added three repository indexes and the [companio
 At 22:42:27 the ECCC refresh found no new or changed year-list items. The GitHub connector found three changes among 44 tracked files. Replaced the three OpenAI Math snapshots (README, history and CONTENTS) after comparing blob IDs and inspecting the differences. The [31 December additions](https://github.com/openai/math/blob/main/history.md) announce families 388–391 on Navier–Stokes, the arithmetic tensor curve, cosmic censorship and Newtonian dynamics. The determinant references in the arithmetic collection concern spectral or regularized determinants. No direct resolution identified. These are announcements, with no assessment of their validity.
 
 GitHub issues and PR queries repeated the 22:14 sweep with `updated:>=2026-12-31T22:14:00Z`. Both searches returned the Kelly–Ulam reconstruction title. The six repository queries from that sweep with `pushed:>=2026-12-31T22:14:00Z` returned one repository, [Clank Lab](https://github.com/6/clank-lab). Added its README. Rectangle and composite-modulus hits concern tiling and graph homomorphisms respectively. The final cached pass at 22:43:11 matched 119 files in 39 folders, with 52 GitHub snapshots. One cs.DS item is still absent. Directory listings and the older issue-list snapshots were not replaced. Search completeness remains limited by indexing, caps and reliance on selected excerpts.
+
+## 2026-12-31 23:00–23:02 UTC · Two spiky layers
+
+Targeted side-result search for the [note on #9](../conjectures/rigidity-tensors-spiky-rank-r1/CALIBRATION.md). GitHub default-branch file search, limit 20, using these strings in order.
+
+```text
+"two spiky" "blocky"
+"spiky rank two"
+"spiky rank" "blocky rank" "support-only"
+"spiky" "4.29099"
+"spiky rank" "at most two"
+"spiky-rank-r1"
+```
+
+Returned 18, 0, 0, 5, 3 and 0 files respectively. Screened selected hits and inspected [AC-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/1f1cbf69465564823c0a8fbf9039280f9334fd26/arithmetic-and-complexity/AC-10/README.md). It asks for a rational matrix family at Valiant's rank scale. Its spiky citation and its use of “at most two” concern different parts of the document. Blakestone's symbolic rank result has non-Boolean output. Added the AC-10 file and its repository index to the standing watch. Cached matching covered 147 files across 40 folders against 54 GitHub snapshots and the primary listings at 23:01:31. The cs.DS listing still lacks one record.
+
+The arXiv Atom query `all:"spiky rank" OR all:"blocky rank"`, cap 75, returned [2602.23503v1](https://arxiv.org/abs/2602.23503v1). Its general rank comparison (Theorem 1.13) does not state this two-layer sharp bound. Williams's [support-only model](https://people.csail.mit.edu/rrw/ai-findings/spiky-blocky-relu-rank.pdf) gives a related definition. His Theorem 2 concerns disjointness. Crossref bibliographic queries `"spiky rank"`, `"blocky rank" "spiky"` and `"support-only" "spiky rank"` returned 20 records each. A title filter for spiky rank, blocky rank, equality rank, equality queries and spiky matrix gave no hit. The same three OpenAlex queries returned HTTP 429. These are limited screens under selected terms, not a priority or promotion receipt.

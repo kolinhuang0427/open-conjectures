@@ -18,6 +18,8 @@ Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/y
 
 - Also watch the indexes of [10m-u/open-problems-catalog](https://github.com/10m-u/open-problems-catalog), [fortnow/proof-explainer](https://github.com/fortnow/proof-explainer) and [Zollicoff/public-cs-math-results](https://github.com/Zollicoff/public-cs-math-results). The last collection uses Hexagon identifiers. Numeric overlap with arXiv does occur. Adding [Clank Lab](https://github.com/6/clank-lab) brings the watch to **68 distinct sources** including 36 repositories.
 
+- [Open Problems in Numerical Linear Algebra](https://github.com/ajt60gaibb/OpenProblemsInNLA) and its [AC-10 rational rigidity problem](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-10) bring the watch to **69 sources** including 37 repositories. Revisions concerning real spiky rank or depth-two factorizations may affect #9.
+
 ## Slower sources
 
 Check several times per day. [Additional endpoints and exact search URLs](sources.tsv) record the 2026 pass, including the venue pages and citation requests.

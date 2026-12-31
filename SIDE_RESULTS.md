@@ -88,3 +88,11 @@ The [weighted-load draft](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) and
 Two proofs convert circuits of maximum incident degree $D$ to at most $O(D\log((m+n)D))$ spiky layers. One uses [interpolation](drafts/rigidity-tensors-weighted-load-r2/notes/attack-02-kill.md), the other [local positions](drafts/rigidity-tensors-weighted-load-r2/notes/spiky-equivalence.md). Both use the same auxiliary matrix to simulate weights and tensor powers to recover the exact exponent and constant. An [independent reviewer](drafts/rigidity-tensors-weighted-load-r2/notes/spiky-review.md) checked both routes and the Walsh deduction. The reviewer did not check the separate determinant formulation or establish external priority.
 
 `.venv/bin/python drafts/rigidity-tensors-weighted-load-r2/notes/spiky-review.py` checks both orientations and all frequency blocks for four small auxiliary matrices. See [triage](drafts/rigidity-tensors-weighted-load-r2/notes/triage.md) for the other finite checks.
+
+## 2026-12-31 · Three products of powered read-once factors
+
+In a nonzero sum of at most three products, suppose each product uses disjoint variable sets for its distinct powered factors. Each base must be read-once with nonzero constant and nonzero linear coefficients for all essential variables. The [argument](drafts/algebraic-gct-rof-distinct-factors-r2/notes/05-three-powered-products.md) gives at most **four distinct dividing variables** over any field, with arbitrary positive integer powers. This is sharp for fields of size at least three. The optimum over $\mathbb F_2$ is two. The [general draft](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) also permits overlaps.
+
+The [independent review](drafts/algebraic-gct-rof-distinct-factors-r2/notes/three-powers-review.md) checks the Frobenius and common-factor reductions, the field-size distinction and TR23-109, Theorem 5.6. The result concerns formal polynomials. The separate finite checks cover selected low-degree cases and include a mixed-power example over $\mathbb F_2(t)$. No claim of external priority.
+
+`.venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/notes/three-powers-review.py`

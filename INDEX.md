@@ -38,8 +38,9 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 31 | [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) | communication-krw | 2 | promoted |
 | 32 | [Characteristic-p Multiplicative-Shift Vanishing Order Bound for Unbounded-Internal-Degree Border Arithmetic Circuits](conjectures/non-relativizing-border-vp-charp-shift-ord0-r3/CONJECTURE.md) | non-relativizing | 3 | promoted |
 | — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | redteaming |
+| — | [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/PITCH.md) | algebraic-gct | 2 | pitched |
 | — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) | algorithmic-method | 2 | redteaming |
 | — | [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) | communication-krw | 2 | checking |
-| — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) | non-relativizing | 2 | pitching |
+| — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) | non-relativizing | 2 | pitched |
 | — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | redteaming |
 | — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | redteaming |

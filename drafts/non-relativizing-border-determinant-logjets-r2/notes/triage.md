@@ -1,0 +1,7 @@
+# Triage · 2026-12-31 22:30 UTC
+
+**Advance to drafting.** Keep the rank caps on the approximants, closure in the full coefficient space, and the exact sum of dimensions. This is a new Rung 2 test of the route from [#17](../../../conjectures/non-relativizing-depth3-logseries-ord0-r1/CONJECTURE.md) through [#20](../../../conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md) toward [#25](../../../conjectures/non-relativizing-vp-logseries-ord0-r3/CONJECTURE.md). The target is a prescribed black-box hitting set for border ABPs. The explicit lower bound is secondary. Give its actual coefficient bit complexity and avoid implying membership in VNP from a table of exponentially many coefficients.
+
+First test whether a bilinear symmetry in the size-three case forces excessive contact. Account for rank caps under the reflection of poles. For the two-dimensional case compare the invariant construction and the Wronskian bound in the notes. Check the affine-to-homogeneous passage and the projective dimension argument independently. The scout's modular full-rank checks are evidence at a finite list of profiles.
+
+Stop on a verified border counterexample, a cited theorem already giving the full bound, or failure of the transfer to border ABPs. Record the exact order and profile if a constant needs reconsideration. Do not count the pitch as a draft or the scout's code as an independent check.

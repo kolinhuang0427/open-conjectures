@@ -120,3 +120,16 @@ The arXiv Atom query `all:"spiky rank" OR all:"blocky rank"`, cap 75, returned [
 ## 2026-12-31 23:04–23:06 UTC · December cs.DS supplement
 
 The recent page still reports 29 of 30 items for 24 December. Retrieved the [December archive](https://arxiv.org/list/cs.DS/2026-12?skip=0&show=2000) separately. All 741 displayed entries parsed, including the 197 recent IDs. Matched the 544 additional titles and authors through `watch.sweep.match` against the 40 folders using the aliases at commit `283b7b2`. The screen gave 320 hits on 97 papers, mostly surnames. The one reference ID was Tomar 2612.00720, already covered. Read the abstract of the [fractional biclique paper](https://arxiv.org/abs/2612.13174v1) and recorded the [LP connection](LEADS.md). No specific identity is inferred for the recent-page discrepancy. Added aliases for the new comparisons around #9, #21 and #23 after this scan.
+
+## 2026-12-31 23:07–23:10 UTC · Feed refresh
+
+Ran `.venv/bin/python watch/sweep.py --refresh primary` from 23:07:32 to 23:08:21. The 19 additions were newly tracked reference IDs. No changes to prior versions, ECCC year titles or arXiv recent-list entries surfaced. Updated the same arXiv ID feed once more after adding 0811.3161 to the [distinct-factor draft](../drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md). This added only its v1 record. The [Gate 2 receipt](GATE2-rof-distinct.md) credits the binary construction to prior work. The complete 20-record reference delta was
+
+```text
+0811.3161v1 1309.5668v1 1511.07860v1 1512.03607v1 1512.04386v1
+1603.02605v1 1612.04172v1 1709.04440v3 1804.08837v2 2010.01385v1
+2106.00450v1 2305.09973v1 2309.06554v1 2310.09584v1 2608.00081v1
+2609.21329v1 2610.31922v2 2611.21910v1 2612.00239v4 2612.43017v1
+```
+
+The GitHub connector compared 47 manifest files by blob ID. All were unchanged after retrying the nosorry README. The 1337 issues and PR queries with `updated:>=2026-12-31T22:42:00Z` each gave zero hits. The six 22:14 repository searches with `pushed:>=2026-12-31T22:42:00Z` also gave zero hits within the same search caps. Directory and historical issue snapshots were not refreshed. The final cached scan at 23:09:46 covered 158 internal files in 40 folders, 54 GitHub snapshots and 80 arXiv ID records, along with the other standing sources. The only feed warning was the cs.DS recent list discrepancy. This is change detection and targeted screening. No new settlement identified.

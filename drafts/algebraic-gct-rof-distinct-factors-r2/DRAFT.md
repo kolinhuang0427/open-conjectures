@@ -5,7 +5,7 @@ arena: algebraic-gct
 rung: Rung 2
 status: checking
 owner: scout_deborder
-updated: "2026-12-31T22:52:10Z"
+updated: "2026-12-31T23:09:45Z"
 recalibrations: 0
 links_to:
   - algebraic-gct-sum-prod-rof-hor-r2
@@ -30,6 +30,12 @@ identifiers:
   - "Volkovich"
   - "Minahan"
   - "Mahajan"
+  - "Saxena"
+  - "Seshadhri"
+  - "Kayal"
+  - "Muhammed Kurt"
+  - "0811.3161"
+  - "10.5281/zenodo.24785564"
   - "TR10-011"
   - "TR15-202"
   - "TR16-171"
@@ -230,6 +236,8 @@ $$
 $$
 It extracts the coefficient of $t^{q-1}$ by the zero-th moment and the power sums in the cyclic multiplicative group. Thus $m=q$, $k=q^{s-1}$ and $2s(q-1)=T(q,k)$ variables divide a nonzero output. This attains $R$ for every $q\ge32$ and also $q=2,3$, which admit no nontrivial splitting. In particular $q=2$ and $s=1+\lfloor\log_2 k\rfloor$ attain the sharp two-product bound for every budget $k$.
 
+The binary case uses the identity attributed to Kayal and Saxena in [SS, §2, p. 4]. In that display take $r=s+1$ and substitute $Y_1,\ldots,Y_s,Z$ for the variables in order. The three products become $B,H_0,H_1$, respectively. The substitution makes the last two products units at the origin and gives the first product the coordinate divisors used here. The examples serve to calibrate the proposed bound. No priority claim is made for them.
+
 **Two false simplifications.** With $q=3,s=2$ this gives eight dividing variables at $(m,k)=(3,3)$, exceeding $2(m-1)+2\lfloor\log_2m\rfloor\lfloor\log_2 k\rfloor=6$. Also two disjoint $(2,8)$ examples with eight variables each multiply to a $(4,8)$ example with sixteen dividing variables. This exceeds $T(4,8)=15$ and attains $R(4,8)=16$. These examples use no repeated factors within a row. They do not force optimality at every intermediate parameter.
 
 If one keeps irreducibility and constant 1 alone, $Q=1+x_1(1+\prod_{i=2}^n x_i)$ and $Q'=1+x_1$ are irreducible ROPs for $n\ge3$, since each is linear in $x_1$ with constant coefficient 1. Yet $Q-Q'=P_{[n]}$ with two terms and one factor per variable per row. The missing linear coefficients of $Q$ at $i>1$ violate the hypotheses.
@@ -246,6 +254,7 @@ If one keeps irreducibility and constant 1 alone, $Q=1+x_1(1+\prod_{i=2}^n x_i)$
 * **[Internal #23](../../conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md).** Its read budget counts multiplicity. For $m\ge2$ it proposes at most $3m+2k-3$ dividing variables. The proposal here gives logarithmic growth in the distinct-factor bound for each fixed $m$, even for unbounded powers. The two numerical inequalities are incomparable on the common class. At $(m,k)=(3,3)$ they give 12 and 8 respectively. At $(1024,128)$ they give 3,325 and 3,478, since $\log_{1024}128=7/10$. The Rung 2 link is the generalization of the PIT consequence. These comparisons give no complete implication to #23.
 * **[BGV, §§1.2, 5.2 and 6].** Theorems 1 and 2 hit two arbitrary products and three powers of ROPs. Theorem 5.6 gives a hardness transfer for three powers. Conjecture 6.1 asks for some monotone function of the number of powered, 0-justified ROPs. Here the factorwise normalization need not hold for every 0-justified ROP. Conversely the proposal treats many overlapping bases per row, with an explicit dependence on their distinct count. The two statements therefore address different parameter ranges. For the first question in their §6 the conditional bound here is quasipolynomial at fixed top fan-in and polynomial product degrees, and polynomial at fixed distinct-factor budget.
 * **[SV, §7.1] and [MV, §5, Corollary 5.2].** These concern sums of ordinary or preprocessed ROPs. Replacing individual inputs by univariates does not model arbitrary powers of interacting factors. **[KS, §§1, 2.2, 7].** Theorems 1.1–1.2 address read-four formulas in characteristic zero or at least five. For nonzero sums, Lemma 7.13 gives the two-product comparison of at most $2k$ dividing variables when charging repeated factors.
+* **[Kurt, §2, Lemma 1 and §3].** This preprint states a bound over any field on the number of dividing variables of a nonzero read-$t$ formula when every proper rooted subformula has nonzero constant. Its bound uses a height-$t$ exponential tower, and $t$ counts leaves per variable across the whole formula. For example, $(1+x)^e-1$ has $(m,k)=(2,1)$ here for every positive $e$, whereas any formula in that model needs at least $e$ reads by its degree in $x$. Thus the stated estimate gives no uniform bound in the multiplicity. The arguments here do not depend on that result.
 * **[KST, §7.3, Theorem 7.11, Table 7].** Their ROP hit uses a common exponent $d$ with $d+1\ge(r-1)^2$ at fan-in $r$, in the stated sufficiently large characteristic regime. Here even the exponents within a row may differ. **[G, §1, Theorem 1.2].** Guo obtains polynomial-size hitting sets at constant top fan-in and constant bottom degree in characteristic zero. A single ROP here can have unbounded degree and depth.
 
 ## Direct Falsification Criterion
@@ -256,6 +265,8 @@ Exhibit one field, integers $n,m,k\ge1$, an explicit representation satisfying t
 
 Numbering refers to the indicated report, preprint or journal edition.
 
+* **[SS]** Nitin Saxena and C. Seshadhri, [An Almost Optimal Rank Bound for Depth-3 Identities](https://arxiv.org/abs/0811.3161v1), arXiv:0811.3161v1, 19 November 2008, §2, first display on p. 4 and attribution to [KS07] there.
+* **[Kurt]** Muhammed Kurt, [Deterministic White-Box Identity Testing for Read-5 Arithmetic Formulas over the Rationals](https://doi.org/10.5281/zenodo.24785564), Zenodo preprint v1, 3 December 2026, §2, Lemma 1 and §3, pp. 1–4.
 * **[SV]** Amir Shpilka and Ilya Volkovich, [Read-Once Polynomial Identity Testing](https://eccc.weizmann.ac.il/report/2010/011/download), ECCC TR10-011, Definition 2.2, §§5.3 and 7.1, Lemmas 5.10–5.13 and Theorems 7.1–7.2.
 * **[MV]** Daniel Minahan and Ilya Volkovich, [Complete Derandomization of Identity Testing and Reconstruction of Read-Once Formulas](https://eccc.weizmann.ac.il/report/2016/171/download), ECCC TR16-171, §4 Theorem 4.2 and §5 Corollary 5.2.
 * **[BGV]** Pranav Bisht, Nikhil Gupta and Ilya Volkovich, [Towards Identity Testing for Sums of Products of Read-Once and Multilinear Bounded-Read Formulae](https://eccc.weizmann.ac.il/report/2023/109/download), ECCC TR23-109, 21 July 2023. See §§1.2, 2.3, 2.4.1, 3.1, 5.2 and 6, especially Facts 2.20, 3.2, 3.9, Corollary 3.7 and Conjecture 6.1.
@@ -268,6 +279,10 @@ This conjecture remains unproved and has not received external peer review.
 
 ## Research record
 
-The [Gate 1 receipt](PITCH.md#gate-1-receipt) records the UTC search on 2026-12-31 from 22:13:56 to 22:30:30, all literal queries, identifiers, internal folders, prior comparisons and coverage gaps. It screened 107 local files, 25,413 watch records, selected ECCC and arXiv PDFs, Crossref and GitHub, with rate limits on several arXiv and all OpenAlex searches. I found no duplication or settlement within that search. The formal statement and integer bound are unchanged from that pitch. The [boundary review](notes/boundary-review.md) addresses the two-product and unpowered single-read arguments only. Gate 2, independent computational checks, adversarial review and audit are separate requirements.
+The [Gate 1 receipt](PITCH.md#gate-1-receipt) records the UTC search on 2026-12-31 from 22:13:56 to 22:30:30, all literal queries, identifiers, internal folders, prior comparisons and coverage gaps. It screened 107 local files, 25,413 watch records, selected ECCC and arXiv PDFs, Crossref and GitHub, with rate limits on several arXiv and all OpenAlex searches. I found no duplication or settlement within that search. The formal statement and integer bound are unchanged from that pitch. The [boundary review](notes/boundary-review.md) addresses the two-product and unpowered single-read arguments only.
+
+The [independent computational and citation check](CHECK.md) passed on the 22:52:10 UTC manuscript of 2026-12-31. The [Gate 2 watch record](../../watch/GATE2-rof-distinct.md) for the same version reports no duplicate or settlement in its bounded search begun at 23:00 UTC. Both records identify the reviewed file by SHA-256 beginning `2dd9065f`. The watch identified the binary antecedent and Kurt's comparison, now cited above. These editorial additions leave the conjecture, proofs and numerical thresholds unchanged.
+
+**Checking remains open.** The [drafting ledger](notes/drafting-log.md) records the time still due. See [CHECK.md](CHECK.md) for the scope and date of each citation review. The completed manuscript still needs confirmation against the verification and watch records. Adversarial review, audit, Gate 3 and the coordinator's final check are outstanding.
 
 **Stop conditions.** Return any exact counterexample to triage. Stop the proposed route if a construction excludes logarithmic growth for fixed fan-in, a prior result preempts the statement, or the formal shift fails with arbitrary powers. Any numerical revision requires authorization and renewed checks. A correction to #23's calibration alone does not settle either statement.

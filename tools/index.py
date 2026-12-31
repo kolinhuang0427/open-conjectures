@@ -76,7 +76,7 @@ def link(d):
 def render(items):
     index = ["# Research index", "", "See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.", "",
              "| No. | Entry | Arena | Rung | Status |", "|---|---|---|---|---|"]
-    status = ["# Research status", "", "[Index](INDEX.md) · [Ladders](LADDER.md) · [Watch log](watch/SWEEPS.md)", "",
+    status = ["# Research status", "", "[Index](INDEX.md) · [Ladders](LADDER.md) · [Side results](SIDE_RESULTS.md) · [Watch log](watch/SWEEPS.md)", "",
               "Rung counts include all numbered entries and drafts, counting each slug once. "
               "Published entries keep their numbers after resolution. Independent checks cover only the stated cases. "
               "The redteaming stage includes queued reviews. An opening attack alone gives no verdict.", ""]
@@ -127,7 +127,10 @@ def render(items):
                                       d.get("owner", d["arena"]), *evidence]))
         if not group:
             status.append("None recorded.")
-    status += ["", "## Capacity", "", "The approved GPT run uses up to three workers in waves. Gemini quota readings are unavailable."]
+    queued = counts["pitched"]
+    status += ["", "## Capacity", "",
+               f"The queue has {queued} screened pitch{'es' if queued != 1 else ''} awaiting drafting. The charter targets 20–50.",
+               "The approved GPT run uses up to three workers in waves. Gemini quota readings are unavailable."]
     return {"INDEX.md": index, "STATUS.md": status, "LADDER.md": ladder}
 
 

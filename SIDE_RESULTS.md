@@ -48,3 +48,9 @@ The following command tested 47,586 unordered pairs on four bits across six rati
 ```sh
 .venv/bin/python drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.py
 ```
+
+## 2026-12-31 · Two split cubics in six variables
+
+In the [mixed-profile problem](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md), take over $\mathbb C$ the closure of sums of two products of three linear forms each. For six variables and nonzero Hessian determinant, the [opening argument and symbolic replay](drafts/algebraic-gct-mixed-profile-edeg-r2/notes/attack-01.md) give output error degree at most two. This includes collisions at a cube with offsets vanishing at different orders. For those collisions, a quadratic relation forces the residual cubic to depend on at most two independent forms. The four resulting arcs have degree two, with limiting Hessian determinants $-36x^6,-4x^6,-16x^6,-64x^6$ in the respective normal forms. Contacts at products other than a cube are handled separately by arcs of degree at most one.
+
+Run the note's Python block using `.venv/bin/python` with SymPy. The four outputs and determinants were replayed, and a separate spot check found no gap in the classification. This is an internal finding for review. The argument leaves the singular quadratic case and more general profiles unresolved.

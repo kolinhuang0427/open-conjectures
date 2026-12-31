@@ -14,6 +14,8 @@ Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/y
 
 - The public [Open Math Results index](https://github.com/kolinhuang0427/open-math-results/blob/9e38b0df294ff9d76b13035a53a43b37ca5b7f79/README.md) yielded the [seven exact matches](SWEEPS.md). Keep this source high priority. Additional public README checks covered [miosync-masa/walsh-duality](https://github.com/miosync-masa/walsh-duality), [lluiseriksson/fourier-sqrtlog-certificates](https://github.com/lluiseriksson/fourier-sqrtlog-certificates), [nir-ailon-ai/fourier-lower-bound-openai](https://github.com/nir-ailon-ai/fourier-lower-bound-openai) and [dberlin/random-agent-research](https://github.com/dberlin/random-agent-research). One unrelated gaming plugin found in the search is excluded from the count.
 
+- The [22:31 follow-up](SWEEPS.md) adds five repositories for **64 distinct sources** in all. Track [Tomar's accompanying Lean notes](https://github.com/tejasvi/inner-product-kronecker-lean), [the Blakestone scoreboard and symbolic spiky-rank proof](https://github.com/blakestone-x/math), [Walsh circuits](https://github.com/jacobalansussman/wht-fewer-operations), [the obstruction catalogue](https://github.com/jacobalansussman/periodic-table-of-obstructions) and [the Cslib Jukna coverage audit](https://github.com/cslib-community/cslib-frontier). Six new files, including two from Blakestone, are in the manifest.
+
 ## Slower sources
 
 Check several times per day. [Additional endpoints and exact search URLs](sources.tsv) record the 2026 pass, including the venue pages and citation requests.

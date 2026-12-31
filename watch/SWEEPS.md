@@ -63,3 +63,20 @@ The independent second searches for [parity](GATE2-parity-argmax.md), [mixed for
 The GitHub connector returned the same blob IDs for all 35 file paths in [the manifest](github.tsv) with `fetch_file` on line 1. Searches for `repo:1337isnot1337/solved-conjectures updated:>=2026-12-31T21:37:00Z` with `is:issue` and `is:pr` separately (limit 20, most recently updated first) returned no rows. No directory or tree refresh this round.
 
 Searched repositories with `pushed:>=2026-12-31T21:37:00Z` appended to each of `"circuit lower bounds"`, `"communication complexity"`, `"open conjectures"`, `"proof complexity"`, `"algebraic complexity"` and `"open problems" math` (limit 20). The only hit, [a ProofMesh attempt on OEIS A005809](https://github.com/xlian206/proofmesh-l-oeis-a005809), describes partial results on a number theory problem in the first ten README lines. No new candidate match identified. Search depends on public metadata and index freshness.
+
+## 2026-12-31 · 22:30–22:32 UTC · determinant and volume
+
+Searched GitHub code (limit 15 per query, default branches) for the alternative formulations in the [ongoing matrix review](../drafts/rigidity-tensors-weighted-load-r2/notes/attack-02.md). Counts are files returned, not mathematical matches.
+
+| Query | Returned |
+|---|---:|
+| `"spiky rank" "determinant"` | 4 |
+| `"circuit volume" "Walsh" "determinant"` | 8 |
+| `"linear circuits" "determinant" "Pudlák"` | 15 |
+| `"linear circuits" "determinant" "unbounded coefficients"` | 5 |
+| `"inclusion-exclusion" "spiky rank"` | 0 |
+| `"inclusion-exclusion" "Venn" "Goaoc"` | 2 |
+
+Fetched six new documents across five repositories through GitHub and verified each local snapshot against the returned blob ID. See the last six rows of [the manifest](github.tsv). The 22:31:32 cached sweep matched 108 internal files in 39 folders against the enlarged watch. The cs.DS listing still omitted one record. Examined identifier hits and selected alias matches. Cslib's Jukna §§5.7–5.8 entries concern the structure of protocol leaves and the characterization of cylinder intersections. The Walsh operation counts concern a different circuit model. The [spiky-rank and determinant leads](LEADS.md) distinguish algebraic inputs, bounded coefficients and formalization of already tracked results. No resolution identified here.
+
+At 22:18–22:19 the arXiv API returned HTTP 429 on each of `inclusion-exclusion formulas`, `inclusion-exclusion formula`, `inclusion-exclusion coefficients`, `Möbius functions of lattices`, `Möbius number`, `Möbius functions of finite lattices` and `Möbius function of a lattice` (quoted all-field searches). OpenAlex searches on formulas and finite lattices were also rate-limited. Crossref `query.title=Simplifying inclusion exclusion formulas` (limit 3) provided a relevant abstract. This follow-up does not exhaust citing papers or establish the novelty of either equivalence. No pre-promotion gate.

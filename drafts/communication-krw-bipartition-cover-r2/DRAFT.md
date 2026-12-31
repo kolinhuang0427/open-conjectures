@@ -5,7 +5,7 @@ arena: communication-krw
 rung: Rung 2
 status: checking
 owner: coordinator
-updated: "2026-12-31T22:21:42Z"
+updated: "2026-12-31T22:32:36Z"
 recalibrations: 0
 links_to: [communication-krw-selfnorm-slice-removal-r1, communication-krw-kparty-slice-removal-r2]
 label: null
@@ -151,7 +151,7 @@ These bounds use the weaker $C(F)\ge |B|/(q+1)$ for the first estimate and $C(F)
 
 * [Kelley and Lyu, arXiv:2505.01587v2, §1, “An Open Question for k-party NOF”, and Theorem 4.1](https://arxiv.org/abs/2505.01587v2) ask about generalized rectangles and prove a three-party fractional result with minimum slice density $2^{-O(d)}$ and cost $2^{-\Omega(\sqrt d)}$. The present statement specifies the four-party case, the exact threshold $\mu$, a finite rate and a matching obstruction. [#15](../../conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) concerns three parties.
 * [Open Math Results #737, §§2–4](https://github.com/kolinhuang0427/open-math-results/blob/9e38b0df294ff9d76b13035a53a43b37ca5b7f79/targets/communication-krw-kparty-slice-removal-r2/COUNTEREXAMPLE.md) supplied the sphere parameters and the obstruction to #21 on singleton cuts. The [extension](notes/obstruction.md) uses private pairs on complements of edges to handle every cut.
-* [Wang, Wang and Wu, ECCC TR26-187, Theorem 1.1](https://eccc.weizmann.ac.il/report/2026/187/) give a linear nondeterministic lower bound at constant randomized cost for another function. The new target concerns the exact intermediate cost of the overlapping-label family. [Hambardzumyan, Pitassi, Sherif and Shraibman, arXiv:2309.06554v1, Theorem 1](https://arxiv.org/abs/2309.06554v1) study ExactlyN, where each scalar input is visible to all players except one. Our label $f_i/c_i$ is computed from the other three blocks by player $i$. Other players can see partial information. A transfer of a protocol would need proof.
+* [Wang, Wang and Wu, ECCC TR26-187, Theorem 1.1](https://eccc.weizmann.ac.il/report/2026/187/) give a linear nondeterministic lower bound at constant randomized cost for another function. The new target concerns the exact intermediate cost of the overlapping-label family. [Hambardzumyan, Pitassi, Sherif, Shirley and Shraibman, arXiv:2309.06554v1, Theorem 1](https://arxiv.org/abs/2309.06554v1) study ExactlyN, where each scalar input is visible to all players except one. Our label $f_i/c_i$ is computed from the other three blocks by player $i$. Other players can see partial information. A transfer of a protocol would need proof.
 * [Aaronson, arXiv:1612.04172v1, Theorem 1.1 and Corollary 1.2](https://arxiv.org/abs/1612.04172v1) connect a matching bound to triangle removal in cyclic groups. [Lovász and Sauermann, arXiv:1804.08837v2, Theorems 1.2–1.3](https://arxiv.org/abs/1804.08837v2) study multicolored sum-free sets in powers of cyclic groups, with matching exponential rates for fixed prime-power modulus. [Schoen, arXiv:2310.09584v1, Theorem 4](https://arxiv.org/abs/2310.09584v1) treats $x+y+z=3w$ in the integers. These address parts of the additive consequence. The proofs above use no external removal or communication estimates.
 
 ## Review record

@@ -117,3 +117,15 @@ For every admissible $\delta>0$, the [threshold pitch](drafts/magnification-meta
 The [independent sharpness review](drafts/magnification-meta-threshold-load-r2/notes/sharpness-review.md) covers that obstruction only. The shared complement mask it requires is now explicit. For the smallest block setting, 63,232 of 65,536 masks changed exactly one output in the tested comparison.
 
 `.venv/bin/python drafts/magnification-meta-threshold-load-r2/notes/sharpness-review.py`
+
+## 2026-12-31 · Sharp cover exponent for coset cylinders
+
+For four parties over arbitrary finite groups, let the target be a coset of a subgroup and a cylinder intersection. The [cover formula](drafts/communication-krw-bipartition-cover-r2/notes/coset-covers.md) gives
+$$
+ C(F)\le\mu^{5/8}+\mu .
+$$
+Here $\mu$ is the target density and rectangles across all seven cuts must have density at least $\mu$. The exponent $5/8$ and asymptotic leading constant one are sharp. Four independent zero-sum tests, each omitting one party, attain $C(F)=\mu^{5/8}$ at arbitrarily small densities. This gives a proved regime of the [four-party draft](drafts/communication-krw-bipartition-cover-r2/DRAFT.md). Arbitrary cylinders are still open.
+
+The [independent tests](drafts/communication-krw-bipartition-cover-r2/notes/coset-review.py) check 1,012 cosets including noncommutative examples and 346,500 rectangle size pairs.
+
+`.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/coset-review.py`

@@ -1,6 +1,6 @@
 # Open Conjectures
 
-This document collects the full formal statements of all **32 numbered entries** (25 open, 5 settled elsewhere, 2 under review) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
+This document collects the full formal statements of all **32 numbered entries** (25 open, 6 settled elsewhere, 1 under review) in this repository. Each statement is also available individually under `conjectures/<slug>/CONJECTURE.md`.
 
 > **Note:** Open entries are **unproved mathematical conjectures**. Internal checks are not external peer review. Each entry states exact definitions, the formal conjecture, its motivation toward complexity lower bounds, closest published relatives, and the main ways it could fail.
 
@@ -584,8 +584,8 @@ Let $X, Y, Z$ be nonempty finite sets and set $\Omega := X \times Y \times Z$. F
 
 ### 16. [`communication-krw-strict-support-tree-r1`](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md): Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion
 
-> [!IMPORTANT]
-> **Under review.** [Open Math Results #374](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md) reports a counterexample. Local review is pending. The original text follows for reference.
+> [!WARNING]
+> **Refuted elsewhere.** [Open Math Results #374](conjectures/communication-krw-strict-support-tree-r1/CONTESTED.md) · [Local audit](conjectures/communication-krw-strict-support-tree-r1/AUDIT.md). The original text follows for reference.
 
 
 - **Arena**: Communication Complexity & KRW (`Rung 1`)

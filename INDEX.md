@@ -20,7 +20,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 13 | [Low-Rank Boolean Rigidity of the Hamming-Distance Majority Matrix at Logarithmic Rank](conjectures/rigidity-tensors-distance-logrank-r2/CONJECTURE.md) | rigidity-tensors | 2 | promoted |
 | 14 | [Zero-Error Dispersion for Disjoint 3-XOR Linear Families at Linear Stretch and Square-Root Entropy Deficiency](conjectures/magnification-meta-disjoint-3xor-disperser-r1/CONJECTURE.md) | magnification-meta | 1 | promoted |
 | 15 | [Self-Normalized Polynomial Fractional Slice-Cover Inequality for 3-Cylinder Intersections](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) | communication-krw | 1 | promoted |
-| 16 | [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) | communication-krw | 1 | contested |
+| 16 | [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) | communication-krw | 1 | settled-elsewhere |
 | 17 | [Quadratic-in-Top-Fan-In Logarithmic Power-Series Vanishing Order Bound for Depth-3 Circuits over C](conjectures/non-relativizing-depth3-logseries-ord0-r1/CONJECTURE.md) | non-relativizing | 1 | promoted |
 | 18 | [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) | proof-complexity | 1 | settled-elsewhere |
 | 19 | [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) | proof-complexity | 1 | contested |

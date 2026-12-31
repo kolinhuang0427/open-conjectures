@@ -7,7 +7,7 @@
 6	Chow rank|border depth 3|error degree|debordering|product plus power	Bhat Dutta Shringi Kumar
 7	depth 2 linear|depth two linear|balanced volume|Schatten|disjointness|colored volume	Alman Li Ye Williams
 8	non adaptive permutation|inversion conflict|permutation inversion|nonadaptive inversion|MKP|MKTP	Gajulapalli Golovnev King
-9	spiky rank|blocky rank|equality rank|factorization norm|gamma 2|nonsingular difference	Hambardzumyan Myasnikov Riazanov Shirley Shraibman Hatami
+9	spiky rank|blocky rank|equality rank|factorization norm|gamma 2|nonsingular difference|reciprocal weights|depth 2 linear circuits|depth two linear circuits|Walsh Hadamard|wire lower bound|biclique partition|balanced volume	Hambardzumyan Myasnikov Riazanov Shirley Shraibman Hatami Tomar
 10	indecomposable polynomials|low degree polynomials over|equidistribution of polynomials|polynomial size fields	Derksen Viola Cohen Goldgraber Doron
 11	trace of inverse|replacement rank|trace inverse|polynomial replacement	Korten Pitassi Impagliazzo
 12	roABP|roABPs|Boolean ideal|cancellation rank|ideal proof system|nonlinear IPS	Behera Limaye Ramanathan Srinivasan Chatterjee Ghosal Mukhopadhyay Sinhababu
@@ -19,9 +19,9 @@
 18	CPLS|coloured PLS|colored PLS|interpolation moment|Sherali Adams	Acheampong Davis Robere
 19	lossy SoD|lossy iter|Sherali Adams|pseudoexpectation|pseudo expectation	Acheampong Davis Robere
 20	logarithmic power series|order of vanishing|vanishing order|algebraic branching program|algebraic branching programs|hitting sets from derivations	Bhardwaj Saptharishi Volkovich Binyamini
-21	cylinder intersections|slice removal|grid norms|number on forehead|NOF	Kelley Lyu Meka Lovett Wang Yang
+21	cylinder intersections|slice removal|grid norms|number on forehead|NOF|fractional rectangle cover|arithmetic removal|bipartition rectangles	Kelley Lyu Meka Lovett Wang Yang
 22	parity cover|parity covering|k equality|PTF|QBF|semantic QBF|polynomial threshold function	Beyersdorff Kasche Spachmann
-23	read once formula|read once formulas|read 4|hardness of representation|ROF|ROFs	Kaplan Shpilka Volkovich
+23	read once formula|read once formulas|read once polynomial|read once polynomials|read 4|hardness of representation|ROF|ROFs|squarefree divisor|low support concentration|bounded read formulas	Kaplan Shpilka Volkovich Kurt
 24	Eisenstein lattice|nuclear norm|Kronecker powers|finite Fourier transforms|depth two linear	Tomar Ye Alman Guan Padaki
 25	logarithmic power series|hitting sets from derivations|vanishing order|order of vanishing|polynomial identity testing|VPSPACE	Bhardwaj Saptharishi Carmosino Gupta Volkovich
 26	Eisenstein lattice|Schatten|Kronecker powers|Walsh Hadamard|finite Fourier transforms|bounded depth linear	Tomar Alman Guan Padaki

@@ -24,3 +24,17 @@ The extension assigns separate dot products to each pair of participating indice
 .venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/probe.py
 .venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/independent.py
 ```
+
+## 2026-12-31 · Matrix and parity special cases
+
+These are internal findings from the opening attacks. The full conjectures remain unproved. External priority has not been established.
+
+* **Double collisions.** In the [weighted-load problem](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) the proposed Gram budgets suffice if each entry belongs to at most two gate rectangles. The [proof](drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.md) uses a pair of orthogonal blocks for each pair of gates to encode sign and exact cancellation. There can be arbitrarily many colliding entries in each row. The same note reduces the full conjecture to the nuclear norm inequality $\sqrt{mn}\|M\|_*\le V^2$ for circuits symmetric under a group acting transitively on rows and transitively on columns. It uses tensor powers and restriction to types. The transitive inequality itself remains open here.
+* **Two blocks of four bits.** The [mixed-score parity problem](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) has exact maximum **225** in this case. The [argument and code](drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py) reduce a 226-win counterexample to at most 30 holes meeting every forbidden cube. Z3 and a second enumeration of 184,892 search nodes ruled that out. Two exploratory five-bit searches timed out and give no bound.
+
+The first command below searches a family of potential counterexamples to weighted load. The analytic reductions are in the note. The second reruns both finite parity arguments.
+
+```sh
+.venv/bin/python drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.py
+.venv/bin/python drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py
+```

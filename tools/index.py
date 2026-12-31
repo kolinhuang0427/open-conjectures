@@ -78,7 +78,8 @@ def render(items):
              "| No. | Entry | Arena | Rung | Status |", "|---|---|---|---|---|"]
     status = ["# Research status", "", "[Index](INDEX.md) · [Ladders](LADDER.md) · [Watch log](watch/SWEEPS.md)", "",
               "Rung counts include all numbered entries and drafts, counting each slug once. "
-              "Published entries keep their numbers after resolution. Independent checks cover only the stated cases.", ""]
+              "Published entries keep their numbers after resolution. Independent checks cover only the stated cases. "
+              "The redteaming stage includes queued reviews. An opening attack alone gives no verdict.", ""]
     ladder = ["# Complexity ladders", "", "Links record research dependencies or comparisons. Check each statement for the direction of implication. An open conjecture supplies no unconditional lower bound."]
     by_slug = {d["slug"]: d for d in items}
     counts = Counter(d["status"] for d in items)
@@ -115,6 +116,12 @@ def render(items):
                 path = d["path"].with_name(name)
                 if (ROOT / path).is_file():
                     evidence.append(f"[{title}]({path})")
+            if d["status"] == "redteaming":
+                for extension in ("md", "py"):
+                    path = d["path"].parent / "notes" / ("attack-01." + extension)
+                    if (ROOT / path).is_file():
+                        evidence.append(f"[opening attack]({path})")
+                        break
             number = f"#{d['number']} " if d["number"] else ""
             status.append(" · ".join([f"- {number}{d['status']}", f"R{d['rung']}", link(d),
                                       d.get("owner", d["arena"]), *evidence]))

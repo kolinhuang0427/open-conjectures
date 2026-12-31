@@ -3,7 +3,7 @@
 
 [Index](INDEX.md) · [Ladders](LADDER.md) · [Watch log](watch/SWEEPS.md)
 
-Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases.
+Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases. The redteaming stage includes queued reviews. An opening attack alone gives no verdict.
 
 **1** pitched · **25** promoted · **4** redteaming · **7** settled-elsewhere
 
@@ -20,10 +20,10 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 ## In progress
 
 - redteaming · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) · scout_algebraic · [check](drafts/algebraic-gct-mixed-profile-edeg-r2/CHECK.md)
-- redteaming · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator · [check](drafts/algorithmic-method-monomial-fourier-r2/CHECK.md)
+- redteaming · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator · [check](drafts/algorithmic-method-monomial-fourier-r2/CHECK.md) · [opening attack](drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.md)
 - pitched · R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/PITCH.md) · coordinator
-- redteaming · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof · [check](drafts/proof-complexity-parity-argmax-r2/CHECK.md)
-- redteaming · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md)
+- redteaming · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof · [check](drafts/proof-complexity-parity-argmax-r2/CHECK.md) · [opening attack](drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py)
+- redteaming · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md) · [opening attack](drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.md)
 
 ## Awaiting a ruling
 

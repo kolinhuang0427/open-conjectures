@@ -55,3 +55,11 @@ Refreshed ECCC via `.venv/bin/python watch/sweep.py --refresh eccc`. The year an
 With the [additional aliases](aliases.tsv), the cached pass at 21:38:41 UTC compared 78 files in 37 folders, including [the four-party pitch](../drafts/communication-krw-bipartition-cover-r2/PITCH.md). The only parser warning remained the missing cs.DS listing. The new pitch's rectangle hits include TR26-190 and arXiv:2612.44110 on monochromatic rectangles, a different task from covering sparse four-party cylinder intersections by allowed rectangles that need not be monochromatic. No new exact match identified in this pass. Initial claims for all seven older entries have [local rulings](../STATUS.md#recent-closures).
 
 The independent second searches for [parity](GATE2-parity-argmax.md), [mixed forms](GATE2-mixed-profile.md) and [Fourier growth](GATE2-monomial-fourier.md) cover the versions identified there. They do not serve as pre-promotion searches.
+
+## 2026-12-31 · 22:14 UTC · fast sources
+
+`.venv/bin/python watch/sweep.py --refresh eccc` at 22:14:11 matched 83 internal files in 37 folders. The 382 ECCC year rows had no additions or changes and the RSS feed parsed ten items. The cached cs.DS listing still displays only 197 of its advertised 198 records (29 of 30 on 24 December).
+
+The GitHub connector returned the same blob IDs for all 35 file paths in [the manifest](github.tsv) with `fetch_file` on line 1. Searches for `repo:1337isnot1337/solved-conjectures updated:>=2026-12-31T21:37:00Z` with `is:issue` and `is:pr` separately (limit 20, most recently updated first) returned no rows. No directory or tree refresh this round.
+
+Searched repositories with `pushed:>=2026-12-31T21:37:00Z` appended to each of `"circuit lower bounds"`, `"communication complexity"`, `"open conjectures"`, `"proof complexity"`, `"algebraic complexity"` and `"open problems" math` (limit 20). The only hit, [a ProofMesh attempt on OEIS A005809](https://github.com/xlian206/proofmesh-l-oeis-a005809), describes partial results on a number theory problem in the first ten README lines. No new candidate match identified. Search depends on public metadata and index freshness.

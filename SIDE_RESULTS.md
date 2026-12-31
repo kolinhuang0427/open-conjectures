@@ -38,3 +38,13 @@ The first command below searches a family of potential counterexamples to weight
 .venv/bin/python drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.py
 .venv/bin/python drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py
 ```
+
+## 2026-12-31 · Overlapping pairs of affine systems
+
+For the [weighted Fourier problem](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md), the [opening argument](drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.md) establishes the proposed inequality for the XOR of two affine-subspace indicators. This includes systems using the same variables whose largest monomials cancel. The bound on the indicator holds after an arbitrary frequency shift. The argument peels shared equations and handles the remaining cancellation by expressing both systems as graphs on a common coordinate basis. A separate mathematical spot check found no gap, including the constant and inconsistent cases. This is a provisional internal result. The argument does not cover a general XOR of three systems.
+
+The following command tested 47,586 unordered pairs on four bits across six rational profiles, with 406,528 admissible shifted comparisons.
+
+```sh
+.venv/bin/python drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.py
+```

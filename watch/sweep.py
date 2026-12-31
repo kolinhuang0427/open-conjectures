@@ -74,8 +74,10 @@ def inventory():
             yield str(folder.relative_to(ROOT)), files, sorted((kind, k) for kind, k in keys if k)
 
 
-def sources(entries):
-    yield 'eccc-2026.html', 'https://eccc.weizmann.ac.il/year/2026/'
+def sources(entries, year):
+    # Keep the 2026 baseline available for old citations across year changes.
+    for y in range(2026, max(2026, year) + 1):
+        yield f'eccc-{y}.html', f'https://eccc.weizmann.ac.il/year/{y}/'
     yield 'eccc-reports.xml', 'https://eccc.weizmann.ac.il/feeds/latestReports'
     for c in CATEGORIES:
         yield f'ax-{c}-all.html', f'https://arxiv.org/list/{c}/recent?skip=0&show=2000'
@@ -100,9 +102,13 @@ def records(name, body, warnings):
             warnings.append([name, f'{displayed} of {count} displayed'])
         for ax, title, authors in rows:
             yield ax, plain(title if name == 'ax-cs.CR-all.html' else title + ' ' + authors)
-    elif name == 'eccc-2026.html':
+    elif re.fullmatch(r'eccc-\d{4}\.html', name):
+        report = re.compile(r'TR' + name[7:9] + r'-\d{3}\b')
         for block in body.split('<div id="box">')[1:]:
-            yield re.search(r'TR26-\d{3}', block)[0], plain(block)
+            identifier = report.search(block)
+            if not identifier:
+                raise ValueError('unexpected ECCC report identifier')
+            yield identifier[0], plain(block)
     elif name.endswith('.xml') or name.endswith(('-feed', '-rss')):
         tree = ET.fromstring(body)
         for item in tree.findall('{*}entry') + tree.findall('.//{*}item'):
@@ -164,7 +170,8 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     (CACHE / 'watch-inventory.json').write_text(json.dumps(entries, indent=2))
     items, failures, warnings = [], [], []
-    for name, url in sources(entries):
+    year = datetime.now(timezone.utc).year
+    for name, url in sources(entries, year):
         primary = name.startswith(('ax-', 'eccc-', 'watch-arxiv-references'))
         refresh = (args.refresh == 'all' or args.refresh == 'primary' and primary
                    or args.refresh == 'eccc' and name.startswith('eccc-'))
@@ -189,7 +196,8 @@ def main():
         for hit in match(entries, items):
             print(*hit, sep='\t', file=out)
     current = {name + '/' + key: value for name, key, value in items
-               if name.startswith(('ax-', 'eccc-2026.', 'watch-arxiv-references'))}
+               if name.startswith(('ax-', 'watch-arxiv-references'))
+               or re.fullmatch(r'eccc-\d{4}\.html', name)}
     base = CACHE / 'watch-baseline.json'
     last = json.loads(base.read_text()) if base.exists() else {}
     delta = {key: value for key, value in current.items() if last.get(key) != value}

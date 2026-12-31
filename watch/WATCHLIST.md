@@ -4,7 +4,7 @@
 
 ## Fast sources
 
-Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/year/2026/) and [RSS](https://eccc.weizmann.ac.il/feeds/latestReports) and for public repository changes. Check the year roll at 2027. The first public GitHub pass used the connector, with [cache names, paths and available blob or tree SHAs](github.tsv). It read index files and repository descriptions selectively, without cloning the projects.
+Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/year/2026/) and [RSS](https://eccc.weizmann.ac.il/feeds/latestReports) and for public repository changes. The sweep adds each new UTC year while retaining earlier lists. Inspect empty or unavailable year pages manually. The first public GitHub pass used the connector, with [cache names, paths and available blob or tree SHAs](github.tsv). It read index files and repository descriptions selectively, without cloning the projects.
 
 - [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) — CONTENTS, HISTORY, first 100 all-state issues including PRs, first 100 all-state PRs. The lists overlap. [openai/math](https://github.com/openai/math) — README, CONTENTS and history.
 - [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) — README and recursive tree paths. [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) — README and immediate Mathlib/Computability paths.

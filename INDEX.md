@@ -38,6 +38,6 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | 31 | [Constant-Gadget IP_2 Triangle-DAG Lifting for Optimal Monotone Circuit and Cutting Planes Bounds](conjectures/communication-krw-ip2-dag-lifting-r2/CONJECTURE.md) | communication-krw | 2 | promoted |
 | 32 | [Characteristic-p Multiplicative-Shift Vanishing Order Bound for Unbounded-Internal-Degree Border Arithmetic Circuits](conjectures/non-relativizing-border-vp-charp-shift-ord0-r3/CONJECTURE.md) | non-relativizing | 3 | promoted |
 | — | [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) | algebraic-gct | 2 | checking |
-| — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/PITCH.md) | algorithmic-method | 2 | pitched |
+| — | [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) | algorithmic-method | 2 | checking |
 | — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | checking |
 | — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | checking |

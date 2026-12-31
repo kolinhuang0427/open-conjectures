@@ -3,7 +3,7 @@
 
 Published entries and drafts are counted once each. A flag links to the evidence for review.
 
-**3** checking · **1** contested · **1** pitched · **25** promoted · **6** settled-elsewhere
+**4** checking · **1** contested · **25** promoted · **6** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ Published entries and drafts are counted once each. A flag links to the evidence
 ## In progress
 
 - checking · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) · scout_algebraic
-- pitched · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/PITCH.md) · coordinator
+- checking · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator
 - checking · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof
 - checking · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator
 

@@ -5,7 +5,7 @@ arena: non-relativizing
 rung: Rung 2
 status: drafting
 owner: scout_structural
-updated: "2027-01-01T00:17:31Z"
+updated: "2027-01-01T00:56:33Z"
 recalibrations: 0
 links_to:
   - non-relativizing-abp-logseries-ord0-r2
@@ -19,6 +19,8 @@ identifiers: ["2609.34436", "TR26-035", "TR26-377", "2612.39306", "2305.09973", 
 # How long can a small border determinant vanish?
 
 Scout start 2026-12-31 22:13:57 UTC. Final scout check 2026-12-31T22:29:01Z. This is an unproved Rung 2 proposal. Its main claim concerns the prescribed logarithmic curve from [#20](../../conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md). It charges each variable by the dimension of the variety of allowed coefficient matrices. Rank one costs $2m-1$ and an unrestricted matrix costs $m^2$.
+
+**Drafting in progress.** See the [author ledger](notes/author-log.md) and [continuation notes](notes/continuation.md) for the subsequent proof work, numerical checks and unresolved cases. The initial pitch and Gate 1 screen below retain their original scope.
 
 ## Candidate
 

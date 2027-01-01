@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 import os
+import argparse
 import subprocess
 import tempfile
 
@@ -60,17 +61,29 @@ def analyze(binary, k, drops):
             d, *ranks = results[key]
             summary[(d, ranks[-1] == 0, paired(p))] += 1
             if ranks[-1] and (drop == 2 or not paired(p)):
-                print("Not excluded", key, d, ranks)
+                raise AssertionError((key, d, ranks))
         print("Active", k, "drop", drop, "summary", dict(summary), flush=True)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Use Python with assertions enabled")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--eight", action="store_true",
+                        help="run the separate seven-profile eight-pole sweep")
+    args = parser.parse_args()
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(dir=here) as tmp:
         exe = Path(tmp)/"contact"
         subprocess.run(["g++", "-O3", "-std=c++20", str(here/"contact.cpp"),
                         "-o", str(exe)], check=True, env=dict(os.environ, TMPDIR=tmp))
-        for k in range(3, 8):
-            analyze(exe, k, [2, 3] if k < 7 else [2])
+        if args.eight:
+            for tag in ("22222222", "11111111", "11121112", "21212121",
+                        "11112222", "12222112", "21121122"):
+                profile = tuple(map(int, tag))
+                results = run(exe, [(profile, 0)])
+                assert results == {tag+"_0": [12, 0]}, results
+                print(tag, "12 coordinates, full span in degree five", flush=True)
+        else:
+            for k in range(3, 8):
+                analyze(exe, k, [2, 3] if k < 7 else [2])

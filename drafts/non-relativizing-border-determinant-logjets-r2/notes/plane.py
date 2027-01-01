@@ -1,6 +1,6 @@
 """Author's necessary conditions for a nonexact cubic with rank-one caps."""
 from collections import Counter
-from itertools import combinations_with_replacement, product
+from itertools import product
 from pathlib import Path
 import os
 import subprocess

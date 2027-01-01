@@ -66,6 +66,7 @@ A lower bound in one restricted calculus leaves other propositional proof system
 - R1 · #18 [Chebyshev Multi-Colour Interpolation Moment-Matrix Positivity for CPLS_n in Sum-of-Squares](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md) (settled-elsewhere)
 - R1 · #19 [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) (settled-elsewhere)
 - R2 · #22 [Sharp Degree-k PTF Parity-Covering Bound for k-Equality and Exponential Separation of the Semantic Q-PTF_k QBF Hierarchy](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md) (promoted) · Related [#4](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md), [#18](conjectures/proof-complexity-cpls-cheb-psd-r1/CONJECTURE.md)
+- R2 · [Degree of real sum-of-squares refutations of tensor rank equations](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) (proved-trivial)
 - R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) (redteaming) · Related [#22](conjectures/proof-complexity-ptfk-parity-cover-r2/CONJECTURE.md)
 
 ## rigidity-tensors

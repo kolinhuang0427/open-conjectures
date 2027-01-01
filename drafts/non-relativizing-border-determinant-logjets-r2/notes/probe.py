@@ -9,6 +9,7 @@ from itertools import combinations, combinations_with_replacement, product
 from math import comb
 from fractions import Fraction
 from pathlib import Path
+import os
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -127,12 +128,10 @@ def larger_systems(instances):
         data.append([m, n, len(basis), len(mono), *caps])
         data.extend([*e, *row] for e, row in zip(mono, zip(*basis)))
     lines = "".join(" ".join(map(str, row)) + "\n" for row in data)
-    scratch = notes.parents[2] / "scratch"
-    scratch.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=scratch) as tmp:
+    with TemporaryDirectory(dir=notes) as tmp:
         binary = Path(tmp) / "eliminate"
         subprocess.run(["g++", "-std=c++20", "-O3", str(notes / "eliminate.cpp"),
-                        "-o", str(binary)], check=True)
+                        "-o", str(binary)], check=True, env=dict(os.environ, TMPDIR=tmp))
         result = subprocess.run([str(binary)], input=lines, capture_output=True,
                                 text=True, check=True)
     out = result.stdout.splitlines()

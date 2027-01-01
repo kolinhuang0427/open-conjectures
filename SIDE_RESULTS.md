@@ -120,9 +120,9 @@ The [independent sharpness review](drafts/magnification-meta-threshold-load-r2/n
 
 ## 2026-12-31 · Sharp cover exponent for coset cylinders
 
-For four parties over arbitrary finite groups, let the target be a coset of a subgroup and a cylinder intersection. The [cover formula](drafts/communication-krw-bipartition-cover-r2/notes/coset-covers.md) gives
+For four parties over arbitrary finite groups, let the target be a coset of a subgroup and a cylinder intersection. The [cover formula](drafts/communication-krw-bipartition-cover-r2/notes/coset-covers.md) with the [rounding argument](drafts/communication-krw-bipartition-cover-r2/notes/coset-review.md) gives
 $$
- C(F)\le\mu^{5/8}+\mu .
+ C(F)<\mu^{5/8}+\mu/2 .
 $$
 Here $\mu$ is the target density and rectangles across all seven cuts must have density at least $\mu$. The exponent $5/8$ and asymptotic leading constant one are sharp. Four independent zero-sum tests, each omitting one party, attain $C(F)=\mu^{5/8}$ at arbitrarily small densities. This gives a proved regime of the [four-party draft](drafts/communication-krw-bipartition-cover-r2/DRAFT.md). Arbitrary cylinders are still open.
 
@@ -130,4 +130,6 @@ The [independent review](drafts/communication-krw-bipartition-cover-r2/notes/cos
 
 `.venv/bin/python drafts/communication-krw-bipartition-cover-r2/notes/coset-review.py`
 
-The same review proposes the best additive term $\mu/2$ in place of $\mu$. This additional refinement awaits a separate proof review. The [integer checks](drafts/communication-krw-bipartition-cover-r2/notes/rounding-check.py) cover 595,665 possible numerical index profiles up to 60 and 10,000 odd parameters in the proposed sharpness family.
+**2027-01-01 refinement.** With the leading term fixed, the best additive coefficient is $1/2$. The ratio $(C(F)-\mu^{5/8})/\mu$ approaches $1/2$ from below for the cyclic zero-sum tests of order $n^2+1$ with odd $n\to\infty$. The [separate proof review](drafts/communication-krw-bipartition-cover-r2/notes/rounding-review.md) verifies strictness, the extremal sequence and the role of subgroup indices in the rounding step. The [independent checker](drafts/communication-krw-bipartition-cover-r2/notes/rounding-review.py) covers 2,871 cylinder cosets, 4,237,024 integer index pairs and 100,000 odd parameters. Literature priority remains unverified.
+
+`.venv/bin/python -B drafts/communication-krw-bipartition-cover-r2/notes/rounding-review.py`

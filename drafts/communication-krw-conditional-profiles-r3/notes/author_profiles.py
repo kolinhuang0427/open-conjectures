@@ -6,7 +6,7 @@ identities, not the full conjecture.
 """
 from fractions import Fraction
 from itertools import product
-from math import comb, isqrt
+from math import isqrt
 
 SCALE = 1 << 30
 
@@ -45,7 +45,7 @@ def finite_bounds():
         assert 4*t >= m and 25*t >= 25+m
         assert budget*(16*m-1).bit_length() <= n//(4*m)
         assert (m**(m//ell)) <= n
-        assert pow(1 << ell, m) >= pow(m, m)
+        assert m <= 1 << ell
         upper = mixed_bound(m)
         assert 1000*upper < 242
         if m <= 576:
@@ -111,8 +111,40 @@ def mixed_rows(m, width):
     print('raw mask formula m =', m, 'width =', width, 'inputs =', sum(counts), 'mean absolute profile =', l1)
 
 
+def weighted_test():
+    w = (-1, 0, 0, -1, 0, -1, 1, 0)
+    v = (-1, 1, 0, -1, 0, -1, 1, 0)
+    columns = [(1,)*8] + [tuple(1-2*((j >> k) & 1) for j in range(8)) for k in range(3)]
+
+    def gap(test):
+        def dot(vector):
+            return sum(x*y for x, y in zip(test, vector))
+        return Fraction(dot(w)-max(abs(dot(col)) for col in columns), 8)
+
+    assert gap(v) == Fraction(3, 8)
+    assert max(gap(test) for test in product((-1, 1), repeat=8)) == Fraction(1, 4)
+    print('toy profile: 256 sign tests, max gap 1/4, weighted gap 3/8')
+
+
+def raised_budget():
+    """The proof at m=65536 uses only bounds, with no outer truth table search."""
+    m = 1 << 16
+    delta = Fraction(1, 1 << 22)
+    u = m//2 - 62
+    d = 24*m
+    assert 3*(m//2)+1 > 300**2
+    assert (2*m+1)*2 <= (2*m)*(1 << d)
+    assert (1 << (u+2))*m == (1 << (m//2))*delta**2
+    assert 4*m > 4*64**2
+    gap = Fraction(1, 2) - Fraction(62, 300) - m*delta - Fraction(1, 64)
+    assert gap == Fraction(629, 2400) and gap > Fraction(1, 4)
+    print('raised-budget distance strictly exceeds', gap, 'at m =', m)
+
+
 if __name__ == '__main__':
     prefix_tests()
+    raised_budget()
+    weighted_test()
     for m, width in ((2, 1), (2, 2), (2, 4), (3, 1)):
         mixed_rows(m, width)
     finite_bounds()

@@ -5,12 +5,12 @@ arena: communication-krw
 rung: Rung 3
 status: drafting
 owner: draft_profiles
-updated: "2027-01-01T02:54:06Z"
+updated: "2027-01-01T03:08:57Z"
 recalibrations: 0
 links_to: [communication-krw-polyaspect-krw-r1]
 label: null
 verify_cmd: null
-identifiers: ["weighted error", "distributional formula size", "conditional profiles", "average-case composition", "TR04-087", "TR21-002", "TR26-038", "hardness amplification", "conditional expectation", "formula size", "KRW composition", "approximate formula", "erasure", "parity", "convex hull", "Chukhin", "Karchmer", "Kulikov", "Meir", "Mihajlin", "Smal", "Tal", "TR14-048", "TR16-035", "TR26-348", "2007.02740", "2012.02210", "2306.00615", "2410.10189", "2611.36230", "2612.41222", "Tight Forms of the KRW Conjecture Are False", "KarchmerRaWi1995", "GavinskyMeWeWi2016"]
+identifiers: ["TR94-010", "Hatami", "Hoza", "Healy", "Vadhan", "O’Donnell", "Shimizu", "Yasunaga", "weighted error", "distributional formula size", "conditional profiles", "average-case composition", "TR04-087", "TR21-002", "TR26-038", "hardness amplification", "conditional expectation", "formula size", "KRW composition", "approximate formula", "erasure", "parity", "convex hull", "Chukhin", "Karchmer", "Kulikov", "Meir", "Mihajlin", "Smal", "Tal", "TR14-048", "TR16-035", "TR26-348", "2007.02740", "2012.02210", "2306.00615", "2410.10189", "2611.36230", "2612.41222", "Tight Forms of the KRW Conjecture Are False", "KarchmerRaWi1995", "GavinskyMeWeWi2016"]
 ---
 
 # Conditional expectations of formulas given balanced block labels
@@ -112,9 +112,21 @@ Conditional on any fixed $a$ and padding, the data bits are still independent an
 
 A formula on **all** $M$ bits with that cost may use the table and padding arbitrarily. After fixing them it is still within budget. Averaging the conditional agreements yields at most $23/32+2^{-N/1024}<3/4$ under $U_M$. Finally $\ell\le 2\log m$, $k\ge m/(2\ell)$ and $t\ge m/4$, so $kt\ge m^2/(16\log m)$. This proves the claimed exponent.
 
+In fact $T$ has polynomial-size circuits of depth $O(km)$. At each node take an OR over all $N$ potential label words $(z,c)$. For each word, AND the $m$ child equality tests against its bits with the literal $a_z$ if $c=0$ and $\neg a_z$ otherwise. Balanced binary trees give at most $m+\lceil\log(m+1)\rceil+1$ added levels. Even with $O(mN)$ gates per node the size is polynomial in $M$. Thus this language lies in $\mathsf{NC}^2$, and the depth upper bound matches the conditional order below.
+
 A fan-in-two circuit of depth $D$ over AND, OR and NOT unfolds to a formula with at most $2^D$ leaves after pushing negations down. A different fixed bounded-fan-in basis can first be expanded with constant depth overhead. Thus polynomial-size nonuniform families of depth $O(\log M)$ cannot even compute $T$ exactly. The conclusion separates polynomial time from logarithmic depth. It leaves open the further step of proving a superpolynomial **unrestricted** circuit lower bound for some language in $\mathsf{NP}$, which would imply $\mathsf P\ne\mathsf{NP}$ via polynomial-size circuits for polynomial time.
 
 ## Known Regimes & Calibrations
+
+### Why a signed test can matter
+
+A small example outside the conjectured dimensions illustrates the exact quantifier over weights. Temporarily take $m=3$, outer budget one, and no raw budget. In lexicographic order let
+$$
+W=(-1,0,0,-1,0,-1,1,0),\qquad v=(-1,1,0,-1,0,-1,1,0).
+$$
+This is a profile with two-bit rows and $g$ the first bit. Output the specified sign wherever $W$ is nonzero, using the spare bit in the first row as a fair sign elsewhere. For $v$, the unnormalized dot product with $W$ is four and the best constant or literal scores one. Thus the normalized gap is $3/8$.
+
+For any sign table $R$, the unnormalized score against $W$ is at most four and is even. At score four it agrees on all nonzero positions. It cannot then be orthogonal to the constants and all literals. Indeed orthogonality would force zero sum on each coordinate half. On the first-bit-zero half this forces $R(001)=R(010)=1$, and on the second-bit-zero half it then forces $R(100)=1$. The last-bit-zero half would have sum two. Hence some cheap sign scores at least two by evenness and closure under negation. At smaller score the cheap maximum is nonnegative. All sign-only gaps are therefore at most $1/4$. This distinguishes the two tests for an individual profile without asserting a separation of their fully quantified large-width variants.
 
 ### Representatives, small budgets and parity
 
@@ -198,3 +210,139 @@ W_H(b)=s_{\pi_m}(b)
 \prod_{i=1}^m\left(1-p+p\,2^{-D}(1+(-1)^{b_i}/2)\right).
 $$
 In this example the profile belongs to $C_m$ exactly. Expansion gives nonnegative coefficients on parity signs of subsets, summing to $(1-p+3p\,2^{-D}/2)^m\le1$, and the remaining mass may be assigned to zero. Every such parity costs at most $4m^2\le B$. The zero approximation alone would fail, since $\|W_H\|_1=(1-p+p2^{-D})^m\ge(1-1/m)^m>1/4$ for $m\ge64$.
+
+### Why the approximation cost and square-root loss matter
+
+**Replacing $A(g)$ by $L(g)$ fails.** For each $m$ take $D=2^m$ and choose parity $\pi_D$ on an address event of probability $2^{-\lceil\log(16m)\rceil}$, using an independent fair bit otherwise. The address is the indicated number of fresh bits, with the event that they are all zero. This $g$ is balanced, $A(g)=1$, and $L(g)\ge D^2$ by restriction. Apply a good outer function to the $m$ easy bits. Its cost is at most $2(N-1)<2^t L(g)$. By a union bound its agreement with the true composition is at least $15/16$, contradicting the $23/32$ bound that would follow at that budget.
+
+**Removing $\lceil\sqrt m\rceil$ fails.** Here is a finite example for the enlarged budget $2^{m/2}A(g)$. Take
+$$
+m=2^{16},\qquad \delta=2^{-22},\qquad u=m/2-62,\qquad d=24m,\qquad D=2^d.
+$$
+Each row has 22 address bits, an easy bit, a spare coin and $D$ parity bits. Read the address as a binary integer. On an address less than $2^{21}+1$ return parity of the last $D$ bits and call the row hard. Otherwise return the easy bit. The labels are balanced and independent of the addresses. Hard probability is $1/2+\delta$. A formula of agreement $3/4$ or better has sign correlation at least $1/2$. Its easy branch contributes at most $1/2-\delta$. Some fixing of all but the parity bits on the hard branch therefore has correlation at least $\delta/(1/2+\delta)\ge\delta$. Consequently $A(g)\ge\delta^2D^2$.
+
+For any outer table $f$, query the parities of the first through $u$th hard rows in order, defaulting to zero for missing positions. Use a complete binary decision tree on these queries. A query is the OR over rows of their parity AND the address predicate selecting that row for the current rank. Every such predicate has a formula of cost at most $2^{d+1}$ by a decision tree on the $d$ bits other than parity bits. At each terminal, another truth table on those $d$ bits can reconstruct the answer $f(b)$ if at most $u$ rows were hard, using the fixed path answers and the easy bits. Otherwise it returns the first spare coin. Including both copies of each query at its split, the full cost is at most
+$$
+2^u(2mD^2+(2m+1)2^{d+1})
+\le 2^{u+2}mD^2
+= 2^{m/2}\delta^2D^2.
+$$
+Independence of flags and labels, and of the spare coin, gives the profile $P s_f$ with $P=\Pr[\operatorname{Bin}(m,1/2+\delta)\le u]$.
+
+The largest mass of $\operatorname{Bin}(2j,1/2)$ is at most $1/\sqrt{3j+1}$. Induct using the same central ratio as above, now $(2j+1)/(2j+2)$ from $j$ to $j+1$, whose square is at most $(3j+1)/(3j+4)$. For odd length the central mass equals that for the next even length. Here the maximum is below $1/300$. Starting from a fair binomial and coupling the $m$ flags gives
+$$
+P\ge 1/2-62/300-m\delta .
+$$
+The balanced-table counting estimate at correlation $1/64$ gives a table $f$ with every cheap correlation below $1/64$, since $2^{N/(4m)}e^{-N/(4\cdot64^2)}<1$. Testing against $s_f$ yields distance greater than $1/2-62/300-2/64=629/2400>1/4$. Existence of the table follows by counting, without enumerating it.
+
+**A closer asymptotic boundary.** Let $\Phi$ be the standard normal distribution function, $\phi$ its density and $c_*=-\Phi^{-1}(1/4)/2$. We have $0<c_*<1$ since symmetry and the variance bound give $\Phi(-2)\le1/8$. There is an absolute integer $C_0$ such that replacing $t$ by
+$$
+T=\left\lfloor m/2-c_*\sqrt m-\tfrac12\log m+\tfrac32\log\log m\right\rfloor+C_0 \tag{2}
+$$
+makes the conjecture false for all sufficiently large $m$. In particular no exponent $m/2-c\sqrt m+O(1)$ with $c\le c_*$ works. This does not determine the best coefficient, and $C_0$ is not a specified finite calibration. The proof uses the slot assignment of [the preliminary examination](notes/attack-01.md) and an outer table **ignoring a logarithmic number of labels**. Keeping $B$ tied to the original width still allows this smaller table to have small cheap correlation.
+
+1. **Table and inner cost.** Let $r=\lfloor\log m-\log\log m\rfloor$, $s=m-r$. Use a balanced table of the earlier paired form on the first $s$ bits alone. Some such $f$ satisfies
+   $$
+   \max_{h\in\mathcal F(m,B)}\langle s_f,s_h\rangle <4/\sqrt m.
+   $$
+   Indeed, average $s_h$ over the ignored coordinates before the sign estimate. The coefficients remain bounded by one. The log count $B\log(16m)\le 2\cdot 2^s/m$ for large $m$, whereas the tail per function is at most $\exp(-4\cdot 2^s/m)$.
+
+   Use the same selector as in the finite example with $2\lceil\log m\rceil$ address bits, hard probability $1/2+\delta$ where $\delta=2^{-2\lceil\log m\rceil}$, and $D$ an arbitrarily large power of two. The hard fixing has parity correlation at least $1/(4m^2)$. By [Hatami, Hoza, Tal and Tell, TR21-002 revision 1, Appendix A.1, Theorem A.2](https://eccc.weizmann.ac.il/report/2021/002/revision/1/download), a restricted formula of size $L$ has a pointwise real approximating polynomial of error $1/(16m^2)$ and degree $O(\sqrt{L\log m})$. Converting its output $P$ to $1-2P$ at most doubles the error, so the polynomial still correlates with parity. Every monomial of degree below $D$ omits a variable and has zero such correlation. Thus
+   $$
+   A(g)\ge a_0D^2/\log m
+   $$
+   for an absolute $a_0>0$.
+
+2. **Query cost.** Fix a positive integer $C$ and put $u=\lfloor s/2-c_*\sqrt s\rfloor+C$. Only the first $s$ rows matter. Assign hard rows to slots $j=1,\ldots,u$ in that order using only the flags. Take the first unassigned hard row among the first $\min(4j,s)$ positions, or a dummy zero if none exists. Execute the decision tree in the opposite order $u,\ldots,1$. Slot $j$ occurs at $2^{u-j}$ nodes. Each query costs at most $4jD^2+O_m(1)$ by the OR construction, the finite overhead depending only on the flags and $m$. At a terminal use the flags and easy bits to evaluate $f$ when all active hard rows were assigned, and return a spare coin otherwise. The cost is at most
+   $$
+   2^u D^2\sum_{j\ge1}8j\,2^{-j}+O_m(1)=16\cdot2^uD^2+O_m(1).
+   $$
+   The profile equals the success probability times $s_f$.
+
+3. **Missed assignments.** First take fair flags with $K$ hard rows among the $s$. If $K\le u$ but assignment fails there was a last skipped slot $j$, necessarily with $4j<s$. Fewer than $j$ hard rows lay in the first $4j$ positions and $u-j<K\le u$, since the later slots succeeded and a hard row was missed. The first event has probability at most $e^{-j/2}$ by the sign estimate. For $j\le s/8$, condition on those $4j$ flags. Each possible remaining count has probability at most $\sqrt{2/s}$ by the central mass bound. There are at most $j$ eligible counts. Summing, the probability of failure with enough slots is bounded by
+   $$
+   \sqrt{2/s}\sum_{j\ge1}j e^{-j/2}+s e^{-s/16}<8/\sqrt s
+   $$
+   eventually, since $e^{-1/2}<5/8$. Switching to the actual flags changes the probability of any event by at most $s\delta\le1/m$.
+
+4. **Binomial comparison.** Write $x=-2c_*$ and $\eta=s/2-c_*\sqrt s-\lfloor s/2-c_*\sqrt s\rfloor$. For fair flags,
+   $$
+   \Pr[K\le u]=1/4+(2C+1-2\eta)\phi(x)/\sqrt s+O_C(1/s).
+   $$
+   Here are details of the precision needed. For $b_j=\Pr[K=j]$, the central value satisfies $b_{\lfloor s/2\rfloor}=\sqrt{2/(\pi s)}(1+O(1/s))$. For $s=2h$ this follows by bounding $\int_0^{\pi/2}\sin^{2h}v\,dv=(\pi/2)b_h$ between the integrals at powers $2h+1$ and $2h-1$, respectively $1/((2h+1)b_h)$ and $1/(2h b_h)$ by integration by parts. Use the next even length for odd $s$. Writing $y=j-s/2$, the log ratio of consecutive masses satisfies
+   $$
+   \ln(b_{j+1}/b_j)=-4(y+1/2)/(s+1)+O((|y|+1)^3/s^3)
+   $$
+   for $|y|=O_C(\sqrt s)$ by expanding the log of $(1-v)/(1+v)$ at $v=(2y+1)/(s+1)$. Summing from the center gives $b_j=(2/\sqrt s)\phi(2y/\sqrt s)(1+O_C(1/s))$ on that interval. By symmetry start the cumulative comparison at the center, splitting the central atom if present. Midpoint integration over bins of width $2/\sqrt s$ then gives cumulative probability $\Phi((2u+1-s)/\sqrt s)+O_C(1/s)$, since the density has bounded second derivative on the interval. Expanding at $x$ gives the stated estimate.
+
+5. **Separation.** Choose $C$ with $(2C-1)\phi(x)>16$. The success probability eventually exceeds $1/4+4/\sqrt m$, so the test $s_f$ gives a strict violation of (D). Since $r\le\log m$ and $\sqrt m-\sqrt{s}=o(1)$, we have $T-u\ge\log\log m+C_0-C-2$ eventually. Choose $C_0$ so $a_0 2^{C_0-C-2}>16$. Then $2^T A(g)$ covers the leading cost with room to spare. For each $m$ choose the power of two $D$ large enough to absorb the finite overhead. This completes the comparison.
+
+
+**The same selector on the true side.** Use the asymptotic selector with $D\ge m$ a power of two and the same $\delta$. For this family alone, every raw formula satisfies the conclusion of (P) at the enlarged exponent
+$$
+T'=\left\lfloor m/2-c_*\sqrt m-2\log m-\log\log m\right\rfloor
+$$
+for all sufficiently large $m$. In fact $A(g)\le2D^2$, since comparison of the address to a fixed threshold takes at most its bit length in literals by nesting ANDs and ORs from the most significant bit. This upper estimate and (2) locate the transition for this family to within $O(\log m)$.
+
+Sample the addresses independently before the labels. On each easy row substitute its label as the easy bit, and on each hard row use the one-survivor parity construction. Choose unused bits independently and uniformly. This is a valid sample of representatives. Given the addresses and any fixed values of all $m-K$ easy labels, Tal's estimate above bounds the expected residual cost on the $K$ hard labels by $O(1+L(H)/D^2)=O(2^{T'})$, including the constant case $K=0$. Tabulate the easy assignments in a decision tree, reusing the sampled representatives for each assignment. Linearity of expectation gives expected full cost $O(2^{m-K+T'})$. Discarding samples above $B$ therefore costs at most
+$\min(1,C m^2 2^{T'-K})$ in conditional mean error for some absolute $C$.
+
+The expectation of this bounded cost changes by at most $1/m$ if we use fair flags. Write $v=\lfloor m/2-c_*\sqrt m\rfloor$. For fair flags the probability of $K\le v-2$ is at most $1/4-3\phi(-2c_*)/\sqrt m+O(1/m)$ by the same midpoint calculation with shift $-2$. For $K\ge v-1$, bound each fair mass by $1/\sqrt m$ using the central mass estimate, and sum the geometric series. This part contributes at most $4 C m^2 2^{T'-v}/\sqrt m=O(1/(\sqrt m\log m))$. The total is below $1/4$ eventually. The selector argument uses an actual uniform conditional sampler for these particular rows. It gives no such sampler with comparable shrinkage for arbitrary $g$.
+
+## Barrier Analysis
+
+### Oracle gates
+
+There is an oracle for which even the **separation** fails. Use a Boolean oracle $U$ for deterministic acceptance within a supplied unary space bound. Encode a machine description, input length, input and unary bound as separate fields, with length prefixes on variable fields. Reject invalid encodings. The machine uses an ordinary read-only input tape and a fixed work alphabet. The oracle is computable in polynomial space, since configurations at the given bound have polynomial descriptions in the query length. A counter with polynomially many bits suffices to stop after an upper bound on their number, when repetition precludes a first acceptance.
+
+In the circuit convention allowing a query gate on $q$ bits with depth charge at most $O(\log(q+2))$, every polynomial-space language lies in $\mathsf{NC}^{1,U}$. Wire its machine description, the length fields, input bits and a unary polynomial space bound to one gate. Meanwhile $\mathsf P^U\subseteq\mathsf{PSPACE}$ by simulating each polynomial-length call in reusable polynomial space. In particular the shared-table evaluation language itself has a short query circuit, including its table bits. The unfolding argument in the implication has no expansion of such gates into polynomial-leaf De Morgan formulas.
+
+This obstruction persists under the separation convention in [Aaronson and Wigderson, IAS manuscript, Definitions 2.1–2.3](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/SCOTT/alg.pdf). For each arity $q$ and finite field $F$, take the multilinear extension
+$$
+\widetilde U_{q,F}(x)=
+\sum_{y\in\{0,1\}^q}U(y)
+\prod_{i:y_i=1}x_i\prod_{i:y_i=0}(1-x_i).
+$$
+It agrees on Boolean points and has individual degrees at most one. Use explicit finite-field encodings, for instance a prime and an irreducible defining polynomial with coordinates written out. Arithmetic on a query uses polynomial space by modular polynomial arithmetic, and validity can be checked by exhaustive trial in that space. Enumerate the Boolean points with a counter and accumulate the sum, reusing the space for $U$. Thus
+$\mathsf P^{\widetilde U}\subseteq\mathsf{PSPACE}\subseteq\mathsf{NC}^{1,U}$.
+One such pair suffices to preclude algebrization in this model. The conjecture concerns a specific gate basis throughout. These observations give no method for proving it.
+
+### Largeness on the full input
+
+Consider the property of an $M$-bit Boolean function $J$ that **some** good table $a$ and some fixed padding give at least $3/4$ agreement of $J(a,\cdot,\mathrm{padding})$ with $T_{a,k}$ on the data bits. Take the property empty at the finitely many lengths with $m<64$. The language $T$ has the property for all larger lengths. Assuming (P), no formula with at most $2^{kt}$ leaves has it, by the fixed-table argument. This makes the property useful against nonuniform logarithmic depth.
+
+The property can even be decided in time polynomial in the $2^M$-entry truth table. Enumerate at most $2^M$ table and padding choices. Goodness can be tested by enumerating all outer formula trees of cost at most $B$ and evaluating on all labels. The count above is at most $2^{N/(4m)}$, with polynomial overhead in $M$ per tree and label. One can then check at most $2^d$ data words per slice.
+
+Yet a uniform random truth table $J$ satisfies the property with probability at most
+$$
+2^{M-d}\exp(-2^d/8).
+$$
+For a fixed slice this follows from the sign tail bound at correlation $1/2$ on $2^d$ independent entries. Union bound over the fixed positions. Since $\log d=k\log m\ge m/4$, the displayed bound is below $2^{-CM}$ for every fixed $C>0$ eventually. Even the whole property fails the largeness requirement of [Razborov and Rudich, TR94-010, §1.1, p. 4](https://eccc.weizmann.ac.il/report/1994/010/download), so no subset restores it. Good outer tables are plentiful on their own shorter truth-table space. That count does not make the property large at the arity of the language being separated. This checks the specific property used here and leaves open whether a proof of (P) might imply a different natural property.
+
+### Composition barriers
+
+A large exact-composition lower bound need not control a noisy predictor. Conversely, the exact-cost counterexample in the calibrations changes dramatically when the inner cost is measured at $3/4$ agreement. The distinction is necessary at large width ratios. In particular [Chukhin et al., arXiv:2611.36230v1, Theorem 1.8](https://arxiv.org/abs/2611.36230v1) give balanced inner functions of exponential width for which **every** candidate core has a relatively dense subset with a cheap restricted universal game. Iteration here eventually has widths far outside the comparable-width range. It uses uniform errors for the entire composition at each step, without positing one subset on which every restriction is hard.
+
+Another obstacle is the scale of known projection techniques. [Filmus, Meir and Tal, arXiv:2012.02210v3, Theorem 8.1 and Remark 7.8](https://arxiv.org/abs/2012.02210v3) use the squared soft adversary bound for the inner function, at most $n^2$. A good balanced table on $n$ bits has $A(g)>\lfloor2^n/n^2\rfloor$ by the same counting argument used above. That scale difference already matters before iteration. Furthermore, a projection preserving a nonconstant copy of $g$ need not sample the uniform conditional law on both fibers. To establish (P) one would need control of raw formulas even when many tests of each row are spread across the tree and combined jointly with other rows.
+
+
+## Closest Published Relatives
+
+1. [Karchmer, Raz and Wigderson (1995), Open Question 4.1 and Theorems 5.1–5.2](https://www.math.ias.edu/~avi/PUBLICATIONS/KarchmerRaWi1995.pdf) already give the path from iterative composition to a separation. Their random-outer sufficient condition compares exact communication depths. [Meir, arXiv:2306.00615v5, Conjecture 1.2 and Theorem 3.1, equation (5)](https://arxiv.org/abs/2306.00615v5) separates an existential-inner weak conjecture from a theorem for strong composition. The present question asks for a quantitative comparison of prediction errors over every balanced inner function, at one explicit pair of leaf budgets. Its conclusion for a specific outer function becomes informative only if cheap outer predictors have limited accuracy.
+2. [Dinur and Meir, TR16-035 revision 2, Definition 8.1 and Theorem 1.3 in §8.1](https://eccc.weizmann.ac.il/report/2016/035/revision/2/download) transfer average-case hardness through a parity inner with an extra $2^{-m}$ in the agreement bound and a size estimate involving $L(\pi_n)$ and a subexponential loss. [Tal, TR14-048 revision 1, Lemma 7.1](https://eccc.weizmann.ac.il/report/2014/048/revision/1/download) gives constant-factor exact composition for parity inner. The profile version also asks for arbitrary label weights and does not presume a parity-like sampler.
+3. [Chukhin, Kulikov and Mihajlin, arXiv:2410.10189v3, Theorem 3 and §2.3](https://arxiv.org/abs/2410.10189v3) already use the same $3/4$ inner cost. Their result concerns a strong Karchmer–Wigderson relation with XOR outer, inner width $\log m$ and a $0.49$-balanced inner function. A strong protocol must find a difference within a row whose labels differ. A noisy raw predictor can change its answer even inside a single fiber. The monotone and semi-monotone results of [de Rezende et al., arXiv:2007.02740v3, Theorems 3.1 and 4.1](https://arxiv.org/abs/2007.02740v3) have different relation and lifting hypotheses.
+4. [Healy, Vadhan and Viola, TR04-087 original report, Lemmas 3.2 and 3.5](https://eccc.weizmann.ac.il/report/2004/087/download) present a hardness amplification result attributed there to O’Donnell for balanced inner functions and arbitrary combiners. The benchmark in Lemma 3.5 is the expected bias after randomizing inner outputs. Starting with circuit hardness at size $s$, it gives a reduced circuit scale involving $s^{1/3}$ and charges the combiner size. In (E) only formula hardness is assumed. The raw budget grows by $2^t$, and the benchmark is the best cost-$B$ prediction of a weighted label task. Likewise [Shimizu and Yasunaga, TR26-038 original report, Theorems 3.2 and 3.4](https://eccc.weizmann.ac.il/report/2026/038/download) address a direct product and a field sum at reduced circuit scales. Difficulty of recovering a whole word does not by itself rule out predicting a Boolean function of it.
+5. [Karchmer and Karchmer, arXiv:2612.41222v2, Theorem 1.1 and §2](https://arxiv.org/abs/2612.41222v2) give a counterexample to near-additivity under self-composition. The table function $[x\ne T(a)]$ has zero fraction $2^{-D}$ for a $D$-bit data word. Balancing it by XOR with a fresh bit gives a one-literal predictor of accuracy $1-2^{-D}$, hence $A=1$ when $D\ge2$. [Public note 152, commit a9d52cd5, first theorem and corollary](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000152-tight-krw-conjecture-false/tex/intro.tex) claims examples in which **every** outer table is cheap relative to exact inner cost. Its statement does not require either balance or the needed approximation cost. A balanced example there with $2^{\epsilon m}L(g)\le2^t A(g)$ would immediately violate (P) using a good table. The comparison concerns the stated claim and does not certify the external argument.
+
+## References
+
+The links above identify the reports, versions and passages used. The implication proof uses direct counting, conditioning and circuit unfolding. The two asymptotic calibrations use the following additional estimates.
+
+* Avishay Tal, [*Shrinkage of de Morgan Formulae by Spectral Techniques*, TR14-048 revision 1, proof of Lemma 7.1, pp. 12–13](https://eccc.weizmann.ac.il/report/2014/048/revision/1/download). The estimate for the restricted formula precedes the final exact-composition deduction.
+* Pooya Hatami, William M. Hoza, Avishay Tal and Roei Tell, [*Fooling Constant-Depth Threshold Circuits*, TR21-002 revision 1 of June 19, 2021, Appendix A.1, Theorem A.2, p. 58](https://eccc.weizmann.ac.il/report/2021/002/revision/1/download). The low-error approximate degree bound supplies an absolute constant in the comparison for (2).
+
+The conjecture is unproved and has not received external peer review.
+
+## Author records
+
+The [original Gate 1 receipt](PITCH.md) and [supplemental weighted search](notes/gate-1-supplement.md) record the searches, time ranges, closest comparisons and limitations. The [author calculations](notes/author_profiles.py) and [finite evidence](notes/author-evidence.md) concern numerical estimates and model instances. The [drafting log](notes/drafting-log.md) records work in progress. These are author materials and carry no independent checking, adversarial or audit credit.

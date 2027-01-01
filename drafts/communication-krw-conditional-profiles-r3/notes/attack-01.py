@@ -67,6 +67,49 @@ def guesses(m):
     return Fraction(total, 1 << (2*m-t))
 
 
+def greedy_slots():
+    """All flag vectors and slot prefixes through 16 rows, including ties."""
+    vectors = witnesses = 0
+    for m in range(1, 17):
+        for hard in range(1 << m):
+            vectors += 1
+            k = hard.bit_count()
+            left = hard
+            last_skip = None
+            for v in range(1, m+1):
+                eligible = left & ((1 << min(4*v, m)) - 1)
+                if eligible:
+                    left ^= eligible & -eligible
+                else:
+                    last_skip = v
+                if not left:
+                    break
+                if k <= v:
+                    witnesses += 1
+                    j = last_skip
+                    assert j is not None and 4*j < m
+                    r = (hard & ((1 << (4*j)) - 1)).bit_count()
+                    assert r < j and v-j < k <= v
+                    assert left.bit_count() == k - r - (v-j)
+    assert witnesses
+    print(f"greedy: {vectors} flag vectors, {witnesses} last-skip witnesses")
+
+
+def terminal_tables():
+    """Enumerate two-variable AND/OR formulas by increasing leaf count."""
+    tables = [{0, 15}, {3, 5, 10, 12}]
+    for size in range(2, 5):
+        level = set()
+        for a in range(1, size):
+            for x in tables[a]:
+                for y in tables[size-a]:
+                    level.update((x & y, x | y))
+        tables.append(level.difference(*tables))
+    assert list(map(len, tables)) == [2, 4, 8, 0, 2]
+    assert sum(i * len(level) for i, level in enumerate(tables)) == 28
+    print("terminals: 16 two-bit truth tables, mean leaf count 7/4")
+
+
 def check_bound(method, lo, hi, permille):
     value, index = max((method(m), m) for m in range(lo, hi+1))
     if lo > 64:
@@ -81,6 +124,8 @@ if __name__ == "__main__":
     check_bound(adaptive, 677, 840, 243)
     check_bound(fixed, 577, 676, 247)
     check_bound(guesses, 64, 2303, 64)
+    terminal_tables()
+    greedy_slots()
     assert 2*((1 << 20)+1)*41*10**40 < (1 << 160)
     assert Fraction(246, 1000) + Fraction(1, 256) + Fraction(1, 1 << 52) < Fraction(1, 4)
     assert Fraction(3, 50) + Fraction(1, 32) + Fraction(1, 32) < Fraction(1, 8)

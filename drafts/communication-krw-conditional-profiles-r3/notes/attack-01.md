@@ -13,7 +13,7 @@ $$
 $$
 for every $f,w$ under the same formula budget. This is an average-case composition claim for all measures with point masses at most $1/N$ and total mass at most one. Any reference with this form needs comparison on the quantifiers and numerical bounds. The convex language alone supplies no novelty.
 
-Even using only $w=1$ would imply the profile distance bound with $1/4$ replaced by $1/4+\sqrt{2\ln(16m)}/m$. Indeed there are at most $(16m)^B$ cheap functions. A full ordered binary tree with $j$ leaves has fewer than or equal to $4^{j-1}$ shapes, at most $2^{j-1}$ gate assignments and $(2m)^j$ leaf assignments. Summing up to $B$ and adding the constants gives the claim. Round each $v(b)$ independently to a sign $R(b)$ with that mean. The expected maximum of $\langle R-v,s_h\rangle$ over cheap $h$ is at most $\sqrt{2B\ln(16m)/N}$ by the exponential moment bound for sums of independent bounded variables. Take expectations in the sign-only inequality. This is an additive relaxation, so it does not identify the two exact thresholds.
+Even using only $w=1$ would imply the profile distance bound with $1/4$ replaced by $1/4+\sqrt{2\ln(16m)}/m$. Indeed there are at most $(16m)^B$ cheap functions. For $j$ leaves there are at most $4^{j-1}$ full ordered binary tree shapes, at most $2^{j-1}$ gate assignments and $(2m)^j$ leaf assignments. Summing up to $B$ and adding the constants gives the claim. Round each $v(b)$ independently to a sign $R(b)$ with that mean. The expected maximum of $\langle R-v,s_h\rangle$ over cheap $h$ is at most $\sqrt{2B\ln(16m)/N}$ by the exponential moment bound for sums of independent bounded variables. Take expectations in the sign-only inequality. This is an additive relaxation, so it does not identify the two exact thresholds.
 
 The local baseline communication-krw-polyaspect-krw-r1 concerns exact composition for a bounded aspect ratio. Its projection estimate does not imply the weighted approximation statement here. The table $F(a,x)=[x\ne T(a)]$ in the cached arXiv:2612.41222v2, Section 2, has zero uniform three-quarter approximation cost when its data word has at least two bits. Adding a fresh exclusive-or bit balances it but leaves a one-literal predictor at the same accuracy. That family does not directly threaten (P). I did not run a novelty gate.
 
@@ -47,7 +47,7 @@ $$
 $$
 The two tails beyond this interval may differ by one atom for odd $m$, but $K>a+r$ and its reflection are disjoint and both lie outside the interval. Thus the discarded tail is below $0.23$. This proves Claim A.
 
-A sufficient reason for the total variation condition is that every binary function of one row's annotation costs less than $A$. Otherwise the optimal binary classifier of its two conditional laws could have accuracy at least $3/4$. An arbitrary set of cheap individual bits need not satisfy this closure assumption.
+A sufficient reason for the total variation condition is that every binary function of one row's annotation costs less than $A$. Indeed the optimal binary classifier of its two conditional laws has accuracy $(1+{\rm TV})/2$ and would contradict the definition of $A$ if the variation reached $1/2$. An arbitrary set of cheap individual bits need not satisfy this closure assumption.
 
 ## B. Nonlocal processing of the raw rows
 
@@ -118,3 +118,87 @@ Three consequences below concern different attack strategies.
    Indeed $11\sqrt m/12\le d\le\sqrt m$ makes the prefactor smaller than $3/10$ and the exponent in absolute value larger than $5/3$. This yields the claimed strict inequality.
 
    In particular if $H$ agrees off the successful-list event with any raw formula $H_0$ of cost at most $B$, even an arbitrary change on success cannot violate (P). Pair the raw representatives conditional on each label independently per row. The resulting restriction of $H_0$ to labels has size at most $B$, so $W_{H_0}\in C_m$. The profile change in normalized $L^1$ is at most twice the list success probability. This estimate allows guesses computed jointly from all rows and places no complexity limit on what the successful verification stage does.
+
+## C. How close the elementary selector comes
+
+Let $\Phi$ be the standard normal distribution function and $c_*=-\Phi^{-1}(1/4)/2$. For the strengthened exponent $t_c=\lfloor m/2-c\sqrt m\rfloor$, the threshold in Claim A's adaptive model is $c_*$ at leading order. For fixed $c>c_*$, the full-tree discard probability tends to $\Phi(-2c)<1/4$ by the central limit theorem since the loss $2\log_2m+O(1)$ is $o(\sqrt m)$. Conversely, for fixed $c<c_*$ the following balanced example violates that strengthened (P) for all sufficiently large $m$.
+
+Use independent bits for a flag, a fair easy bit, an unused fair coin, and $n_0$ parity bits with $n_0$ an arbitrarily large power of two. Set the flag's easy probability to $p=1/2-2^{-\lceil\log_2m\rceil}$, using the requisite uniform address bits. Return the easy bit when flagged easy and parity otherwise. This $g$ is balanced and
+$$
+A(g)\ge n_0^2\left(\frac{1/2-p}{1-p}\right)^2\ge n_0^2/(4m^2).
+$$
+Indeed a three-quarter predictor has correlation at least $1/2$ with $g$. Some fixing on the hard branch has parity correlation at least $(1/2-p)/(1-p)$. Correlation $\theta$ with parity forces influence at least $\theta$ in each coordinate by pairing endpoints of edges. A formula of size $L$ has total influence at most $\sqrt L$. For the latter inequality, partition the ordered positive-negative input pairs into rectangles by descending the formula, choosing a positive child by the positive input at OR and a negative child by the negative input at AND. A leaf rectangle $U\times V$ has at most $\sqrt{|U||V|}$ ordered adjacent pairs, since any such pair must differ along its literal's coordinate. Cauchy–Schwarz and the rectangle partition bound the total number of bichromatic edges by $\sqrt L\,2^{n_0-1}$ on the restricted cube, proving the estimate.
+
+Choose $c<c'<c_*$ and $u=\lfloor m/2-c'\sqrt m\rfloor$. Compute the parity of the first through $u$-th hard rows in order, with zero for missing positions. Each query is an OR of at most $m$ terms selecting a row by its flags and using its $n_0^2$-leaf balanced exclusive-or formula. Expand a decision tree on these query bits. At each terminal, use arbitrary formulas of the flags, easy bits and unused coin to return $f(b)$ when the number of hard rows is at most $u$ and the coin otherwise. For a fixed $m$ the cost is at most
+$$
+2^{u+1}m n_0^2 + O_m(1).
+$$
+The ratio of the first term to $2^{t_c}A(g)$ is at most $8m^3 2^{u-t_c}$, tending to zero. Then take $n_0$ sufficiently large to absorb the remaining finite term. The coin is independent of the labels, as are the flags, so $W_H=\Pr[{\rm Bin}(m,1-p)\le u]s_f$. This coefficient tends to $\Phi(-2c')>1/4$, since the mean shift from $m/2$ is bounded and the variance is asymptotic to $m/4$. By the same random-sign estimate as in the novelty discussion there exists $f$ with maximum cheap correlation at most $\sqrt{2\ln(16m)}/m$. Testing with $v=s_f$ gives the strict violation.
+
+This is a limiting counterexample only to a stronger version. The proposed coefficient of $\sqrt m$ is 1. The example does not reach that coefficient.
+
+### Equality in the auxiliary adaptive model only
+
+In the model of Claim A the critical coefficient $c_*$ itself also fails. This sharpens the diagnostic for that model. Its tree can change arbitrarily as a function of the annotations, which would generally cost extra leaves in the original question.
+
+Write $u=\lfloor m/2-c_*\sqrt m\rfloor$. There is a Boolean $f$ with both of the following properties for all sufficiently large $m$.
+
+* Its maximum cheap correlation is at most $2\sqrt{2\ln(16m)}/m$.
+* On every $u$-dimensional coordinate subcube, it has a formula of size at most $(31/32)2^u$.
+
+Indeed choose a uniformly random truth table. The first property holds with probability at least half by the expectation estimate and nonnegativity of the maximum. For the second property expand a decision tree down to two free coordinates in a fixed order on each such subcube. Within that tree the $2^{u-2}$ terminal truth tables are independent. The sixteen possible two-bit functions have costs at most 0 for the two constants, 1 for the four literals, 2 for the eight functions of weight one or three, and 4 for the two parity signs. These costs average $7/4$. By Hoeffding, the chance that their mean in a particular tree exceeds $15/8$ is at most $\exp(-2^{u-2}/512)$. A union bound over at most $3^m$ coordinate subcubes suffices. Including two literals per decision node gives the stated $(15/8+2)/4=31/32$ bound.
+
+Use the same selector as before with $p=1/2-2^{-\lceil2\log_2m\rceil}$. The annotation reveals the flag, easy bit and coin, independently in each row. Its two conditional laws have total variation $p$. The model allows $2^u$ paid leaves. For $K\le u$ hard labels use the subcube formula, restricting a larger subcube if needed. For $K=u+j$, $j=1,2$, compute the subcube formula on the slice where the first $j$ hard labels are zero, and return the coin otherwise. This costs at most $j$ extra leaves since the coin is known when the tree is chosen. If there are more hard labels simply return the coin. Testing with $s_f$ gives correlation
+$$
+\Pr[K\le u]+\tfrac12\Pr[K=u+1]+\tfrac14\Pr[K=u+2].
+$$
+Replacing $K$ by a fair binomial changes this by at most $1/m$ by coupling the $m$ choices of flag. Write $\phi$ for the standard normal density, $x=-2c_*$ and $\eta=m/2-c_*\sqrt m-u\in[0,1)$. For a fair binomial the expression equals
+$$
+\Phi(x)+\big(1-2\eta+3/2\big)\,\phi(x)/\sqrt m+O(1/m).
+$$
+For detail, Stirling's formula around the midpoint gives $\Pr[K=j]=(2/\sqrt m)\phi((2j-m)/\sqrt m)(1+O(1/m))$ uniformly for $|j-m/2|\le2\sqrt m$. The relative error follows by expanding the binary entropy to quadratic order, with the next term of order $(j/m-1/2)^4$ multiplied by $m$. Midpoint integration over these bins adds $O(1/m)$ total error because each bin has width $2/\sqrt m$ and $\phi$ has bounded second derivative. Symmetry anchors the integral at the midpoint, using half of the central bin if $m$ is even. Thus the CDF through $u$ is $\Phi((2u+1-m)/\sqrt m)+O(1/m)$, which gives the displayed expansion.
+
+The coefficient of $\phi(x)/\sqrt m$ exceeds $1/2$, while the cheap correlation bound is $o(1/\sqrt m)$. This yields a strict violation at this auxiliary endpoint. No bound of $2^u A$ on raw formula cost for this adaptive construction was obtained.
+
+### A sharper false bound in the original raw model
+
+One can approach the critical exponent more closely without giving the selector free access to a new formula tree for each flag pattern. There exists an absolute integer $D_0$ such that replacing the pitch's exponent by
+$$
+T=\lfloor m/2-c_*\sqrt m\rfloor+\lceil\log_2\log_2m\rceil+D_0
+$$
+makes (P) false for all sufficiently large $m$. This uses a primary approximation theorem and an ordering of the expensive queries. The equality argument above concerned a different model.
+
+**Inner cost.** Use the selector with $p=1/2-2^{-\lceil2\log_2m\rceil}$ and $n_0$ a power of two as large as necessary. Every three-quarter predictor has some hard fixing of parity correlation at least $(1/2-p)/(1-p)\ge1/(2m^2)$. Hatami, Hoza, Tal and Tell, *Fooling Constant-Depth Threshold Circuits*, [ECCC TR21-002 revision 1](https://eccc.weizmann.ac.il/report/2021/002/revision/1/download), Appendix A.1, Theorem A.2, p. 58 (June 19, 2021, checked in the cached text), give a pointwise $\delta$-approximating polynomial of degree $O(\sqrt{L\log(1/\delta)})$ for a size-$L$ De Morgan formula. Take $\delta=1/(8m^2)$ and convert the approximating polynomial $P$ for the restricted predictor to $1-2P$. The error in sign is at most $1/(4m^2)$, so the polynomial has nonzero correlation with parity and its degree is at least $n_0$ by orthogonality. Consequently
+$$
+A(g)\ge a_0 n_0^2/\log_2m
+$$
+for an absolute $a_0>0$. This order is tight for this selector as $n_0$ grows. Split parity evenly into $k$ blocks, where $k$ is the largest power of two at most $\log_2m$. On the hard branch output the AND of the block parities or its complement, choosing positive correlation. Its absolute parity correlation is $2^{1-k}\ge2/m$, enough to meet the three-quarter target together with exact easy answers. Its cost is $n_0^2/k+O_m(1)$.
+
+**Cheap placement of queries.** Set $v=\lfloor m/2-c_*\sqrt m\rfloor+D$ for an absolute integer $D$ to be chosen. Index the $v$ query slots backwards, with slot $j=1$ at the deepest internal level. Determine the assignments of rows to slots from the flags alone, in increasing order of $j$. At slot $j$ take the first as yet unassigned hard row in the first $\min(4j,m)$ positions, using a dummy zero if no such row exists. The decision tree executes the preassigned queries from slot $v$ down to 1. In the formula, each query at slot $j$ costs at most $4j n_0^2+O_m(1)$ by selecting the row in an OR over these positions. There are $2^{v-j}$ decision nodes at that level, each needing the query and its negation. As in the basic attack, terminal formulas use flags, easy bits and an independent coin, returning $f(b)$ if every hard row was assigned and the coin otherwise. Therefore the total cost is at most
+$$
+2^v n_0^2 \sum_{j\ge1}8j\,2^{-j}+O_m(1)=16\cdot2^v n_0^2+O_m(1).
+$$
+
+**Probability of losing a useful sample.** Coupling the flags to fair flags changes the probability of any event on flags by at most $1/m$. Analyze fair flags and write $K$ for the hard count. If $K\le v$ and assignment fails, there is a last skipped slot $j$ with $4j<m$. At this slot all $R_j$ hard rows in the first $4j$ positions have already been assigned and $R_j<j$. All subsequent slots succeed, so $v-j<K\le v$. Hoeffding gives $\Pr[R_j<j]\le e^{-j/2}$. For $j\le m/8$, condition on the first $4j$ flags. The other $m-4j$ fair flags give each possible total probability at most $\sqrt{2/m}$ by the middle mass bound above. The interval for $K$ contains $j$ integers. Thus
+$$
+\Pr[K\le v,\ \text{assignment fails}]
+\le \sqrt{2/m}\sum_{j\ge1}j e^{-j/2}+m e^{-m/16}
+< 8/\sqrt m
+$$
+eventually, using $e^{-1/2}<5/8$. By the same midpoint estimate as above,
+$$
+\Pr[K\le v]\ge 1/4+(2D-1)\phi(-2c_*)/\sqrt m+O_D(1/m).
+$$
+Choose $D$ so $(2D-1)\phi(-2c_*)>10$. The resulting assignment probability for the real flags exceeds $1/4+1/\sqrt m$ eventually. Since this event depends only on flags, the profile equals that probability times $s_f$. The random-sign comparison in the novelty discussion supplies an $f$ giving a strict violation for large $m$.
+
+Finally choose $D_0$ so $2^{D_0-D}a_0>16$ and then take $n_0$ sufficiently large for each $m$ to absorb $O_m(1)$. The formula fits $2^T A(g)$. The argument establishes existence of a constant from an asymptotic theorem, without claiming an explicit finite value. With only the elementary influence bound, the same $p$ and placement proof give a weaker shift of $4\log_2m+O(1)$ instead. Neither statement refutes the actual proposed exponent.
+
+## Reproduction and remaining exposure
+
+Run from the repository root
+
+    python3 drafts/communication-krw-conditional-profiles-r3/notes/attack-01.py
+
+The script tests the finite bounds for the restricted strategies only. It also enumerates the 16 two-bit terminal tables and all 131,070 flag vectors of lengths 1 through 16 and checks the last-skipped-slot argument for 11,494 combinations of a vector and a failing prefix with enough slots in principle. A bound exceeding $1/4$ is inconclusive. In particular it gives no counterexample in the interval $64\le m<577$. The largest unresolved structural gap is a formula using many raw occurrences per row, mixed across rows, with no cheap row annotation closed under all its decoders. For such a formula there is no demonstrated way to detach the true labels while bounding the total in (2), or to replace its effects by testing a short list. I would target this issue and finite small $m$ in a subsequent attack.
+
+Last script run completed 2027-01-01 02:42:44 UTC. Preliminary examination closed 2027-01-01 02:43:00 UTC.

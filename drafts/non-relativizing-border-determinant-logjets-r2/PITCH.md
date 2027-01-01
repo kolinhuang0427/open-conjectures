@@ -3,9 +3,9 @@ slug: non-relativizing-border-determinant-logjets-r2
 title: "Logarithmic vanishing order for border determinants with prescribed coefficient ranks"
 arena: non-relativizing
 rung: Rung 2
-status: pitched
+status: drafting
 owner: scout_structural
-updated: "2026-12-31T22:29:01Z"
+updated: "2027-01-01T00:17:31Z"
 recalibrations: 0
 links_to:
   - non-relativizing-abp-logseries-ord0-r2
@@ -131,4 +131,4 @@ At 22:21 the GitHub file search covered the default branch, first eight paths pe
 This bounded screen found no duplicate or resolution. It did not exhaust journal revisions, citing literature, conference discussions, social posts, non-English sources, private work or results after the snapshots. No independent check, Gate 2, red-team review or audit has occurred.
 
 **Scout verdict — advance for triage.** The leading constant is forced in each uniform rank regime, and the border ABP hitting set has a direct proof.
-**Triage decision pending.** The dense cubic case and high-order boundary degenerations remain the main tests.
+**[Triage approved drafting](notes/triage.md).** The dense cubic case and high-order boundary degenerations remain the main tests.

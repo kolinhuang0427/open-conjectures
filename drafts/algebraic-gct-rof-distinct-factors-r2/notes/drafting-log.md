@@ -23,3 +23,7 @@ Linked the [independent check](../CHECK.md) and [Gate 2 record](../../../watch/G
 The owner reran the header command at 23:09:09–23:09:22 UTC after adding the citations. It printed `PASS`. The final editorial change directs readers to the dated citation record. YAML and local links were checked. The manuscript SHA-256 is now `89d5464872236992df117e38b98a5984c2f7b38cbd0d8554d0411643519de9f5`. No mathematical changes or recalibration were made. Consult the independent records for the version each covers.
 
 [05](05-three-powered-products.md) now has a [separate review](three-powers-review.md), including a qualification on field-specific sharpness. Neither 05 nor 06 is used in the manuscript. Remaining work includes the unequal-degree and incomplete-support attacks above, review of [06](06-characteristic-probe.md), and confirmation of the completed manuscript against the dated check and watch records. The drafting time requirement and later gates remain open.
+
+## Three-row attacks
+
+Resumed 2027-01-01 00:12:15 UTC from the prior 15 min 10 s of active work. The manuscript hash starts with `89d54648`. Aim to reduce the arbitrary-support case to bounded degrees, test compatible extensions of the small-field identities, and identify where these reductions cease to apply. The separate review of 06 proceeds independently.

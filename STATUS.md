@@ -5,7 +5,7 @@
 
 Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases. Stages include queued work. Checkpoints and opening attacks do not certify time spent. See triage notes for outstanding work before a full adversarial review.
 
-**1** checking · **2** pitched · **25** promoted · **4** redteaming · **1** rejected · **7** settled-elsewhere
+**1** checking · **1** drafting · **1** pitched · **25** promoted · **4** redteaming · **1** rejected · **7** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 - redteaming · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator · [check](drafts/algorithmic-method-monomial-fourier-r2/CHECK.md) · [triage](drafts/algorithmic-method-monomial-fourier-r2/notes/triage.md) · [Gate 2](watch/GATE2-monomial-fourier.md) · [opening attack](drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.md)
 - redteaming · R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) · coordinator · [check](drafts/communication-krw-bipartition-cover-r2/CHECK.md) · [triage](drafts/communication-krw-bipartition-cover-r2/notes/triage.md) · [Gate 2](watch/GATE2-bipartition-cover.md)
 - pitched · R2 · [Fifth-root control of outgoing wires on a low-complexity face](drafts/magnification-meta-threshold-load-r2/PITCH.md) · scout_magnification · [triage](drafts/magnification-meta-threshold-load-r2/notes/triage.md)
-- pitched · R2 · [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) · scout_structural · [triage](drafts/non-relativizing-border-determinant-logjets-r2/notes/triage.md)
+- drafting · R2 · [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) · scout_structural · [triage](drafts/non-relativizing-border-determinant-logjets-r2/notes/triage.md)
 - redteaming · R2 · [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) · scout_proof · [check](drafts/proof-complexity-parity-argmax-r2/CHECK.md) · [triage](drafts/proof-complexity-parity-argmax-r2/notes/triage.md) · [Gate 2](watch/GATE2-parity-argmax.md) · [opening attack](drafts/proof-complexity-parity-argmax-r2/notes/attack-01.py)
 
 ## Awaiting a ruling
@@ -44,5 +44,5 @@ None recorded.
 
 ## Capacity
 
-The queue has 2 screened pitches awaiting drafting. The charter targets 20–50.
+The queue has 1 screened pitch awaiting drafting. The charter targets 20–50.
 The approved GPT run uses up to three workers in waves. Gemini quota readings are unavailable.

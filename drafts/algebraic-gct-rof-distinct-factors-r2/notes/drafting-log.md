@@ -74,3 +74,11 @@ The draft now includes the integer recurrence, large-fan-in proof, grouped delet
 At 02:41:13 UTC the elapsed interval from 02:28:49 was 12 min 24 s. After excluding 2 min 27 s, the credit is 9 min 57 s, cumulative 9 min 57 s. Independent verification and the remaining gates have no credit here.
 
 The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.
+
+### Revised draft, second checkpoint
+
+The [shared-deletion entropy argument](24-shared-deletions.md) allows factors occurring in several of the rows. Its integer checks include the singleton-anchor deficit. [Row removal](25-row-removal.md) now gives a logarithmic deletion guarantee without coprimality for products agreeing after designated deletions. It implies the exact conjectured bound in this disjoint-block family through six rows. The relaxed seven-row calculation exposes a limit of this proof, with no claimed larger example. These results remain outside the manuscript. This interval excludes 15 s for tool waits and overhead.
+
+At 02:51:31 UTC the elapsed interval from 02:41:13 was 10 min 18 s. After excluding 0 min 15 s, the credit is 10 min 03 s, cumulative 20 min 00 s. Independent verification and the remaining gates have no credit here.
+
+The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.

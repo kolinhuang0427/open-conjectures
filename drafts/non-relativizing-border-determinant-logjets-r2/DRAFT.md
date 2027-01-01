@@ -3,9 +3,9 @@ slug: non-relativizing-border-determinant-logjets-r2
 title: "Logarithmic vanishing order for border determinants with prescribed coefficient ranks"
 arena: non-relativizing
 rung: Rung 2
-status: checking
+status: redteaming
 owner: scout_structural
-updated: "2027-01-01T02:53:20Z"
+updated: "2027-01-01T02:54:57Z"
 recalibrations: 0
 links_to:
   - non-relativizing-abp-logseries-ord0-r2

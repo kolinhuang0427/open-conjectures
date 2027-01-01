@@ -5,7 +5,7 @@ arena: algebraic-gct
 rung: Rung 2
 status: drafting
 owner: scout_deborder
-updated: "2027-01-01T02:28:49Z"
+updated: "2027-01-01T02:40:55Z"
 recalibrations: 1
 links_to:
   - algebraic-gct-sum-prod-rof-hor-r2
@@ -34,6 +34,15 @@ identifiers:
   - "Seshadhri"
   - "Kayal"
   - "Muhammed Kurt"
+  - "Filip Majchrzak"
+  - "Qian Peng"
+  - "Peiwei Wu"
+  - "coordinate slices"
+  - "rank of linear factors"
+  - "depth-three identities"
+  - "10.1007/s00037-007-0226-9"
+  - "10.5281/zenodo.25538775"
+  - "10.5281/zenodo.25703538"
   - "0811.3161"
   - "10.5281/zenodo.24785564"
   - "TR10-011"
@@ -55,7 +64,7 @@ identifiers:
 
 # Logarithmic dependence on distinct factors in sums of products of read-once formulas
 
-> **Recalibration 1 in progress.** [Triage](notes/triage.md) authorized $J$ after the [first version](https://github.com/kolinhuang0427/open-conjectures/blob/f40d77b/drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) was [refuted](REDTEAM.md). Revised drafting started 2027-01-01T02:28:49Z. The old formulas below are being replaced. No new independent review yet.
+> **Recalibration 1 in progress.** [Triage](notes/triage.md) authorized $J$ after the [first version](https://github.com/kolinhuang0427/open-conjectures/blob/f40d77b/drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) was [refuted](REDTEAM.md). Revised drafting started 2027-01-01T02:28:49Z. The revised conjecture is unproved and awaits independent checks.
 
 How many coordinate hyperplanes can a nonzero sum of products vanish on? The proposed bound counts the distinct factors containing a variable, even when each is raised to an arbitrarily large power. A proof would give polynomial-size hitting sets for constant sums of arbitrary powers of read-once formulas over every field, with the output degree as a parameter.
 
@@ -83,32 +92,43 @@ $$
 $$
 The budget is per summand. The same factor may occur in several summands. Repeated summands are allowed. Empty products and sums are 1 and 0 respectively. Restrictions preserve the class, since factors that become identical can be merged by adding exponents. No degree bound is imposed here.
 
-For integers $b\ge2$ define
+The numerical bound uses two positive integers $a,b$ with $2\le b\le a$. Think of $a$ as a row budget and $b$ as a number of possible parameter values per column. For an integer $u\ge0$ define
 $$
- T(b,k)=\max\{u\in\mathbb Z_{\ge0}: b^u\le (bk)^{2(b-1)}\}
-       =\lfloor 2(b-1)\log_b(bk)\rfloor .
+ D_b(u)=u-\lceil u/b\rceil=\left\lfloor\frac{(b-1)u}{b}\right\rfloor,
+ \qquad h_b(a)=\max\{r\ge0:D_b^{\circ r}(a)\ge1\},
 $$
-This maximum exists since $b>1$ and $u=0$ is feasible. Put
+where $r$ is an integer and the zeroth iterate is the identity. Each positive step removes at least one row, so $1\le h_b(a)\le a-1$. In particular $h_b(b)=b-1$. For $r\ge0$ an integer put
 $$
- R(m,k)=\max_{\substack{d\ge0,\ b_1,\ldots,b_d\ge2\\
-                  b_1\cdots b_d\le m}}
-            \sum_{j=1}^d T(b_j,k)
+ T_r(b,k)=\max\{v\in\mathbb Z_{\ge0}: b^v\le(bk)^{2r}\}
+         =2r+\lfloor r\log_b k^2\rfloor,
+ \qquad T(b,k)=T_{b-1}(b,k).
 $$
-over integers. The empty tuple is feasible, $d\le\lfloor\log_2 m\rfloor$, and each $b_j\le m$. Thus $R(1,k)=0$ and for $m\ge2$ the first entry gives the exact recursion
+Use the following exact integer function for the conjecture.
 $$
- R(m,k)=\max_{2\le b\le m}\{T(b,k)+R(\lfloor m/b\rfloor,k)\}.
+ J(m,k)=
+ \max_{\substack{d\ge0,\ 2\le b_j\le a_j\ (1\le j\le d)\\
+                  a_1\cdots a_d\le m}}
+       \sum_{j=1}^d T_{h_{b_j}(a_j)}(b_j,k),
 $$
-The bound is nondecreasing in both arguments. Concatenating tuples shows $R(m_1m_2,k)\ge R(m_1,k)+R(m_2,k)$. It is the least bound nondecreasing in $m$ that majorizes $T$ for $m\ge2$, is nonnegative at $m=1$, and has this concatenation property. Indeed, apply these requirements to any feasible tuple. This construction accounts for independent products of examples on disjoint variables. The simpler formula $R=T$ holds whenever $m\ge32$, as shown below.
+where all choices are integers. The empty tuple gives zero. The maximum is finite since $d\le\lfloor\log_2 m\rfloor$ and all $a_j\le m$. Separating the first choice gives $J(1,k)=0$ and, for $m\ge2$,
+$$
+ J(m,k)=\max_{2\le b\le a\le m}
+        \{T_{h_b(a)}(b,k)+J(\lfloor m/a\rfloor,k)\}.
+$$
+
+The function is nondecreasing in $m,k$. Concatenating tuples gives $J(m_1m_2,k)\ge J(m_1,k)+J(m_2,k)$, as required by multiplying examples on disjoint variables. Choosing $b=a=m$ gives $J(m,k)\ge T(m,k)$ for $m\ge2$. Since $\sum_j h_{b_j}(a_j)\le\sum_j(a_j-1)\le\prod_j a_j-1$, we have
+$$
+ J(m,k)\le 2(m-1)(1+\log_2 k),\qquad J(m,1)=2(m-1).
+$$
+The calibrations below explain the elimination rule $D_b$, and prove $J(m,k)=T(m,k)$ for $m\ge18$.
 
 ## Conjecture
 
-**Refuted.** The original statement is retained below for reference.
-
 For every field $K$, all integers $n,m,k\ge1$, every nonzero $F\in\mathcal C_{m,k}(K,n)$, and every $I\subseteq[n]$,
 $$
- \boxed{\quad P_I\mid F\quad\Longrightarrow\quad |I|\le R(m,k).\quad}
+ \boxed{\quad P_I\mid F\quad\Longrightarrow\quad |I|\le J(m,k).\quad}
 $$
-Equivalently, every monomial of inclusion-minimal support in any such nonzero $F$ has support size at most $R(m,k)$. For one direction, restricting to that support leaves a nonzero polynomial divisible by the corresponding $P_I$. For the other, any dividing set lies inside the support of every monomial.
+Equivalently, every monomial of inclusion-minimal support in any such nonzero $F$ has support size at most $J(m,k)$. For one direction, restricting to that support leaves a nonzero polynomial divisible by the corresponding $P_I$. For the other, any dividing set lies inside the support of every monomial.
 
 ## Context & Conditional Implications
 
@@ -116,7 +136,7 @@ Equivalently, every monomial of inclusion-minimal support in any such nonzero $F
 
 A hitting set is a set of input points on which each nonzero polynomial in the class has some nonzero evaluation. **Conditional theorem.** Assume the conjecture. Let $f\in K[x_1,\ldots,x_n]$ be a sum of at most $m$ scalar multiples of products of arbitrary ROPs. For each nonzero product, assume each variable occurs in at most $k$ distinct nonconstant irreducible factors over $K$, counted up to scalars, regardless of multiplicity. Suppose $\deg f\le D$ for a supplied integer $D\ge1$, allowing also $f=0$. There is an explicit hitting set of size at most
 $$
- (nD+1)^{2h},\qquad h=1+\min\{n,R(m,k)\}.
+ (nD+1)^{2h},\qquad h=1+\min\{n,J(m,k)\}.
 $$
 The degree promise concerns the final polynomial. Individual product degrees may be larger than $D$. We count field operations and evaluations by a black box that accepts points over the chosen evaluation field. No access to factors or to intermediate gates is required.
 
@@ -148,26 +168,73 @@ is read-once, has nonzero essential linear coefficients and satisfies the pair i
 
 ### Cost and consequences
 
-Generate the list using at most $O(h n^2)$ field operations per point by direct evaluation, with at most $(nD+1)^{2h}$ oracle calls. Repetitions do no harm. Computing the capped integer $h$ needs polynomial time in $n$ and the bit lengths of $m,k$. If $2(m-1)\ge n$ take $h=n+1$. Otherwise $m\le n+1$ and the recursion uses integer powers of bit length $O(m\log(2mk))$ with direct division to obtain each $T$. Degree bound zero needs just one evaluation. For $n=1$ take $L_1=1$.
+Generate the list using at most $O(h n^2)$ field operations per point by direct evaluation, with at most $(nD+1)^{2h}$ oracle calls. Repetitions do no harm. Computing the capped integer $h$ needs polynomial time in $n$ and the bit lengths of $m,k$. If $2(m-1)\ge n$ take $h=n+1$. Otherwise $m\le n+1$ and one can tabulate all $h_b(a)$ with at most $m$ integer updates per pair $(a,b)$. The recursion over increasing row budgets uses integer powers of bit length $O(m\log(2mk))$ with direct division to obtain each $T_r$. Degree bound zero needs just one evaluation. For $n=1$ take $L_1=1$.
 
 * For fixed $m,k$ the list size is polynomial in $n,D$. This includes $\sum_{a=1}^m c_a f_a^{e_a}$ for arbitrary ROPs $f_a$ and arbitrary positive exponents. Each variable occurs in at most one distinct irreducible factor per row by multilinearity of the base. Applying the theorem to differences with $2m$ terms gives a set of evaluations distinguishing unequal members of the original class.
-* For fixed $m$, $R(m,k)=O_m(1+\log k)$. If each individual product has degree at most $D$, we may take $k=D$ and get $(nD+1)^{O_m(1+\log D)}$. This is quasipolynomial for $D$ polynomial in $n$. An output-degree promise alone does not justify taking $k=D$.
+* For fixed $m$, $J(m,k)=O_m(1+\log k)$. If each individual product has degree at most $D$, we may take $k=D$ and get $(nD+1)^{O_m(1+\log D)}$. This is quasipolynomial for $D$ polynomial in $n$. An output-degree promise alone does not justify taking $k=D$.
 * Over $\mathbb F_q$ an extension of least positive degree $\ell$ with $q^\ell\ge nD+1$ suffices. If $\ell>1$ then $q^\ell<q(nD+1)<(nD+1)^2$. With an explicit base field and efficient enumeration, one may even enumerate monic degree-$\ell$ polynomials and trial-divide by monic polynomials of degrees up to $\lfloor\ell/2\rfloor$ until finding an irreducible one. Existence follows in the splitting field of $X^{q^\ell}-X$. Its $q^\ell$ distinct roots form a field, and elements of smaller degree lie among roots of $X^{q^d}-X$ for $1\le d\le\ell/2$ by the tower law. Their total count is at most $\sum_{d=1}^{\lfloor\ell/2\rfloor}q^d<q^\ell$. This construction costs polynomially many operations in $n,D$ for $\ell>1$. The oracle must support extension inputs. Base-field function values alone cannot distinguish $x^q-x$ from zero.
 * Over $\mathbb Q$ consecutive integer grid elements $0,\ldots,nD$ give points of polynomial bit length. Each Lagrange term has a representation with numerator and denominator of $O(n\log(nD+1))$ bits and each coordinate sums at most $n+1$ such scaled terms. The theorem prices black-box evaluations as queries. It gives no bit bound on evaluating a circuit with huge intermediate constants, and its polynomial dependence on $D$ is in the numerical degree bound.
 
 **Route to lower bounds.** This removes the multiplicity dependence from a restricted identity-testing problem in [#23](../../conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md). The next target is general arithmetic circuit identity testing (ACIT) over the integers with a bit-cost bound on the entire computation. Kabanets–Impagliazzo [KI, §4.1, Theorem 4.1] show that ACIT over $\mathbb Z$ in nondeterministic subexponential time would imply either $\mathsf{NEXP}\not\subseteq\mathsf P/\mathrm{poly}$ or the absence of polynomial-size arithmetic circuits over $\mathbb Q$ with divisions for the permanent. General circuits have no established conversion preserving the parameters required here, and their degrees can be exponential. The field-operation bound here leaves that general ACIT hypothesis open. Even the stated disjunction would leave a further lower-bound transfer to reach $\mathsf P\ne\mathsf{NP}$.
 
+### An output-factor rank bound at a common point
+
+**Conditional corollary.** Assume the conjecture. Let $H$ be a nonzero sum of at most $m$ scalar multiples of products of powers of affine linear forms in $N\ge1$ variables over $K$. Absorb constants and suppose each row uses at most $k$ distinct nonconstant forms up to scaling. Fix $p\in K^N$ at which all input forms are nonzero. Consider all affine linear factors of $H$ that vanish at $p$. Their rank, meaning the dimension over $K$ of their linear span as polynomials, is at most
+$$
+ \left\lfloor\frac{J(m,k+1)}{2}\right\rfloor .
+$$
+If the formal row degrees are equal, replace $k+1$ by $k$. The same assertion works over any extension containing the factors and point, by taking that extension as the field throughout.
+
+Choose $r$ independent such factors and extend them to affine coordinates $y_1,\ldots,y_N$ vanishing at $p$. Each input form normalizes to $1+\sum_i a_i y_i$. Write $D$ for the largest row degree. Over $K(z)$ with $z$ transcendental introduce independent pairs $u_i,v_i$ and set
+$$
+ Z=1+\sum_i(zu_i+v_i),\qquad Y_i=u_iv_i,\qquad
+ \widetilde H=Z^D H(Y_1/Z,\ldots,Y_N/Z).
+$$
+Each row of degree $d$ acquires $Z^{D-d}$ and replaces each normalized form by $Z+\sum_i a_iY_i$. These are valid factors, including $Z$ itself. Within a pair $zu+v+a uv$ is read-once, since for $a\ne0$ it equals $((z+a v)(1+a u)-z)/a$. Its pair coefficient $a$ differs from $z$ and cross-pair coefficients vanish. Thus only padding can add a distinct factor. Since $Z$ has constant 1 and the monomials in the $Y_i$ are distinct, the lowest nonzero homogeneous part of $H$, evaluated at the $Y_i$, is the lowest homogeneous part of $\widetilde H$. In particular $\widetilde H\ne0$. As $y_1\cdots y_r\mid H$, the polynomial $\widetilde H$ has at least $2r$ dividing variables. The conjecture now gives the bounds. This is a formal use of $z$ even for finite $K$.
+
+For homogeneous input forms, the common point condition can also be tested for any chosen independent output forms by asking that their span contain no input form. Each input is then nonzero on their common kernel as a linear functional. A generic point of the kernel over a rational function extension avoids their finitely many zeros. The rank bound applies to that independent set. Without a common point the proof gives no bound on the rank of all output factors.
+
 ## Known Regimes & Calibrations
 
-The following arguments are independent of the conjecture. For $m=1$ the nonzero summand has nonzero constant, giving $R(1,k)=0$. For $n\le R(m,k)$ or $\deg F\le R(m,k)$ the inequality is automatic. The bounds below use the original formal polynomials, including over finite fields.
+The following arguments are independent of the conjecture. For $m=1$ the nonzero summand has nonzero constant, giving $J(1,k)=0$. For $n\le J(m,k)$ or $\deg F\le J(m,k)$ the inequality is automatic. The bounds below use the original formal polynomials, including over finite fields.
 
-### The formula for large fan-in
+### The formula at fan-in at least 18
 
-Let $m\ge2$, $x=\log_2 m$, $L=\log_2 k$, and $f(u)=(2^u-1)(1+L/u)$ for $u\ge1$. This function is convex, since $(2^u-1)/u=\int_0^{\ln 2} e^{tu}\,dt$. The line $u\max\{f(1),f(x)/x\}$ majorizes $f$ at both endpoints of $[1,x]$ and thus everywhere on that interval. For a feasible tuple, $\sum_j\log_2 b_j\le x$. Consequently
+We give an integer certificate for the small base of the following numerical argument. It does not depend on the polynomial conjecture.
+
+Associate a sorted list of widths to each feasible tuple in $J$ by including $h_{b_j}(a_j)$ copies of $b_j$. Starting at $m$, applying the $D_b$ for these widths in sorted order leaves a positive integer. Indeed this holds in any order. Maintain one separate count for each $a_j$ and update that count when using its copy. The overall count stays at least the product of the separate counts by monotonicity and $D_b(xy)\ge yD_b(x)$ for nonnegative integers $x,y$.
+
+For $m\ge18$ we claim that every nondecreasing list of widths in $[2,m]$ whose updates leave a positive count satisfies
 $$
- T(m,k)\le R(m,k)\le 2\max\{x f(1), f(x)\}.
+ \sum_{b\text{ in the list}}\frac{1}{\ln b}\le f(m),
+ \qquad f(x)=\frac{x-1}{\ln x}.
 $$
-For $x\ge5$, $2^x-1\ge x^2$ by the value and first derivative at 5 and positivity of the second derivative of the difference thereafter. This gives $f(x)\ge x f(1)$, hence $R(m,k)=T(m,k)$ by integrality. Also $R(m,1)=2(m-1)$ for every $m$, since $\sum_j(b_j-1)\le\prod_j b_j-1$.
+Each occurrence contributes to the sum. This suffices since the list length is at most $m-1$ and the score in $J$ is an integer bounded by twice the length plus $2\ln k$ times the displayed sum.
+
+For $18\le m\le35$ put $B=8192$ and $q_b=\max\{v\in\mathbb Z_{\ge0}: b^v\le2^B\}$. Then $B\ln2/\ln b$ lies between $q_b$ and $q_b+1$. For fixed $m$ let $M(x,b)$ be the maximum sum of the upper integers $q_c+1$ over sorted lists using $b\le c\le m$ that leave a positive count from $x\ge1$. The value is zero for $x=1$ or $b>m$. Otherwise skipping or taking the smallest width gives
+$$
+ M(x,b)=\max\{M(x,b+1),\,q_b+1+M(D_b(x),b)\}.
+$$
+For a nonempty list starting below $m$ the lower integer estimate for $B\ln 2\cdot f(m)$ suffices. In increasing order of $m$, the integers
+$$
+ (m-1)q_m-\max_{2\le b<m}\{q_b+1+M(D_b(m),b)\}
+$$
+are $68,157,133,209,184,214,194,280,235,260,281,313,269,305,299,311,316,365$. These can be reproduced by the recurrence with $x$ increasing and $b$ decreasing. Lists starting at $m$ contain at most $m-1$ copies of $m$, as needed for all $m$.
+
+For $m\ge36$ take a first entry $b<m$ and set $d=\lceil m/b\rceil$. The tail starts at $m-d\ge18$. Capping widths there at $m-d$ leaves the updates unchanged and can only increase the sum of reciprocal logarithms. By induction the tail contributes at most $f(m-d)$. Concavity of $f(x)=\int_0^1 x^t\,dt$ gives $f(m)-f(m-d)\ge d f'(m)$. We have $d\ln b\ge2\ln(m/2)$. For $b\ge m/2$ use $d\ge2$. For $2\le b\le m/2$ the lower bound $m(\ln b)/b$ takes its minimum at an endpoint, and $m\ln2/2\ge2\ln(m/2)$ by the value and derivative at and above 32. With $L=\ln m>3$,
+$$
+ 2\ln(m/2) f'(m)=\frac{2(L-\ln2)(L-1+1/m)}{L^2}
+ \ge\frac{2(L-3/4)(L-1)}{L^2}\ge1.
+$$
+Therefore $f(m)-f(m-d)\ge1/\ln b$, proving the claim. Thus $J(m,k)=T(m,k)$ for $m\ge18$.
+
+### Small factors in characteristic zero
+
+Let $w\ge1$ bound the number of variables in each valid factor. In characteristic zero [Maj, §1 Theorem 1 and §2 Corollary 5] give $|I|\le w(m-1)$. Indeed, each $Q^e$ is regular and nonzero at the origin and depends on at most $w$ variables. For at least two nonzero rows, the theorem preserves the nonvanishing of
+$$
+ c_1+\sum_{a=2}^{m'} c_aG_a/G_1
+$$
+on a coordinate slice through zero with at most $w$ times the transcendence degree of the ratios many free variables. That transcendence degree is at most $m'-1$. Since $G_1(0)=1$, the restricted $F$ is nonzero. Every dividing index must be free. A lone summand has nonzero constant. This proves the conjectured bound whenever $w(m-1)\le J(m,k)$, in particular for $w\le2$. There is no bound on $w$ from $k$ alone, since $1+\sum_i x_i$ is valid at $k=1$. The sharpness example of [Maj, §2] with $1\pm X$ and $1\pm Y$ for products of disjoint variable blocks lacks the required linear coefficients when the blocks have size greater than one.
 
 ### Ordinary one-read summands
 
@@ -210,6 +277,53 @@ If $r=2s$, start with presence of $i$ and make $s-1$ successive levels of splits
 
 In the remaining odd case all factors containing a given $i\in I$ have the same presence pattern on $I$. They cannot always omit some $j\in I$, since after deleting $j$ a matching partner on the other side would contain $i$, hence omit $j$ too, giving identical factors before deletion. Thus every factor meeting $I$ contains $I$. Any disjoint factor would still be disjoint after deletion and could match only an identical disjoint partner. There are no such factors. Now begin with the entire set and make $s$ levels of splits. No deletion gives 1 and every nonempty terminal cell is balanced, giving $k\ge2^s$ again. This proves the stated integer bound.
 
+### Deletions balanced by groups, with overlaps allowed
+
+Suppose for each $j\in I$ the weights sum to zero separately in each class of rows sharing the same deleted product $(G_a)_{-j}$. The classes can vary with $j$. This condition implies $P_I\mid F$. For a nonzero $F$ under this additional condition,
+$$
+ |I|\le\lfloor\log_2 m\rfloor(2+2\lfloor\log_2 k\rfloor)\le J(m,k).
+$$
+The second inequality uses separate choices $a=b=2$ in the maximum.
+
+Combine identical rows, discarding those with zero net weight. While at least two rows remain, pick two distinct products. Their nonzero difference has a monomial of inclusion-minimal support $S$. Restricting the difference to $S$ and using the two-product theorem gives $|S|\le2+2\lfloor\log_2 k\rfloor$. Partition all remaining rows by restriction to $S$ and retain a smallest nonempty class, containing at most half the rows. For any $j\in I$ outside $S$, equality after deleting $j$ implies equality on $S$. Thus each deletion class is retained in full or discarded in full, preserving the condition for every still-designated index after dropping $S$. This does not require the retained sum to stay nonzero. After at most $\lfloor\log_2 m\rfloor$ steps a single row remains, so no index can still be designated. This proves the bound.
+
+### Affine families on disjoint variable blocks
+
+Here is an unconditional case supporting the rule $T_{h_b(a)}(b,k)$. It allows different parameter choices across the columns, as in the counterexample below.
+
+First suppose $b\ge2$ distinct normalized products of the allowed kind lie on an affine line $A+tB$ with distinct parameters $t$. Suppose $0\ne B$ has $r$ dividing variables. Then
+$$
+ r\le 2\log_b(bk).
+$$
+It suffices to consider $r\ge3$. Cancel the common gcd, normalized to have constant 1. Any factor common to two members, with the minimum of its two multiplicities, divides both $A$ and $B$ to that multiplicity by subtraction. Hence the resulting products are pairwise coprime. Upon deletion of any designated variable the products still coincide, since the cancelled divisor has nonzero constant. In particular at least one valid factor remains.
+
+Use entropy in bits. Choose uniformly one of the $N$ distinct remaining factors. Let $X$ be its vector of linear and pair coefficients, which determines the factor as above, and $X_{-j}$ the vector with entries involving $j$ dropped. Write $L_j$ for the linear coefficient at $j$, $p_j=\Pr[L_j=0]$, and $t_j$ for the probability of a factor supported on $j$ alone. Each fibre of $X_{-j}$ corresponding to a nonconstant restriction has size $v\ge b$ by unique factorization and pairwise coprimality before deletion. At most one element of such a fibre omits $j$. The remaining possible fibre, over 1, consists of the singleton factors at $j$. Therefore $p_j\le1/b$ and
+$$
+ H(X\mid X_{-j})\ge(1-t_j)\log_2 b,\qquad
+ H(L_j\mid X_{-j})\ge p_j(\log_2 b+1).
+$$
+For the second bound, if the fibre contains an element omitting $j$, the indicator of $L_j=0$ has entropy at least $(\log_2 b+1)/v$. Indeed multiplying its entropy by $v$ gives $\log_2 v+(v-1)\log_2(1+1/(v-1))\ge\log_2 b+1$ by the binomial theorem.
+
+Order the linear entries first and then the pairs. In the chain rule for $H(X\mid X_{-j})$, retained entries contribute zero, and a dropped entry contributes at most its chain-rule term in $H(X)$. Each pair is dropped at most twice, each linear entry at most once. The extra $H(L_j\mid X_{-j})$ is at most the chain-rule term of $L_j$ since every preceding linear entry survives. Summing over the $r$ designated variables therefore costs at most $2H(X)=2\log_2 N$. Since $(r-1)\sum t_j\le\sum p_j$ by counting omitted variables, with $p=\min p_j$ we obtain
+$$
+ 2\log_2 N\ge r\log_2 b+
+ \left(1+\frac{r-2}{r-1}\log_2 b\right)\sum_j p_j
+ \ge r\log_2 b+4p.
+$$
+At a minimizing variable $N(1-p)\le bk$. The chord bound $\log_2(1-p)\ge-2p$ for $0\le p\le1/2$ now gives $r\log_2 b\le 2\log_2(bk)$.
+
+Next take $d$ disjoint blocks of variables. In block $j$ choose $b$ such products $A_j+tB_j$ and $r_j\ge1$ dividing variables of $B_j\ne0$. The products need only obey the same budget $k$, with parameters allowed to differ across blocks. Suppose
+$$
+ F=\sum_{i=1}^a w_i\prod_{j=1}^d(A_j+t_{ij}B_j)
+$$
+is nonzero and divisible by all the designated variables. Use $2\le b\le a$. The moments $\sum_i w_i\prod_{j\in S}t_{ij}$ vanish for every proper subset $S$ of blocks and are nonzero for the full set. Indeed $A_j(0)=1$ and $B_j(0)=0$, so the two polynomials in each block are independent. Their tensor products are independent because the blocks are disjoint. Deleting a designated variable kills $B_j$ and leaves $A_j$ nonzero, forcing all moments omitting $j$ to vanish.
+
+With $u$ nonzero weights, choose a most frequent active value $t$ of column $j$. Drop that column and replace each $w_i$ by $w_i(t_{ij}-t)$. The new proper moments vanish and the top one is unchanged, by taking the difference of the two corresponding old moments. At most $D_b(u)$ weights survive. Iterating shows $d\le h_b(a)$, since the last moment must still be nonzero. Consequently
+$$
+ \sum_j r_j\le \lfloor2d\log_b(bk)\rfloor\le T_{h_b(a)}(b,k).
+$$
+The full sum is a nonzero scalar multiple of $\prod_j B_j$, so the argument can take all dividing variables in each block. This justifies a single choice in $J$ for this construction. Independent products of such examples motivate concatenation. A general additive identity after a deletion need not come from independent columns.
+
 ### Equality examples and nearby failures
 
 **One read.** For $m\ge2$ in a field of size at least $m$, interpolate the leading coefficient in $t$ of
@@ -236,11 +350,39 @@ $$
  -\sum_{t\in\mathbb F_q}\prod_{b=1}^{q-1}H_t^{(b)}
    =\prod_{b=1}^{q-1} B^{(b)}.
 $$
-It extracts the coefficient of $t^{q-1}$ by the zero-th moment and the power sums in the cyclic multiplicative group. Thus $m=q$, $k=q^{s-1}$ and $2s(q-1)=T(q,k)$ variables divide a nonzero output. This attains $R$ for every $q\ge32$ and also $q=2,3$, which admit no nontrivial splitting. In particular $q=2$ and $s=1+\lfloor\log_2 k\rfloor$ attain the sharp two-product bound for every budget $k$.
+It extracts the coefficient of $t^{q-1}$ by the zero-th moment and the power sums in the cyclic multiplicative group. Thus $m=q$, $k=q^{s-1}$ and $2s(q-1)=T(q,k)$ variables divide a nonzero output. This attains $J$ for every $q\ge18$ by the formula above and also for $q=2,3$ directly from the recurrence. In particular $q=2$ and $s=1+\lfloor\log_2 k\rfloor$ attain the sharp two-product bound for every budget $k$.
 
-The binary case uses the identity attributed to Kayal and Saxena in [SS, §2, p. 4]. In that display take $r=s+1$ and substitute $Y_1,\ldots,Y_s,Z$ for the variables in order. The three products become $B,H_0,H_1$, respectively. The substitution makes the last two products units at the origin and gives the first product the coordinate divisors used here. The examples serve to calibrate the proposed bound. No priority claim is made for them.
+For the prime-field ingredients see Kayal–Saxena [KS07, §2.1, Lemmas 2.3–2.4]. With their $m=s$, $x_j=Y_j$ and $y=Z$, the binary identity is $H_0+B+H_1=0$, also attributed to them in [SS, §2, p. 4]. In odd prime characteristic their display gives $\sum_t H_t=0$. The calculation here uses $q-1$ disjoint copies to obtain the nonzero top coefficient. For the additive subspace-polynomial recurrence in prime characteristic see also [PW, §9, p. 19]. No priority for these ingredients or examples is claimed.
 
-**Two false simplifications.** With $q=3,s=2$ this gives eight dividing variables at $(m,k)=(3,3)$, exceeding $2(m-1)+2\lfloor\log_2m\rfloor\lfloor\log_2 k\rfloor=6$. Also two disjoint $(2,8)$ examples with eight variables each multiply to a $(4,8)$ example with sixteen dividing variables. This exceeds $T(4,8)=15$ and attains $R(4,8)=16$. These examples use no repeated factors within a row. They do not force optimality at every intermediate parameter.
+For another sharp two-product example, work over $K(z)$ in any characteristic. Use $a\in\{0,1\}^s$ and group the $Q_a$ by the parity of the number of ones. The two products are unequal by unique factorization but agree after deleting either variable of any pair, by flipping that bit. This uses the even and odd lists of [SS, §3.3, Remark 17, p. 12] with the coordinate matchings alone. The proof works at every positive bit length.
+
+There is also equality in the conditional estimate $\lfloor J(m,k)/2\rfloor$ for the rank of affine output factors through a point where all affine input factors are nonzero, for equal row degrees with $m=2$ and $k=2^{s-1}$. Replace $Z$ in these parity products by $1+w$ and the $Y_j$ by independent variables $y_j$. Every affine input is nonconstant and nonzero at the origin. Both products have degree $k$, their difference is nonzero by unique factorization, and each $y_j$ divides the difference by the same bit flip. These $s$ forms are independent and $J(2,k)=2s$.
+
+**Five terms and the failed threshold.** The earlier version used the same maximum as $J$ but required $a_j=b_j$ throughout. Write $R_{\rm old}$ for that bound. This restriction allowed diagonal interpolation and products of independent examples. It missed a mixed choice of slopes within a five-term sum.
+
+Use three disjoint copies of the construction for $q=3$. In $\mathbb F_3(z)$ form
+$$
+ \sum_{\epsilon,\delta\in\{1,-1\}}
+ H^{(1)}_\epsilon H^{(2)}_\delta H^{(3)}_{\epsilon\delta}
+ -H^{(1)}_0H^{(2)}_0H^{(3)}_0
+ =B^{(1)}B^{(2)}B^{(3)} .
+$$
+For the four positive rows the product on any nonempty proper subset of the three slopes is $\epsilon$, $\delta$ or $\epsilon\delta$, each summing to zero. The empty and full products each sum to $4=1$ in this field, and the subtracted row cancels exactly the empty product. The right side is nonzero with $6s$ dividing variables. Every original exponent is one and the budget is $k=3^{s-1}$. After one designated deletion the five rows on the two other blocks have distinct slope pairs. Thus their cancellation does not satisfy the separate group condition above.
+
+At $m=5$ the only two-entry possibility in the old maximum is $(2,2)$. For the new maximum $h_2(5)=2$, $h_3(5)=3$ via $5\mapsto3\mapsto2\mapsto1$, and $h_4(5)=3$, $h_5(5)=4$. For each fixed $b$, $h_b(a)$ is nondecreasing in $a$ by monotonicity of $D_b$, and the two-entry option is bounded by $T_2(2,k)$ using $2\lfloor x\rfloor\le\lfloor2x\rfloor$. Also $T_3(4,k)\le T_3(3,k)$ by monotonicity in the base of the logarithm. Hence
+$$
+ J(5,k)=\max\{T_2(2,k),T_3(3,k),T_4(5,k)\}.
+$$
+The comparisons use only integer powers.
+
+| $s$ | $k$ | $T(2,k),T(3,k),T(4,k),T(5,k)$ | $R_{\rm old}(5,k)$ | $T_2(2,k),T_3(3,k),T_4(5,k)$ | $J(5,k)=6s$ |
+| ---: | ---: | --- | ---: | --- | ---: |
+| 5 | 81 | 14, 20, 25, 29 | 29 | 29, 30, 29 | 30 |
+| 6 | 243 | 17, 24, 29, 35 | 35 | 35, 36, 35 | 36 |
+
+Thus the earlier threshold is false at both budgets. These examples attain the revised threshold. They do not establish its optimality for other budgets.
+
+**Two false simplifications.** The $q-1$ copy example at $q=3,s=2$ gives eight dividing variables at $(m,k)=(3,3)$, exceeding $2(m-1)+2\lfloor\log_2m\rfloor\lfloor\log_2 k\rfloor=6$. Also two disjoint $(2,8)$ examples with eight variables each multiply to a $(4,8)$ example with sixteen dividing variables. This exceeds $T(4,8)=15$ and attains $J(4,8)=16$. These examples use no repeated factors within a row. They do not force optimality at every intermediate parameter.
 
 If one keeps irreducibility and constant 1 alone, $Q=1+x_1(1+\prod_{i=2}^n x_i)$ and $Q'=1+x_1$ are irreducible ROPs for $n\ge3$, since each is linear in $x_1$ with constant coefficient 1. Yet $Q-Q'=P_{[n]}$ with two terms and one factor per variable per row. The missing linear coefficients of $Q$ at $i>1$ violate the hypotheses.
 
@@ -254,6 +396,8 @@ If one keeps irreducibility and constant 1 alone, $Q=1+x_1(1+\prod_{i=2}^n x_i)$
 ## Closest Published Relatives
 
 * **[Internal #23](../../conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md).** Its read budget counts multiplicity. For $m\ge2$ it proposes at most $3m+2k-3$ dividing variables. The proposal here gives logarithmic growth in the distinct-factor bound for each fixed $m$, even for unbounded powers. The two numerical inequalities are incomparable on the common class. At $(m,k)=(3,3)$ they give 12 and 8 respectively. At $(1024,128)$ they give 3,325 and 3,478, since $\log_{1024}128=7/10$. The Rung 2 link is the generalization of the PIT consequence. These comparisons give no complete implication to #23.
+* **[Maj, §§1–2] and [PW, §1 Theorem 1, §§5–6].** The former gives the small-factor case above. The latter uses a moving affine section for products of bounded-degree factors over arbitrary fields. Its theorem states a query count using a formal product-degree bound, but the survival map in §§5–6 is independent of that bound. An output degree bound can be used at the final grid step since only the degree after substituting the map into the output matters there. The section need not keep coordinate directions or pass through zero, and the maximum factor degree is a separate parameter. Even $2\prod_i(1+x_i)-1$ over $\mathbb Q$ is one valid degree-$n$ factor at $k=1$.
+* **[KS07, §2.1] and [SS, §1.1 Theorem 5].** The first source supplies prime-field product identities for the examples above. The second bounds the rank of linear output factors of simple minimal nonzero depth-three circuits as a function of fan-in and degree. The conditional rank corollary counts output factors through a common point where all input forms are nonzero. It allows arbitrary multiplicities, does not require simplicity or minimality, and its bound is independent of the formal degree at fixed distinct count. No comparison for unrestricted rank is claimed.
 * **[BGV, §§1.2, 5.2 and 6].** Theorems 1 and 2 hit two arbitrary products and three powers of ROPs. Theorem 5.6 gives a hardness transfer for three powers. Conjecture 6.1 asks for some monotone function of the number of powered, 0-justified ROPs. Here the factorwise normalization need not hold for every 0-justified ROP. Conversely the proposal treats many overlapping bases per row, with an explicit dependence on their distinct count. The two statements therefore address different parameter ranges. For the first question in their §6 the conditional bound here is quasipolynomial at fixed top fan-in and polynomial product degrees, and polynomial at fixed distinct-factor budget.
 * **[SV, §7.1] and [MV, §5, Corollary 5.2].** These concern sums of ordinary or preprocessed ROPs. Replacing individual inputs by univariates does not model arbitrary powers of interacting factors. **[KS, §§1, 2.2, 7].** Theorems 1.1–1.2 address read-four formulas in characteristic zero or at least five. For nonzero sums, Lemma 7.13 gives the two-product comparison of at most $2k$ dividing variables when charging repeated factors.
 * **[Kurt, §2, Lemma 1 and §3].** This preprint states a bound over any field on the number of dividing variables of a nonzero read-$t$ formula when every proper rooted subformula has nonzero constant. Its bound uses a height-$t$ exponential tower, and $t$ counts leaves per variable across the whole formula. For example, $(1+x)^e-1$ has $(m,k)=(2,1)$ here for every positive $e$, whereas any formula in that model needs at least $e$ reads by its degree in $x$. Thus the stated estimate gives no uniform bound in the multiplicity. The arguments here do not depend on that result.
@@ -261,13 +405,16 @@ If one keeps irreducibility and constant 1 alone, $Q=1+x_1(1+\prod_{i=2}^n x_i)$
 
 ## Direct Falsification Criterion
 
-Exhibit one field, integers $n,m,k\ge1$, an explicit representation satisfying the factor tests and budgets, and a set $I\subseteq[n]$ with $|I|>R(m,k)$. Certify a nonzero coefficient of the full sum and show by formal polynomial identities that $F_{-i}=0$ for every $i\in I$. The integer recursion decides the strict threshold exactly. A witness may always be restricted to an inclusion-minimal support, so it suffices to find a nonzero $F$ with $n>R(m,k)$ divisible by $P_{[n]}$. Checking vanishing only as a function on a small field is insufficient.
+Exhibit one field, integers $n,m,k\ge1$, an explicit representation satisfying the factor tests and budgets, and a set $I\subseteq[n]$ with $|I|>J(m,k)$. Certify a nonzero coefficient of the full sum and show by formal polynomial identities that $F_{-i}=0$ for every $i\in I$. The integer recursion decides the strict threshold exactly. A witness may always be restricted to an inclusion-minimal support, so it suffices to find a nonzero $F$ with $n>J(m,k)$ divisible by $P_{[n]}$. Checking vanishing only as a function on a small field is insufficient.
 
 ## References
 
 Numbering refers to the indicated report, preprint or journal edition.
 
-* **[SS]** Nitin Saxena and C. Seshadhri, [An Almost Optimal Rank Bound for Depth-3 Identities](https://arxiv.org/abs/0811.3161v1), arXiv:0811.3161v1, 19 November 2008, §2, first display on p. 4 and attribution to [KS07] there.
+* **[KS07]** Neeraj Kayal and Nitin Saxena, [Polynomial Identity Testing for Depth 3 Circuits](https://doi.org/10.1007/s00037-007-0226-9), *computational complexity* 16 (2007), 115–138, §2.1, Lemmas 2.3–2.4, pp. 119–121.
+* **[Maj]** Filip Majchrzak, [Sharp Coordinate Slices for Products of Few-Variable Factors](https://doi.org/10.5281/zenodo.25538775), Zenodo preprint v1.0, 22 December 2026, §1 Theorem 1 p. 1 and §2 Corollary 5 p. 3.
+* **[PW]** Qian Peng and Peiwei Wu, [Specializing products of bounded-degree polynomials over arbitrary fields](https://doi.org/10.5281/zenodo.25703538), Zenodo preprint v2.0.1, 28 December 2026, §1 Theorem 1 pp. 1–2, §§5–6 pp. 10–12 and §9 p. 19.
+* **[SS]** Nitin Saxena and C. Seshadhri, [An Almost Optimal Rank Bound for Depth-3 Identities](https://arxiv.org/abs/0811.3161v1), arXiv:0811.3161v1, 19 November 2008, §1.1 Theorem 5 p. 3, §2 first display on p. 4 and attribution to [KS07] there, §3.3 Remark 17 p. 12.
 * **[Kurt]** Muhammed Kurt, [Deterministic White-Box Identity Testing for Read-5 Arithmetic Formulas over the Rationals](https://doi.org/10.5281/zenodo.24785564), Zenodo preprint v1, 3 December 2026, §2, Lemma 1 and §3, pp. 1–4.
 * **[SV]** Amir Shpilka and Ilya Volkovich, [Read-Once Polynomial Identity Testing](https://eccc.weizmann.ac.il/report/2010/011/download), ECCC TR10-011, Definition 2.2, §§5.3 and 7.1, Lemmas 5.10–5.13 and Theorems 7.1–7.2.
 * **[MV]** Daniel Minahan and Ilya Volkovich, [Complete Derandomization of Identity Testing and Reconstruction of Read-Once Formulas](https://eccc.weizmann.ac.il/report/2016/171/download), ECCC TR16-171, §4 Theorem 4.2 and §5 Corollary 5.2.
@@ -277,16 +424,12 @@ Numbering refers to the indicated report, preprint or journal edition.
 * **[G]** Zeyu Guo, [Deterministic Depth-4 Polynomial Identity Testing I: Logarithmic Differentials and Residues](https://eccc.weizmann.ac.il/report/2026/377/download), ECCC TR26-377, 16 December 2026, §1, Theorem 1.2.
 * **[KI]** Valentine Kabanets and Russell Impagliazzo, [Derandomizing Polynomial Identity Tests Means Proving Circuit Lower Bounds](https://www.cs.sfu.ca/~kabanets/papers/poly_derand.pdf), *Computational Complexity* 13 (2004), pp. 1–46, §2.4 Definition 2.19 and §4.1 Theorem 4.1, pp. 15 and 22.
 
-This statement has been refuted internally and has not received external peer review.
+This revised conjecture remains unproved and has not received external peer review.
 
 ## Research record
 
-The [Gate 1 receipt](PITCH.md#gate-1-receipt) records the UTC search on 2026-12-31 from 22:13:56 to 22:30:30, all literal queries, identifiers, internal folders, prior comparisons and coverage gaps. It screened 107 local files, 25,413 watch records, selected ECCC and arXiv PDFs, Crossref and GitHub, with rate limits on several arXiv and all OpenAlex searches. I found no duplication or settlement within that search. The formal statement and integer bound are unchanged from that pitch. The [boundary review](notes/boundary-review.md) addresses the two-product and unpowered single-read arguments only.
+**First version, refuted.** The [original pitch](PITCH.md#gate-1-receipt), [boundary arguments](notes/boundary-review.md), [independent check](CHECK.md), [Gate 2 search](../../watch/GATE2-rof-distinct.md), [revision screen](../../watch/GATE2-rof-revision.md) and [supplementary source review](notes/revision-sources.md) document earlier work. The [pre-attack manuscript at f40d77b](https://github.com/kolinhuang0427/open-conjectures/blob/f40d77b/drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) has SHA-256 beginning `ccc46766`. The [adversarial review](REDTEAM.md) and [witness check](notes/redteam-parity.py) disprove its bound. The earlier finite tests covered selected constructions and missed the five-row extraction in the calibrations. The refuted statement earned no adversarial survival or audit.
 
-The [independent computational and citation check](CHECK.md) passed on the 22:52:10 UTC manuscript of 2026-12-31. The [Gate 2 watch record](../../watch/GATE2-rof-distinct.md) for the same version reports no duplicate or settlement in its bounded search begun at 23:00 UTC. Both records identify the reviewed file by SHA-256 beginning `2dd9065f`. The watch identified the binary antecedent and Kurt's comparison, now cited above. These editorial additions leave the conjecture, proofs and numerical thresholds unchanged.
+**Recalibration 1.** [Triage](notes/triage.md) authorized the revised function $J$. The [supplementary Gate 1 search](notes/21-gate1-supplement.md) records the 2027-01-01 screen at 02:25:14–02:27:07 UTC, including literal queries, internal comparisons, watch sources, Crossref and Semantic Scholar, and the limits of the search. I found no duplication or settlement within that screen. The [drafting ledger](notes/drafting-log.md) records the new drafting interval separately. The [owner’s integer checks](notes/22-owner-checks.md) and [output-rank calculations](notes/23-output-rank.md) are supplementary. The old verification and search receipts do not clear the new statement. Independent checking of the revised bound and citations, a new Gate 2, a full adversarial review, an independent audit, Gate 3 and the coordinator's final check are pending.
 
-**Earlier handoff to adversarial review.** The [independent check addendum](CHECK.md#addendum-on-the-two-new-source-comparisons) and [Gate 2 revision screen](../../watch/GATE2-rof-revision.md) cover the 2026-12-31 23:09:45 UTC revision, SHA-256 beginning `89d54648`. The latter records a further special case and priority comparisons for the examples. These comparisons are outside the proof. They require separate citation checks before use in a public account. This handoff changes only the status, label, timestamp and research record. The [drafting ledger](notes/drafting-log.md) records 60 credited minutes through 2027-01-01 00:59:30 UTC. The earlier handoff preceded adversarial review.
-
-**Refutation and return to triage at 2027-01-01T02:13:22Z.** The [adversarial review](REDTEAM.md) of the handoff beginning `ccc46766` exhibits five-term sums with 30 dividing variables at $k=81$ and 36 at $k=243$. The stated limits are 29 and 35, respectively. I reran the [exact witness check](notes/redteam-parity.py) on 2027-01-01 at 02:13:09 UTC and reproduced both violations. The earlier finite checks and novelty searches did not rule out these constructions. The implication argument remains conditional on a false premise. Neither example excludes logarithmic growth in $k$ at fixed $m$. Triage is assessing possible repairs. The numerical statement and recalibration count remain unchanged pending authorization. No adversarial survival or audit is claimed.
-
-**Stop conditions.** Return any exact counterexample to triage. Stop the proposed route if a construction excludes logarithmic growth for fixed fan-in, a prior result preempts the statement, or the formal shift fails with arbitrary powers. Any numerical revision requires authorization and renewed checks. A correction to #23's calibration alone does not settle either statement.
+**Stop conditions.** Return any exact counterexample to triage. Stop this route if logarithmic growth at fixed top fan-in fails, a known result preempts the claim, or the formal shift fails with arbitrary powers. A further numerical change requires authorization and renewed checks. A correction to #23's calibration alone does not settle either statement.

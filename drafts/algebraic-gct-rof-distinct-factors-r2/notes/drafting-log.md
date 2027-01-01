@@ -66,3 +66,11 @@ The stress-test cutoff was 02:28:35 UTC. The interval from 02:13:02 spans 15 min
 ## First recalibration
 
 [Triage](triage.md) approved use of the first recalibration. The revised drafting clock starts at 2027-01-01T02:28:49Z with zero transferred minutes. The header now records `drafting`, one recalibration and no checked label. The target is $J$ from 17. The [supplementary search](21-gate1-supplement.md) preceded the restart. The revised manuscript needs fresh independent verification, Gate 2 and all later gates.
+
+### Revised draft, first checkpoint
+
+The draft now includes the integer recurrence, large-fan-in proof, grouped deletions, disjoint affine blocks, failed five-row threshold, renewed source comparisons, the conditional rank result with unequal-degree padding and the parity examples. See [22](22-owner-checks.md) for numerical comparisons and [23](23-output-rank.md) for direct rank estimates and substitution tests. Headers, relative links and reviewer extraction were checked at 02:40:55 UTC. This checkpoint excludes the entire 02:34:43–02:36:55 context interruption plus 15 s for tool waits and overhead.
+
+At 02:41:13 UTC the elapsed interval from 02:28:49 was 12 min 24 s. After excluding 2 min 27 s, the credit is 9 min 57 s, cumulative 9 min 57 s. Independent verification and the remaining gates have no credit here.
+
+The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.

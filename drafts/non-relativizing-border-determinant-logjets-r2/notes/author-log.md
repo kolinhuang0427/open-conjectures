@@ -1,6 +1,6 @@
 # Drafting time and checkpoints
 
-Only active drafting counts. The earlier 15-minute scouting pass and subsequent interruption are excluded. The draft is in progress. See [triage](triage.md).
+Only active drafting counts. The earlier 15-minute scouting pass and subsequent interruption are excluded. The author phase ends at the final ledger entry. See [triage](triage.md).
 
 ## 2027-01-01 UTC
 
@@ -20,3 +20,7 @@ Only active drafting counts. The earlier 15-minute scouting pass and subsequent 
 - 02:10:26 began the second segment on the exact cubic incidence problem after revisiting the charter. The entire gap from 00:56:33 is excluded. The earlier credit is 36m56s.
 - 02:18:35 checkpoint. [Two rank-one cubic directions](exact-cubic.md) gives capped-closure constraints and a provisional upper bound $B+2$ across 80 profiles. The mixed coefficient $L=0$ cannot occur at a violation through $B$. The first 20 profiles also passed the stronger $B+1$ test using the local multiplicity of a spurious point. The full $B+1$ computation continues. The independent roles have no credit for these author calculations.
 - 02:26:39 checkpoint. The broader [mixed cubic calculation](exact-cubic.md) ran to completion during drafting and gave provisional $B+1$ bounds in all 80 profiles. The main text uses only the simpler $L=0$ test at $B$. The general circuit extension uses homogeneous parts and balanced path cuts. [Author examples](balancing.py) test repeated squaring, odd degree bounds, cancellations, zero leaves and unshared formula sizes in 126 integer cases. Read the primary theorem statements and watched sources again. The draft sections are staged for mathematical and transcription checks.
+- 02:29:03–02:30:30 excluded for interrupted context. The 02:10:26–02:29:03 segment accounts for 18m37s before the overhead deduction below.
+- 02:30:30 resumed proof review. Added the general [local derivative estimate](derivative-flag.md), tested the local orders and infinity degree by [exact Wronskians](local_rank.py), and checked the explicit mixed quadratic pencil. The selected [author examples](draft_examples.py) ran successfully again including the matrix-support tests, the 616 additional [paired quadratic profiles](quadratic.md), the cubic rank checks and the exact cofactor identity. The packet sections and internal links were checked.
+- 02:37:49 finished the author phase. The interval since 02:30:30 adds 7m19s. I exclude a further conservative 2m30s across the resumed work for short foreground tool calls, communication, administrative tasks and accounting. Background computations overlapped proof work and add no separate credit. The resumed work contributes 18m37s + 7m19s − 2m30s = **23m26s**. Together with 36m56s from the first segment that gives **60m22s credited drafting**. Scouting, interruptions and all time after this entry are excluded.
+- [DRAFT.md](../DRAFT.md) is submitted for independent checking and Gate 2. The full target is unproved. The dense five-pole cubic and mixed-parity boundary risks remain open. There is no independent gate credit for the author computations.

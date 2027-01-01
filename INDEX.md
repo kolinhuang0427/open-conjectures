@@ -43,7 +43,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | — | [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) | communication-krw | 2 | redteaming |
 | — | [Conditional expectations of formulas given balanced block labels](drafts/communication-krw-conditional-profiles-r3/PITCH.md) | communication-krw | 3 | pitched |
 | — | [Fifth-root control of outgoing wires on a low-complexity face](drafts/magnification-meta-threshold-load-r2/PITCH.md) | magnification-meta | 2 | pitched |
-| — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) | non-relativizing | 2 | drafting |
+| — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/DRAFT.md) | non-relativizing | 2 | checking |
 | — | [Degree of real sum-of-squares refutations of tensor rank equations](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) | proof-complexity | 2 | proved-trivial |
 | — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | redteaming |
 | — | [Quadratic moment tests on a full-rank tensor section](drafts/proof-complexity-segre-moments-r2/PITCH.md) | proof-complexity | 2 | refuted |

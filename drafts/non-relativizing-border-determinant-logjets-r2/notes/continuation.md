@@ -1,4 +1,6 @@
-# Next drafting segment
+# Continuation plan at the end of the first segment
+
+This is a historical checkpoint as of 00:56:33 UTC. The [completed draft](../DRAFT.md) and [later ledger entries](author-log.md) supersede its account of work remaining.
 
 Work remains in the author phase. See the [time ledger](author-log.md). Do not treat the author scripts as independent checks. There is no complete draft, Gate 2 receipt, adversarial verdict or audit. The [pitch](../PITCH.md) fixes the statement. No recalibration has been applied.
 

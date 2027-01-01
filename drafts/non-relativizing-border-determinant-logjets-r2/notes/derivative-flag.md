@@ -59,3 +59,18 @@ $$
 \begin{pmatrix}0&0\\A_i&0\end{pmatrix}\right)\binom{I}{M(t)}.
 $$
 On the $2m$-dimensional space each residue up to sign is square-zero of rank $s_i=\operatorname{rank} A_i$, giving the same cost formula $s_i(2m-s_i)$. However, the target determinant is an $m$-row minor of this frame. Applying the scalar Wronskian argument to its exterior power replaces the ambient space by one of dimension $\binom{2m}m$. The square-zero computation on the original frame alone proves no bound on that minor. Also, an argument just for exact frames would need additional work for the border statement.
+
+## Additional author tests, 2027-01-01 UTC
+
+[local_rank.py](local_rank.py) tests the bound by exact rational polynomial determinants. For a derivative basis $g_1,\ldots,g_R$ and $D(t)=\prod_{i=1}^n(1-it)$, use the matrix
+$$
+Y_{j,k}(t)=[u^j]g_k\!\left(\sum_{a\ge1}\frac{(w_1(t)u)^a}{a},\ldots,
+\sum_{a\ge1}\frac{(w_n(t)u)^a}{a}\right),
+\qquad
+w_i(t)=\frac{iD(t)}{1-it},\quad 0\le j<R.
+$$
+In each argument this replaces the logarithm by $P_i(t+D(t)u)-P_i(t)$. At a fixed ordinary point $t$ the shift by $-P_i(t)$ is a constant change of basis with determinant one. Consequently
+$$
+\det Y(t)=D(t)^{\binom R2} W_t(t)\Big/\prod_{j=0}^{R-1}j!.
+$$
+The derivative ranks and actual substitution order are computed separately. This tests the predicted divisor at each finite pole by polynomial divisibility, the infinity inequality by degree, and the origin inequalities by the lowest power of $t$. The run on constants, maximal-order affine forms, quadratics including [the mixed witness](certificates.md), products of variables, a cubic and a quartic succeeded. None of these author tests substitutes for a fresh implementation.

@@ -75,3 +75,7 @@ For example with six active poles, a typical unpaired run through $B-3$ has six 
 All 128 profiles with seven positive caps pass the $B-2$ upper test. Eight are paired and so have exact maximum $B-2$. The remaining 120 have maximum in $\{B-3,B-2\}$. The combined script was rerun with degree nine for six active positions and degree six for seven active positions. These are finite tests, with no inference about larger sets of poles.
 
 A separate author test at eight active poles applies the original cutoff $B$ to the seven profiles `22222222`, `11111111`, `11121112`, `21212121`, `11112222`, `12222112` and `21121122`. Each leaves twelve coordinates after imposing jets. The fifth minors span all $\binom{16}5=4368$ quintics in them. To replay just this sweep pass `--eight` to [contact.py](contact.py). These are selected profiles. No claim is made for every eight-pole profile.
+
+### Additional paired tests
+
+The author replay [draft_examples.py](draft_examples.py), function `sparse_pairs`, also covers all 616 paired profiles with three, four or five active indices and largest active index $3\le q\le16$, omitting any trailing zeros. This allows nonconsecutive indices. The same proof at cutoff $B-2$ uses the kernel of the jet matrix and degree-five span of the fifth Hessian minors. There were 112, 56 and 448 profiles respectively with kernel dimensions zero, one and two over the field of order 65537, each with full span or zero kernel. This exploratory extension adds no claim about arbitrary indices in the manuscript.

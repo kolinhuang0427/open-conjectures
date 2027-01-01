@@ -5,3 +5,9 @@ On 2027-01-01 UTC the owner returned to the scouting questions in [triage](triag
 The earlier review queue is suspended. Preserve the earlier [check](../CHECK.md), [novelty comparison](../../../watch/GATE2-monomial-fourier.md) and [opening attack](attack-01.md) as historical records. The earlier checked conjecture statement has not changed. The later probes are outside the reviewed text. The owner reran the header verifier at 00:35 UTC and saw `PASS (finite exact checks only)`.
 
 Begin a full 60–90 minute authoring pass on resumption. Do not credit the first incomplete drafting interval or hours between sessions. Obtain fresh checks on the completed version and review of any new mathematics used. The main outstanding issue is sufficiency for genuinely overlapping supports at larger excess weight. No timed red-team verdict, audit, final novelty check or promotion.
+
+## 2027-01-01 UTC · Authoring resumed
+
+New segment starts at 02:20:00 UTC. The previous scouting, checks and other roles are excluded. First task is to test the shifted indicator estimate with signs, starting from the overlap and gating questions. Work intervals will be recorded separately from coordinator interruptions.
+
+02:20:00–02:24:40 and 02:25:36–02:26:17. Derived the [one-shared-bit argument](shared-bit.md) and tested the stronger marked inequality on all five-bit cubic phases. The first interval also contained 36 seconds reserved for agent handling and clock overhead. Credit 4 minutes 45 seconds for this segment. The following coordination gap does not count.

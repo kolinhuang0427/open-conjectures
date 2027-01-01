@@ -20,8 +20,14 @@ def check_budgets():
         assert ell*4 <= m and m*m <= N
         assert 2*(1<<(3*m//4)) <= B
         assert N//128 > m+2
-        if m >= 512:
-            assert (B+1)*ell <= N//1024 and N//1024 > m+2
+        if m >= 1024:
+            assert (B+1)*ell <= N//2048 and N//2048 > m+2
+        assert F(3,16)**2/4 - F(1,128) == F(1,1024)
+        assert F(1,16)**2/4 - F(1,2048) == F(1,2048)
+        assert (1+F(3,16)+F(1,4))/2 == F(23,32)
+        assert F(23,32)+F(1,64) < F(3,4)
+        k = m//ceil_log2(m)
+        assert N//2 + m**k <= 2*N
         r = 2*ceil_log2(m)
         W = 1 << (m-1)
         selector = r*(1<<r)

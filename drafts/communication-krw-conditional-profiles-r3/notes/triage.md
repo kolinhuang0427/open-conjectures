@@ -1,0 +1,7 @@
+# Preliminary triage · 2027-01-01 02:26 UTC
+
+**Hold for an independent opening attack.** The conditional chain has a concrete Rung 3 target. At the stated threshold $3/16+1/4=7/16$ gives agreement at most $23/32<3/4$, so a uniform approximation gap survives iteration. The fixed balanced table keeps the recursive inputs uniform and independent across rows. Its description fits within the full input length. Check the padding, resulting superpolynomial growth and the conditioning on table bits line by line in any later draft.
+
+The [selector lower example](erasure.md) motivates the square-root subtraction. Replaying the owner's probe reproduced the three binomial checks and the $m=2^{22}$ arithmetic, including a separation of at least $41156573/146800640$ at the raised exponent. This is neither a test of every formula in the convex hull nor a witness against the proposed threshold. Test joint or adaptive label recovery, particularly inner functions for which the exact and approximation costs differ substantially. Check the new exact-cost obstruction against balanced inputs and the $3/4$-agreement minimum. Stop for a direct profile witness, a preempting source or a collapse of the recursive implication.
+
+Before drafting, address relativization, algebrization and the natural proofs barrier for the **whole** consequence, including how the hard table is accessed. Keep the published #2 distinct. No timed drafting, check, Gate 2, formal adversarial review or audit has been credited.

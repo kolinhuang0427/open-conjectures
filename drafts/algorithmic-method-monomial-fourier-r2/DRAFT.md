@@ -5,10 +5,10 @@ arena: algorithmic-method
 rung: Rung 2
 status: drafting
 owner: coordinator
-updated: "2027-01-01T00:36:34Z"
+updated: "2027-01-01T02:47:22Z"
 recalibrations: 0
 links_to: [algorithmic-method-poly6-fourier-r1]
-label: "conjecture, exact finite checks only, pending adversarial review and audit"
+label: null
 verify_cmd: ".venv/bin/python drafts/algorithmic-method-monomial-fourier-r2/verify.py"
 identifiers: ["Fourier growth", "weighted Fourier mass", "Bohr radius", "binary polynomial", "coin problem", "Błasiok", "Becker", "Slote", "Viola", "2107.10797", "2412.10842", "2609.28839", "TR26-251"]
 ---
@@ -85,6 +85,18 @@ where $S$ denotes its indicator. The average over $x$ kills all other $h$. Since
 
 The boxed form also follows directly, since adjoining a bit can increase the degree. Put $h=r/2$. The matching argument bounds the contribution from all **nonzero projections** by $2^{-h}(D^h-1)\le(1-2^{-h})(D-1)$, using $1+D+\dots+D^{h-1}\le2^h-1$ (empty for $h=0$). If $\mu\ne0$, the unique zero projection is the constant term and $|\mu|=2^{-h}$. Otherwise its index is nonempty and includes a used variable $i$, so its weight is at most $z_i\le D-1$. This adds at most $2^{-h}(D-1)$, as required.
 
+**A necessary condition on a smallest counterexample.** Every used variable would occur in a monomial of degree at least three. In addition, no quadratic term $xy$ of cost exactly $D$ could occur unless a higher term also contained $xy$.
+
+To prove this, minimize the number of variables of a violation of the boxed bound. Discard dummies. Write $h=D-1$, $J_w(G)=w|\mathbb E G|+A(G,z)$. All remaining variable weights are at most $h$. On fewer variables every phase of monomial cost at most $D$ satisfies $J_h\le h$ and $J_1\le1$ by minimality, including a constant on zero variables. An isolated linear variable multiplies the remaining phase by a character of weight at most $h$, so it cannot occur.
+
+If $xy$ occurs with no higher term containing both variables, write $P=xy+xU+yV+W$, with $U,V,W$ on the other bits. At frequency $(a,b)$ on $(x,y)$ the partial transform of $F$ is
+$$
+\tfrac12 (-1)^{W+(U+a)(V+b)}.
+$$
+Indeed summing first over $x$ fixes $y=U+a$. If $(1+z_x)(1+z_y)=D$, all four new phases have monomial cost at most $D$, since $U,V$ have costs at most $D/(1+z_x),D/(1+z_y)$. The same conclusion holds when $x$ appears only in terms of degree at most two and $y$ is a neighbour of maximum weight. Then $U$ is affine with cost at most $1+z_y$. In either case the zero frequency on the pair contributes at most $h/2$ by the smaller $J_h$ bound. The other three contribute at most $(z_x+z_y+z_xz_y)/2\le h/2$ by the smaller $J_1$ bound. This contradicts minimality.
+
+The [simultaneous elimination](notes/quadratic-tail.md) also bounds the dimension of the residual problem in terms of the variables in higher terms under a pairwise weight hypothesis. The [shared-input rule](notes/shared-bit.md), [shifted AND induction](notes/and-gluing.md) and [address selection](notes/addressing.md) treat structured overlaps. These supplementary arguments are outside the earlier independent check.
+
 **Arbitrary binary read-once formulas.** Suppose each variable occurs at most once in a Boolean formula with fan-in at most two. Then the boxed inequality holds. Remove constants and unused arguments by simplification. Each remaining binary gate is XOR or AND up to input and output negations, by listing the truth tables (adjacent pairs of ones would ignore one input). Negations preserve $D$, $A$ and the absolute mean. A single variable satisfies the claim with equality.
 
 For disjoint nonconstant subformulas with parameters $D_1,D_2$, XOR gives $D=\max(D_1,D_2)$ and AND gives $D=D_1D_2$. Indeed the nonempty monomials do not cancel across disjoint blocks under XOR. A maximizing nonempty monomial on each side exists even if all weights vanish, and the product of these monomials occurs uniquely under AND. Thus $D\le2$ propagates to both branches. Put $u_i=D_i-1$.
@@ -118,3 +130,5 @@ This argument permits overlapping monomials after expansion, such as a common fa
 ## Review record
 
 Scouting started at 21:13 UTC on 2026-12-31 and drafting at 21:25 UTC. The [Gate 1 receipt](PITCH.md) records internal entries, exact queries and coverage limits. The boxed refinement is equivalent to the screened statement by adjoining one variable. [Independent verification](CHECK.md) passed on finite tests. The [Gate 2 receipt, 21:27–21:32 UTC](../../watch/GATE2-monomial-fourier.md) gives queries, snapshots, comparisons and limitations. In particular, the prior uniform bound $1/(11d^2)$ and the quadratic-slice criterion leave a gap for sparse cubic supports like $123,345,561$ at $z_i=2^{1/3}-1$. At least two controls are needed to lower all three degrees by one, so the control criterion would test at least four factors. The conjecture tests three. This is a difference of hypotheses. Neither the bounded literature search nor the tests establish openness. The [supplemental scout](PITCH.md#supplemental-gate-1-screen--2027-01-01-utc) now returns this unchanged statement to [timed drafting](notes/drafting-log.md). Independent review of the additional probes is pending. No full adversarial verdict, audit or final novelty clearance yet.
+
+The [owner ledger](notes/drafting-log.md) records the resumed work. The earlier check, second literature screen and opening attack apply to an earlier manuscript. Fresh independent checking and novelty review of the revised text remain outstanding.

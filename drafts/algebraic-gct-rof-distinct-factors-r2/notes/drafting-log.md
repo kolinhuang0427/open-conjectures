@@ -82,3 +82,11 @@ The [shared-deletion entropy argument](24-shared-deletions.md) allows factors oc
 At 02:51:31 UTC the elapsed interval from 02:41:13 was 10 min 18 s. After excluding 0 min 15 s, the credit is 10 min 03 s, cumulative 20 min 00 s. Independent verification and the remaining gates have no credit here.
 
 The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.
+
+### Revised draft, third checkpoint
+
+[26](26-seven.md) closes seven rows for the disjoint-block common-deletion case, including all mixed lists, using orthogonality of the local coefficient vectors. [27](27-tensor-rank.md) gives a direct connected tensor rank proof, repetition and dimension estimates, and a restriction argument. [28](28-large-blocks.md) uses them for an owner proof at row budgets at least 2^32 in the same restricted model. Its additive allowance below that threshold leaves an intermediate interval. All three notes are supplementary, without manuscript dependencies or independent-check credit. This interval excludes 10 s for tool waits and overhead.
+
+At 03:01:42 UTC the elapsed interval from 02:51:31 was 10 min 11 s. After excluding 0 min 10 s, the credit is 10 min 01 s, cumulative 30 min 01 s. Independent verification and the remaining gates have no credit here.
+
+The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.

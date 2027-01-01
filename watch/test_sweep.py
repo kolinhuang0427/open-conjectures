@@ -1,7 +1,7 @@
 """Offline fixtures for feed parsing and coverage. Run python -m unittest watch.test_sweep."""
 import unittest
 
-from watch.sweep import empty_eccc_year, identifiers, records, sources
+from watch.sweep import empty_eccc_year, identifiers, records, reference_gaps, sources, stable_key
 
 
 class EcccYearTests(unittest.TestCase):
@@ -28,6 +28,19 @@ class EcccYearTests(unittest.TestCase):
 
 
 class ReferenceTests(unittest.TestCase):
+    def test_doi_suffix_and_valid_archive_months(self):
+        body = "10.1006/jcss.1997.1550 0701.0001v1 arXiv:2612.27217v2 2600.12345"
+        self.assertEqual(list(identifiers(body)), ["arxiv:0701.0001", "arxiv:2612.27217"])
+
+    def test_reference_batches_and_versions(self):
+        key = 'http://arxiv.org/abs/quant-ph/9808030v2'
+        old = 'watch-arxiv-references.xml/' + key
+        self.assertEqual(stable_key('watch-arxiv-references-100.xml/' + key), old)
+        self.assertNotEqual(stable_key(old.replace('v2', 'v3')), old)
+        self.assertEqual(stable_key('other-100.xml/' + key), 'other-100.xml/' + key)
+        url = 'https://export.arxiv.org/api/query?id_list=2612.27217,quant-ph/9808030&max_results=100'
+        self.assertEqual(reference_gaps(url, [(key, 'title')]), ['2612.27217'])
+
     def test_numeric_search_term_linked_to_hexagon(self):
         body = "[2612.11811](https://hexagonmath.org/2612.11811v1)"
         self.assertEqual(list(identifiers(body)), ["hexagon:2612.11811"])

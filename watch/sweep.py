@@ -28,6 +28,9 @@ def identifiers(text):
     text = re.sub(r'\[(\d{4}\.\d{4,5})(?:v\d+)?\]\((https?://hexagonmath\.org/\1(?:v\d+)?/?)\)',
                   r'\2', text, flags=re.I)
     for h, ax, tr in ID.findall(text):
+        # A DOI suffix such as jcss.1997.1550 is not a YYMM.number record.
+        if not tr and not h and '.' in ax and not 1 <= int(ax[2:4]) <= 12:
+            continue
         yield tr.upper() if tr else ('hexagon:' if h else 'arxiv:') + ax
 
 
@@ -176,6 +179,17 @@ def match(entries, items):
                 yield (slug, *key, name, ref, ' '.join(body.split())[:200])
 
 
+def stable_key(key):
+    # Sorted 100-ID requests can move an unchanged record into a new batch.
+    return re.sub(r'^watch-arxiv-references-\d+\.xml/', 'watch-arxiv-references.xml/', key)
+
+
+def reference_gaps(url, rows):
+    requested = set(url.split('id_list=', 1)[1].split('&', 1)[0].split(','))
+    returned = {re.sub(r'v\d+$', '', key.split('/abs/')[-1]) for key, _ in rows}
+    return sorted(requested - returned)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--refresh', choices=['eccc', 'primary', 'all'], help='refresh selected research feeds, not GitHub')
@@ -197,6 +211,10 @@ def main():
                     sleep(3.1)
             body = (CACHE / name).read_text()
             rows = list(records(name, body, warnings))
+            if name.startswith('watch-arxiv-references'):
+                missing = reference_gaps(url, rows)
+                if missing:
+                    warnings.append([name, 'missing IDs ' + ', '.join(missing)])
             if (not rows and not name.startswith(('watch-ax-q', 'watch-oa-', 'watch-citing-'))
                     and not (name == f'eccc-{year}.html' and empty_eccc_year(name, body))):
                 raise ValueError('no rows parsed')
@@ -212,11 +230,11 @@ def main():
     with (CACHE / 'watch-hits.tsv').open('w') as out:
         for hit in match(entries, items):
             print(*hit, sep='\t', file=out)
-    current = {name + '/' + key: value for name, key, value in items
+    current = {stable_key(name + '/' + key): value for name, key, value in items
                if name.startswith(('ax-', 'watch-arxiv-references'))
                or re.fullmatch(r'eccc-\d{4}\.html', name)}
     base = CACHE / 'watch-baseline.json'
-    last = json.loads(base.read_text()) if base.exists() else {}
+    last = {stable_key(k): v for k, v in json.loads(base.read_text()).items()} if base.exists() else {}
     delta = {key: value for key, value in current.items() if last.get(key) != value}
     (CACHE / 'watch-delta.json').write_text(json.dumps(delta, indent=2))
     if args.save and not failures:

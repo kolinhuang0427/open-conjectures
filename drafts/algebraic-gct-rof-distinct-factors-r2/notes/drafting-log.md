@@ -90,3 +90,11 @@ The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edb
 At 03:01:42 UTC the elapsed interval from 02:51:31 was 10 min 11 s. After excluding 0 min 10 s, the credit is 10 min 01 s, cumulative 30 min 01 s. Independent verification and the remaining gates have no credit here.
 
 The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.
+
+### Revised draft, fourth checkpoint
+
+The [stronger transition argument](29-charge.md) reduces the sufficient large-row budget to 2667 for the disjoint-block common-deletion case. Direct comparison of every width caught a missed width in an exploratory shortcut. Only the corrected certificate is used. [30](30-short-lists.md) proves the same restricted case through budgets eight, nine and ten by counting repeats in nested subsets and checking all sorted width lists. Active exploration at eleven rows remains separate. These supplementary calculations do not enter the formal packets. This interval excludes 20 s for tool waits and overhead.
+
+At 03:11:58 UTC the elapsed interval from 03:01:42 was 10 min 16 s. After excluding 0 min 20 s, the credit is 9 min 56 s, cumulative 39 min 57 s. Independent verification and the remaining gates have no credit here.
+
+The manuscript SHA-256 is `d83e8ce1274e05d35ea4d914ecf47e33a8461fd8103096f1f8edbadf8a121231`. Reviewer packet digests with a trailing newline are `ec6dd4c444e6f83377d4998cdd9ecf367798c0c590dc9e7fc8f50c99e7c390d7` and `e97f76fcee24d4ce8fe6ab721fe278430e876760f497122eb50923438bc66045` with the implication and barriers included in the latter.

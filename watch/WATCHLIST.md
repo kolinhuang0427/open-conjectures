@@ -20,6 +20,8 @@ Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/y
 
 - [Open Problems in Numerical Linear Algebra](https://github.com/ajt60gaibb/OpenProblemsInNLA) and its [AC-10 rational rigidity problem](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-10) bring the watch to **69 sources** including 37 repositories. Revisions concerning real spiky rank or depth-two factorizations may affect #9.
 
+- The [Lewis public preprint index](https://github.com/ZachL111/open-conjectures-public) brings the watch to **70 sources** including 38 repositories on 1 January 2027. Check its graph complexity and combinatorics entries for matches.
+
 ## Slower sources
 
 Check several times per day. [Additional endpoints and exact search URLs](sources.tsv) record the 2026 pass, including the venue pages and citation requests.

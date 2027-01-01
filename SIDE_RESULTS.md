@@ -133,3 +133,15 @@ The [independent review](drafts/communication-krw-bipartition-cover-r2/notes/cos
 **2027-01-01 refinement.** With the leading term fixed, the best additive coefficient is $1/2$. The ratio $(C(F)-\mu^{5/8})/\mu$ approaches $1/2$ from below for the cyclic zero-sum tests of order $n^2+1$ with odd $n\to\infty$. The [separate proof review](drafts/communication-krw-bipartition-cover-r2/notes/rounding-review.md) verifies strictness, the extremal sequence and the role of subgroup indices in the rounding step. The [independent checker](drafts/communication-krw-bipartition-cover-r2/notes/rounding-review.py) covers 2,871 cylinder cosets, 4,237,024 integer index pairs and 100,000 odd parameters. Literature priority remains unverified.
 
 `.venv/bin/python -B drafts/communication-krw-bipartition-cover-r2/notes/rounding-review.py`
+
+## 2027-01-01 · Exact degree and failure of positive moments for tensor factor equations
+
+Ask for an order-$p$ real tensor as a sum of $r$ products of $p$ independent vectors. Use only the coefficient equations, with unbounded entries. The [degree proof](drafts/proof-complexity-cp-sos-degree-r2/notes/proof.md) gives a lower bound $p(r+1)$ on every static sum-of-squares refutation. An $(r+1)$-minor attains it whenever a matrix flattening has rank above $r$.
+
+For the [one-mode flattening case](drafts/proof-complexity-cp-sos-degree-r2/notes/moment-cutoff.md), normalized positive truncated moment functionals first fail at degree $2r+p$. Thus for $p>2$ the positive moment test can already fail $(p-2)r$ degrees before an exact identity appears. For example, with three modes and two terms, a one-mode flattening of rank three gives thresholds seven and nine. The distinction depends on the precise equations and degree convention.
+
+The [independent review](drafts/proof-complexity-cp-sos-degree-r2/notes/review.md) records three wording clarifications and a second existence argument. The [exact checker](drafts/proof-complexity-cp-sos-degree-r2/notes/review.py) includes a rational degree-six functional with a $680\times680$ moment matrix of rank 671 in this example. The coordinator reran it with
+
+`.venv/bin/python -B drafts/proof-complexity-cp-sos-degree-r2/notes/review.py --large`
+
+The [search](drafts/proof-complexity-cp-sos-degree-r2/notes/search.md) credits Kunisky and Yu for the matrix theorem and the starting method. The higher-order extension has internal mathematical review. Priority and external peer review remain unconfirmed. The scout [closed the pitch](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) without promotion.

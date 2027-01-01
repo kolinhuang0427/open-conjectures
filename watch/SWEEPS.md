@@ -141,3 +141,13 @@ At 00:12:34 UTC `.venv/bin/python watch/sweep.py --refresh eccc` fetched the 202
 GitHub connector comparison of 47 indexed files changed two README blobs. [Clank Lab](https://github.com/6/clank-lab) lists Kurokawa's control moment gyro problem. [Open Problems in Numerical Linear Algebra](https://github.com/ajt60gaibb/OpenProblemsInNLA) updated category counts. Arithmetic and complexity still lists 16 open targets, and the AC-10 file is unchanged. Refreshed the two cached files and checked both Git blob IDs against the [manifest](github.tsv). The other seven directory or history snapshots were not replaced.
 
 Repeated the six 22:14 repository queries with `pushed:>=2026-12-31T23:08:00Z` and limit 20. Only `6/clank-lab` and `xlian206/proofmesh-l-oeis-a005809` appeared. The two 1337 searches (issues and pull requests, `updated:>=2026-12-31T23:08:00Z`, limit 20) each returned the same two titles on Kelly–Ulam reconstruction and named conjecture research. Search coverage is limited to indexed results, titles and selected file contents. No resolution identified in these changes.
+
+## 2027-01-01 00:42–00:44 UTC · First report of 2027
+
+The primary refresh at 00:42:06–00:42:57 found [TR27-001](https://eccc.weizmann.ac.il/report/2027/001/), Datta and Saha on the affine expander assumption, listed with a 31 December date. No exact match for `affine expander` or `expander assumption` in the internal Markdown. The other twelve additions were newly tracked arXiv references, with no previous reference changing version.
+
+`1707.09186v1 2107.06309v2 2110.11437v3 2211.03827v3 2211.05274v2 2303.09754v2 2509.16824v1 2512.08394v1 2608.08760v1 2611.01055v1 2611.05250v1 1504.05287v1`
+
+All 47 previously tracked file blobs matched at the 00:42 GitHub comparison. The issue and PR searches on 1337 with `updated:>=2027-01-01T00:12:00Z` and limit 20 each returned the same Kelly–Ulam reconstruction title. The six 22:14 repository queries with `pushed:>=2027-01-01T00:12:00Z` and limit 20 returned three repositories in total. Reviewed the READMEs of ZachL111/open-conjectures-public and Clawdrave/math and the opening of xlian206/proofmesh-l-oeis-a005809. The latter records partial results on a sequence problem. Added Lewis's 236-preprint collection to the manifest. Its Boolean set families and Fourier inequality on primes do not match the current binary polynomial problem. The other seven directory and history snapshots were not updated.
+
+`.venv/bin/python watch/sweep.py --save` finished at 00:44:06 with 55 GitHub snapshots and the same 13 primary additions. The cs.DS recent listing still reports 197 of 198 displayed. The scan skipped a temporary compiled executable during the active algebraic tests. No settlement identified in the bounded changes.

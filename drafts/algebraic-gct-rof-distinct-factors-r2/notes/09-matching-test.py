@@ -5,7 +5,7 @@ from itertools import combinations, product
 
 def tables(q):
     # Polynomial bases with binary moduli X^2+X+1, X^3+X+1, X^4+X+1.
-    # For q=9 use i^2=-1 over F_3.
+    # Use i^2=-1 over F_3 or i^2=-2 over F_5.
     if q in (4, 8, 16):
         def add(x, y):
             return x ^ y
@@ -20,13 +20,15 @@ def tables(q):
                 if x & q:
                     x ^= q + 3
             return z
-    elif q == 9:
+    elif q in (9, 25):
+        p, h = (3, 1) if q == 9 else (5, 2)
+
         def add(x, y):
-            return (x + y) % 3 + 3 * ((x // 3 + y // 3) % 3)
+            return (x + y) % p + p * ((x // p + y // p) % p)
 
         def mul(x, y):
-            a, b, c, d = x % 3, x // 3, y % 3, y // 3
-            return (a*c - b*d) % 3 + 3 * ((a*d + b*c) % 3)
+            a, b, c, d = x % p, x // p, y % p, y // p
+            return (a*c - h*b*d) % p + p * ((a*d + b*c) % p)
     else:
         def add(x, y):
             return (x + y) % q

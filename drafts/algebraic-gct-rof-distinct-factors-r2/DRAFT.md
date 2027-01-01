@@ -3,13 +3,13 @@ slug: algebraic-gct-rof-distinct-factors-r2
 title: "Logarithmic dependence on distinct factors in sums of products of read-once formulas"
 arena: algebraic-gct
 rung: Rung 2
-status: checking
+status: redteaming
 owner: scout_deborder
-updated: "2026-12-31T23:09:45Z"
+updated: "2027-01-01T00:59:30Z"
 recalibrations: 0
 links_to:
   - algebraic-gct-sum-prod-rof-hor-r2
-label: null
+label: "conjecture, exact finite checks only, pending adversarial review and audit"
 verify_cmd: ".venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/verify.py"
 identifiers:
   - "read-once formulas"
@@ -283,6 +283,6 @@ The [Gate 1 receipt](PITCH.md#gate-1-receipt) records the UTC search on 2026-12-
 
 The [independent computational and citation check](CHECK.md) passed on the 22:52:10 UTC manuscript of 2026-12-31. The [Gate 2 watch record](../../watch/GATE2-rof-distinct.md) for the same version reports no duplicate or settlement in its bounded search begun at 23:00 UTC. Both records identify the reviewed file by SHA-256 beginning `2dd9065f`. The watch identified the binary antecedent and Kurt's comparison, now cited above. These editorial additions leave the conjecture, proofs and numerical thresholds unchanged.
 
-**Checking remains open.** The [drafting ledger](notes/drafting-log.md) records the time still due. See [CHECK.md](CHECK.md) for the scope and date of each citation review. The completed manuscript still needs confirmation against the verification and watch records. Adversarial review, audit, Gate 3 and the coordinator's final check are outstanding.
+**Queued for adversarial review.** The [independent check addendum](CHECK.md#addendum-on-the-two-new-source-comparisons) and [Gate 2 revision screen](../../watch/GATE2-rof-revision.md) cover the 2026-12-31 23:09:45 UTC revision, SHA-256 beginning `89d54648`. The latter records a further special case and priority comparisons for the examples. These comparisons are outside the proof. They require separate citation checks before use in a public account. This handoff changes only the status, label, timestamp and research record. The [drafting ledger](notes/drafting-log.md) records 60 credited minutes through 2027-01-01 00:59:30 UTC. Adversarial review, independent audit, Gate 3 and the coordinator's final check remain outstanding.
 
 **Stop conditions.** Return any exact counterexample to triage. Stop the proposed route if a construction excludes logarithmic growth for fixed fan-in, a prior result preempts the statement, or the formal shift fails with arbitrary powers. Any numerical revision requires authorization and renewed checks. A correction to #23's calibration alone does not settle either statement.

@@ -43,7 +43,7 @@ For each column the remaining positions are determined up to finite root choices
 The C++ test constructs $\mathbb F_{q^4}$ as a quadratic extension of a field of order $q^2$, itself obtained as a polynomial quotient of a prime field with all pairs of nonzero elements checked for nonzero product. The larger field uses a quadratic without a root. The base subfield is obtained from $X^q=X$. All operations, including root tests, are exact.
 
 One parameter value of degree four identifies all original fractional linear functions separately, since distinct ones cannot agree there. It also detects whether any normalized coordinate is nonconstant, since the ratio of two differences has rational degree at most three. The program calls the candidates passing this one-point test shadows. Many shadows fail as identities. To test formally, it uses four parameter values of degree four with disjoint conjugacy classes. The raw roots are finite at each and keep their distinctness. Multiply the coefficient identities
-$$ [X^k](A-B)=[X^d](A-B)\,[X^k]C $$
+$$ [X^k]\,(A-B)=[X^d]\,(A-B)\,[X^k]C $$
 by the common denominator obtained from all six original root denominators at their respective multiplicities. Each resulting polynomial in $z$ has degree at most $4+4+d\le11$. The sixteen conjugate evaluations thus certify the identities formally, with a nonzero leading coefficient witnessed by the first evaluation.
 
 ## Results
@@ -67,3 +67,13 @@ Each vector counts the descriptions surviving formal comparison in columns 1–6
 | 25 | 244,124,998 | 3,756 / 7,512 / 3,756 / 3,756 / 5,008 / 5,008 |
 
 The longer run queued 16, 17, 19, 23, 25, 27 and 29. I stopped it at 00:52:31 UTC after obtaining the complete rows through 25, staying within the drafting budget. No result is claimed for 27 or 29. As an illustration of the difference between one point and the formal comparison, at 25 the one-point counts were 11,632 / 22,728 / 12,012 / 11,772 / 18,868 / 14,192.
+
+## Second check of the counts
+
+There is a direct count of all descriptions with constant normalized coordinates. For either of the two axes $(0,1),(0,z)$, every constant coordinate pulls back to a map of the allowed type. For an axis $(z,f)$ the same holds if $f$ is constant or affine. If $f$ has a finite pole, however, the pullback $(1-c)z+cf$ at any constant $c$ outside $0,1$ has two poles, at that finite point and at infinity. Hence precisely $2+(q^2-1)=q^2+1$ axes admit a given normalized constant configuration.
+
+The [second enumeration](13-constant-test.py) uses the finite-field arithmetic of [09](09-matching-test.py), now also supporting 25. For each column, with the designated roots fixed to 0 and 1, it tries every ordered choice of the other four distinct roots, retaining one ordering for a pair solved together by the C++ code. It expands the three univariate polynomials without using any of the rational parametrizations or testing in an extension field. Multiplying those counts by $q^2+1$ reproduced every entry of the formal vector table on 2027-01-01 UTC. For example the six normalized counts at 25 are $6,12,6,6,8,8$. This checks the constant families and cannot by itself rule out a moving family.
+
+```sh
+.venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/notes/13-constant-test.py
+```

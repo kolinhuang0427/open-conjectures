@@ -145,3 +145,18 @@ The [independent review](drafts/proof-complexity-cp-sos-degree-r2/notes/review.m
 `.venv/bin/python -B drafts/proof-complexity-cp-sos-degree-r2/notes/review.py --large`
 
 The [search](drafts/proof-complexity-cp-sos-degree-r2/notes/search.md) credits Kunisky and Yu for the matrix theorem and the starting method. The higher-order extension has internal mathematical review. Priority and external peer review remain unconfirmed. The scout [closed the pitch](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) without promotion.
+
+## 2027-01-01 · Sharp uniform Fourier radius for degrees close to the dimension
+
+Write $F=(-1)^P$ for a binary polynomial on $n$ bits with degree at most $n-k$, $k\ge1$. For $n\ge16k^2 2^k$ and $0\le z\le2^{1/(n-k)}-1$, the [degree-window argument](drafts/algorithmic-method-monomial-fourier-r2/notes/near-full-degree.md) gives
+$$
+ \sum_{A\ne\varnothing}|\widehat F(A)|z^{|A|}
+ \le (1-|\widehat F(\varnothing)|)\big((1+z)^{n-k}-1\big).
+$$
+A single monomial on $n-k$ bits rules out any larger uniform radius for total mass at most one. The proof uses the first-level rank argument credited to Correia, counts its slack after slicing on each bit, and bounds the loss from taking absolute values. The estimate covers a logarithmically growing difference between dimension and degree.
+
+The [single exceptional pair argument](drafts/algorithmic-method-monomial-fourier-r2/notes/one-exception.md) also establishes the shifted indicator estimate when at most one pair falls below the logarithmic weight threshold. Both auxiliary arguments received [independent internal review](drafts/algorithmic-method-monomial-fourier-r2/notes/window-review.md). The separate extension to arbitrary signs proposed by the reviewer still awaits review. The [general weighted conjecture](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) remains open in our search. Literature priority for these special cases is unconfirmed.
+
+The [independent checker](drafts/algorithmic-method-monomial-fourier-r2/notes/window-review.py) covered 4,295,028 supports, 599,812 interval checks with signs and the separate pair families. The coordinator reproduced the counts with
+
+`.venv/bin/python drafts/algorithmic-method-monomial-fourier-r2/notes/window-review.py`

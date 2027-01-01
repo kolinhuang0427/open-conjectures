@@ -93,6 +93,14 @@ def sources(entries, year):
     yield from tsv('sources.tsv')
 
 
+def empty_eccc_year(name, body):
+    """Accept only an explicit, year-matched empty listing, never a blank response."""
+    year = re.fullmatch(r'eccc-(\d{4})\.html', name)
+    return (year is not None
+            and f'All reports in year {year[1]}: No reports available!' in plain(body)
+            and not re.search(r'\bTR\d\d-\d{3}\b|<div id="box">', body))
+
+
 def records(name, body, warnings):
     if 'Making sure you&#39;re not a bot' in body[:500]:
         raise ValueError('challenge page')
@@ -108,7 +116,10 @@ def records(name, body, warnings):
             yield ax, plain(title if name == 'ax-cs.CR-all.html' else title + ' ' + authors)
     elif re.fullmatch(r'eccc-\d{4}\.html', name):
         report = re.compile(r'TR' + name[7:9] + r'-\d{3}\b')
-        for block in body.split('<div id="box">')[1:]:
+        # The yearly page reverses sort order when the calendar turns. Do not
+        # attach the imprint to whichever report happens to come last.
+        listing = body.partition('<small>ISSN 1433-8092')[0]
+        for block in listing.split('<div id="box">')[1:]:
             identifier = report.search(block)
             if not identifier:
                 raise ValueError('unexpected ECCC report identifier')
@@ -184,8 +195,10 @@ def main():
                 fetch(url, name, refresh=True)
                 if 'arxiv.org/' in url:
                     sleep(3.1)
-            rows = list(records(name, (CACHE / name).read_text(), warnings))
-            if not rows and not name.startswith(('watch-ax-q', 'watch-oa-', 'watch-citing-')):
+            body = (CACHE / name).read_text()
+            rows = list(records(name, body, warnings))
+            if (not rows and not name.startswith(('watch-ax-q', 'watch-oa-', 'watch-citing-'))
+                    and not (name == f'eccc-{year}.html' and empty_eccc_year(name, body))):
                 raise ValueError('no rows parsed')
             items.extend((name, *r) for r in rows)
         except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:

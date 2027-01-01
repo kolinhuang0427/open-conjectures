@@ -124,3 +124,13 @@ The original root pair of $L$ can supply at most two poles in total. Hence at le
 In every case the six roots have constant ratios in one affine normalization, and hence in any normalization that sends two of them to 0 and 1. Fix one such choice independent of $z$. Varying each outside variable in turn proves the ratios belong to the original constant field after algebraic closure. This last implication follows directly from reduced rational functions of degree zero in each variable. The first section then applies the global argument of 10.
 
 The steps above use the degree bounds in one variable at a time. They do not require a large number of elements of the original field, separability of a cover, or independent variation of the six roots.
+
+## Formula checks
+
+Run the [symbolic test](12-parameter-check.py) at the repository root.
+
+```sh
+.venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/notes/12-parameter-check.py
+```
+
+On 2027-01-01 UTC it passed 14 polynomial identities covering the six columns of [13](13-quartic-test.md). It clears rational denominators and reduces modulo $\lambda^2-2$ when needed. In column 4 it includes the low simple root from 13. For the degrees used in the proof it checks coprimality by resultants and the survival of a leading term. Specifically it takes the gcd of the two integer norms of the resultant multiplied in turn by the numerator and denominator coefficients at the target degree. Outside the excluded characteristics at least one of these products is nonzero under either specialization of $\lambda$. The first version of this arithmetic check required the numerator alone to keep its leading coefficient if nonzero in characteristic zero. That was too strict in column 2 at characteristic two, where $6e^2-4e+1$ becomes constant but $3e^2$ keeps degree two. Using both coefficients resolves this test issue. These calculations check the substitutions and the indicated degrees. The case splits, exclusion of degenerate inputs, and pole arguments still need mathematical review.

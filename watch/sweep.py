@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from tools.fetch import CACHE, fetch
 
 CATEGORIES = 'cs.CC cs.LO cs.DS cs.DM cs.CR math.CO math.AC math.AG math.LO quant-ph'.split()
-ID = re.compile(r'(?i)(?:(hexagon(?:math\.org/|:))?(\b\d{4}\.\d{4,5}|math/\d{7})(?:v\d+)?\b|\b(TR\d\d-\d{3})\b)')
+ID = re.compile(r'(?i)(?:(hexagon(?:math\.org/|:))?(\b\d{4}\.\d{4,5}|\b(?:math|quant-ph)/\d{7})(?:v\d+)?\b|\b(TR\d\d-\d{3})\b)')
 
 
 def identifiers(text):
@@ -86,7 +86,7 @@ def sources(entries, year):
     for c in CATEGORIES:
         yield f'ax-{c}-all.html', f'https://arxiv.org/list/{c}/recent?skip=0&show=2000'
     ids = sorted({key[6:] for _, _, keys in entries for kind, key in keys
-                  if kind == 'id' and key.startswith('arxiv:') and key[6:7].isdigit()})
+                  if kind == 'id' and key.startswith('arxiv:')})
     for i in range(0, len(ids), 100):
         name = 'watch-arxiv-references' + (f'-{i}' if i else '') + '.xml'
         yield name, 'https://export.arxiv.org/api/query?id_list=' + ','.join(ids[i:i+100]) + '&max_results=100'

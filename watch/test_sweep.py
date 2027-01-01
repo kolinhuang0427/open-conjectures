@@ -1,7 +1,7 @@
-"""Offline fixtures for the ECCC year boundary. Run python -m unittest watch.test_sweep."""
+"""Offline fixtures for feed parsing and coverage. Run python -m unittest watch.test_sweep."""
 import unittest
 
-from watch.sweep import empty_eccc_year, records
+from watch.sweep import empty_eccc_year, identifiers, records, sources
 
 
 class EcccYearTests(unittest.TestCase):
@@ -25,3 +25,15 @@ class EcccYearTests(unittest.TestCase):
     def test_malformed_listing(self):
         with self.assertRaises(ValueError):
             list(records("eccc-2027.html", '<div id="box">TR26-383 Wrong year</div>', []))
+
+
+class ReferenceTests(unittest.TestCase):
+    def test_legacy_arxiv_categories(self):
+        body = ("arXiv:quant-ph/9808030v2 https://arxiv.org/abs/math/9702229 "
+                "arXiv:2611.05250v1 hexagon:2611.05250v1 somepathmath/9702229")
+        refs = list(identifiers(body))
+        self.assertEqual(refs, ["arxiv:quant-ph/9808030", "arxiv:math/9702229",
+                                "arxiv:2611.05250", "hexagon:2611.05250"])
+        entries = [("drafts/test", [], [("id", ref) for ref in refs])]
+        query = dict(sources(entries, 2027))["watch-arxiv-references.xml"]
+        self.assertTrue(query.endswith("id_list=2611.05250,math/9702229,quant-ph/9808030&max_results=100"))

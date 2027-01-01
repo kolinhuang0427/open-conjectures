@@ -22,6 +22,8 @@ Target a 30–60 minute cadence for [ECCC reports](https://eccc.weizmann.ac.il/y
 
 - The [Lewis public preprint index](https://github.com/ZachL111/open-conjectures-public) brings the watch to **70 sources** including 38 repositories on 1 January 2027. Check its graph complexity and combinatorics entries for matches.
 
+- At 02:15 UTC on 1 January, added [EliotCassidy/Maths](https://github.com/EliotCassidy/Maths) and [Clawdrave/math](https://github.com/Clawdrave/math), bringing the list to **72 sources** including 40 repositories. Also track the [gated Fourier argument](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/fei-gated-phase-extensions/PROOF.md) for techniques on overlapping monomials.
+
 ## Slower sources
 
 Check several times per day. [Additional endpoints and exact search URLs](sources.tsv) record the 2026 pass, including the venue pages and citation requests.

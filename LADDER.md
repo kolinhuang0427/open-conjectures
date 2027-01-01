@@ -28,7 +28,7 @@ Move from special gates and polynomial phases to algorithms for unrestricted cir
 
 Transferring a communication bound to general Boolean circuit size requires more than a formula or monotone lower bound.
 
-- R1 · #2 [Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md) (promoted)
+- R1 · #2 [Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md) · [calibration note](conjectures/communication-krw-polyaspect-krw-r1/CALIBRATION.md) (promoted)
 - R1 · #15 [Self-Normalized Polynomial Fractional Slice-Cover Inequality for 3-Cylinder Intersections](conjectures/communication-krw-selfnorm-slice-removal-r1/CONJECTURE.md) (promoted)
 - R1 · #16 [Sub-Triple-Exponential Strict Support Tree Concentration for Randomized Balanced DeMorgan Conversion](conjectures/communication-krw-strict-support-tree-r1/CONJECTURE.md) (settled-elsewhere)
 - R2 · #21 [Polynomial-Exponent k-Party Self-Normalized Fractional Slice Removal for Cylinder Intersections](conjectures/communication-krw-kparty-slice-removal-r2/CONJECTURE.md) (settled-elsewhere)

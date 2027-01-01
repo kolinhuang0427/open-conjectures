@@ -6,7 +6,7 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | No. | Entry | Arena | Rung | Status |
 |---|---|---|---|---|
 | 1 | [Quadratic Waring Error-Degree Bound for Border Waring Rank](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md) | algebraic-gct | 1 | promoted |
-| 2 | [Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md) | communication-krw | 1 | promoted |
+| 2 | [Explicit Polynomial-Aspect Standard-Composition Formula Size Lower Bound](conjectures/communication-krw-polyaspect-krw-r1/CONJECTURE.md) · [calibration note](conjectures/communication-krw-polyaspect-krw-r1/CALIBRATION.md) | communication-krw | 1 | promoted |
 | 3 | [Integer Heavy-Split Quotient Closure for Set-Multilinear Modulo-2 Identities](conjectures/algorithmic-method-sm-heavy-quotient-r1/CONJECTURE.md) | algorithmic-method | 1 | promoted |
 | 4 | [Advice-Robust F_2-Nullstellensatz Degree Lower Bound for the Bit Pigeonhole Principle](conjectures/proof-complexity-bitphp-advice-ns2-r1/CONJECTURE.md) | proof-complexity | 1 | promoted |
 | 5 | [Quadratic-in-Degree Fourier Growth for Degree-d Polynomials Modulo 6](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md) | algorithmic-method | 1 | promoted |

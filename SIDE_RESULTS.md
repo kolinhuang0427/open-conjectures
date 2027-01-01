@@ -160,3 +160,16 @@ The [single exceptional pair argument](drafts/algorithmic-method-monomial-fourie
 The [independent checker](drafts/algorithmic-method-monomial-fourier-r2/notes/window-review.py) covered 4,295,028 supports, 599,812 interval checks with signs and the separate pair families. The coordinator reproduced the counts with
 
 `.venv/bin/python drafts/algorithmic-method-monomial-fourier-r2/notes/window-review.py`
+
+## 2027-01-01 · A tensor degree gap even when every flattening is too small to certify rank
+
+Take $h\ge1$ disjoint copies of the [$4\times3\times3$ tensor](drafts/proof-complexity-segre-moments-r2/notes/tiles.md) built from the complementary projector for [Bennett et al.'s Tiles, equation (3)](https://arxiv.org/abs/quant-ph/9808030v2). Ask for a sum of $r=4h$ products of three unbounded real vectors. All flattening ranks are at most $r$. The first flattening $A$ even admits a positive definite $C$ for which $A^\top C A$ is invariant under exchange of the second indices.
+
+Nevertheless the [first failure of positive moments](drafts/proof-complexity-segre-moments-r2/notes/tiles-static.md#disjoint-blocks-give-an-unbounded-family) occurs at degree $2r+3$. The [minimum static sum-of-squares degree](drafts/proof-complexity-segre-moments-r2/notes/tiles-exact.md) is $3r+3$. For a single copy these degrees are **11 and 15**. Pairing two different summands saves one degree over the first certificate. This family refutes the proposed sufficiency of the quadratic test. The [cofactor proof](drafts/proof-complexity-segre-moments-r2/notes/cofactors.md) establishes necessity. When the test fails, a [separate static argument](drafts/proof-complexity-segre-moments-r2/notes/static.md) also attains the general lower bound, including certain matrix pencils of border rank $r$.
+
+The [first review](drafts/proof-complexity-segre-moments-r2/notes/review.md) checks the cofactor, exchange and static calculations. A [second independent review](drafts/proof-complexity-segre-moments-r2/notes/tiles-static-review.md) checks the block argument and gives another degree-15 certificate for one copy. Both use the [separately reviewed companion bounds](drafts/proof-complexity-cp-sos-degree-r2/notes/review.md). The product basis and projector are prior work. Priority of the degree results remains unconfirmed.
+
+~~~sh
+.venv/bin/python -B drafts/proof-complexity-segre-moments-r2/notes/review.py
+.venv/bin/python -B drafts/proof-complexity-segre-moments-r2/notes/tiles-exact.py
+~~~

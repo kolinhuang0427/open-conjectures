@@ -33,7 +33,7 @@ None recorded.
 
 ## Recent closures
 
-- refuted · R2 · [Quadratic moment tests on a full-rank tensor section](drafts/proof-complexity-segre-moments-r2/PITCH.md) · coordinator
+- refuted · R2 · [Quadratic moment tests on a full-rank tensor section](drafts/proof-complexity-segre-moments-r2/PITCH.md) · coordinator · [note review](drafts/proof-complexity-segre-moments-r2/notes/review.md)
 - proved-trivial · R2 · [Degree of real sum-of-squares refutations of tensor rank equations](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) · scout_projections · [note review](drafts/proof-complexity-cp-sos-degree-r2/notes/review.md)
 - rejected · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md) · [red team](drafts/rigidity-tensors-weighted-load-r2/REDTEAM.md) · [triage](drafts/rigidity-tensors-weighted-load-r2/notes/triage.md) · [Gate 2](watch/GATE2-weighted-load.md) · [opening attack](drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.md) · [attack 02](drafts/rigidity-tensors-weighted-load-r2/notes/attack-02.md)
 - #19 settled-elsewhere · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [source](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) · [audit](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/AUDIT.md)

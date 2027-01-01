@@ -5,7 +5,7 @@ arena: proof-complexity
 rung: Rung 2
 status: refuted
 owner: coordinator
-updated: "2027-01-01T00:44:36Z"
+updated: "2027-01-01T01:08:21Z"
 recalibrations: 0
 links_to: []
 label: null
@@ -15,7 +15,7 @@ identifiers: ["CP rank", "pseudoexpectation", "Segre quadrics", "tensor rank pri
 
 # Do quadratic moments on the row space determine the next degree?
 
-**Early failure during scouting.** The [preceding tensor study](../proof-complexity-cp-sos-degree-r2/PITCH.md) leaves open the behavior at degree $2r+3$ when a three-mode tensor has a flattening of rank exactly $r$. The proposed criterion below fails on a [four-term instance](notes/tiles.md). This is a scout's finding awaiting separate review, with no promotion or later gates.
+**Early failure during scouting.** The [preceding tensor study](../proof-complexity-cp-sos-degree-r2/PITCH.md) leaves open the behavior at degree $2r+3$ when a three-mode tensor has a flattening of rank exactly $r$. The proposed criterion below fails on a [four-term instance](notes/tiles.md). The [independent review](notes/review.md) confirmed the obstruction. No promotion or later gates are claimed.
 
 For a real $r\times m\times n$ tensor with full row rank when flattened as $A$ on the first mode, consider independent CP factor equations with $r$ summands, unbounded real entries and no other equations. Use the degree and positivity conventions of [the cofactor note](notes/cofactors.md). The tested equivalence was
 
@@ -24,6 +24,12 @@ For a real $r\times m\times n$ tensor with full row rank when flattened as $A$ o
 This would reduce a proof-complexity threshold involving polynomials through degree $2r+3$ to positive definiteness and linear tests in only $r(r+1)/2$ entries. It would give a criterion for a stronger lower bound than the universal degree $2r+2$ feasibility guarantee, in a restricted real proof system used to study algebraic lower bounds. The implication to general circuit proof size is missing. A conjecture about matrix rank alone cannot cover this obstruction.
 
 The forward direction follows from cofactors and positivity. When $m=r$ and the linear span of slices contains an invertible matrix, the reverse direction follows from simultaneous diagonalization. For general shapes the failure comes from additional exchange equations on moments involving a cofactor and one vector variable. The [rational computation](notes/tiles.py) proves their inconsistency with a required nonzero matrix, even though the first quadratic criterion passes. Reopening requires a different proposed sufficient condition and a genuine complexity consequence.
+
+## What survived
+
+The [static argument](notes/static.md) gives a matching certificate when the quadratic test fails. For an invertible slice combination with two equal full dimensions, it reaches examples of border rank $r$ whose CP rank is greater than $r$.
+
+For $h$ disjoint copies of Tiles with $r=4h$ summands, the quadratic test passes. Yet the first moment failure is at degree $2r+3$, and the [minimum static degree](notes/tiles-exact.md) is exactly $3r+3$. An [independent calculation](notes/tiles-static-review.md) explains why the first choice of squares misses by one degree and checks the proof using distinct summands. The proof and computations are incidental results from the failed equivalence. Priority remains unconfirmed.
 
 ## Search and timing
 

@@ -124,7 +124,8 @@ def render(items):
             if not d["number"]:
                 folder = ROOT / d["path"].parent
                 notes = folder / "notes"
-                for name, title in (("triage.md", "triage"), ("drafting-log.md", "drafting time")):
+                for name, title in (("triage.md", "triage"), ("drafting-log.md", "drafting time"),
+                                    ("author-log.md", "author log"), ("review.md", "note review")):
                     note = notes / name
                     if note.is_file():
                         evidence.append(f"[{title}]({note.relative_to(ROOT)})")
@@ -133,7 +134,8 @@ def render(items):
                 for name in sorted(set(re.findall(r"\(\.\./\.\./watch/(GATE[23]-[\w-]+\.md)\)", body))):
                     if not (ROOT / "watch" / name).is_file():
                         raise ValueError(f"Missing novelty receipt {name} for {d['slug']}")
-                    evidence.append(f"[Gate {name[4]}](watch/{name})")
+                    suffix = " revision" if name.endswith("-revision.md") else ""
+                    evidence.append(f"[Gate {name[4]}{suffix}](watch/{name})")
                 # Prefer a written account. Do not count experiment scripts or logs as reviews.
                 seen = set()
                 for path in sorted(notes.glob("attack-[0-9][0-9].*")):

@@ -47,3 +47,21 @@ with nonzero weights and normalized products on their respective variables. Dele
 Deleting any $j\in W$ gives another dependence of the $U_a$ with coefficients $b_a(V_a)_{-j}$. All their dependencies, even after extending the field by the remaining $W$ variables, are multiples of $(b_a)_a$ by the rank just computed. Thus the $V_a$ coincide after deleting any one variable in $W$, contradicting the bound above.
 
 In particular, every potential violation has some dense interactions. For each $i$, the union of the other variables in its at most six incident factors contains at least $n-3$ variables. The argument gives no claim that any single factor must have full support.
+
+## Checking the final matching step
+
+The [test](09-matching-test.py) checks the matching step with normalized slopes and exponent one, without enumerating the preceding reductions or the arbitrary powers. Run at the repository root.
+
+```sh
+.venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/notes/09-matching-test.py
+```
+
+With $s=q-1$ choices of allowed edge label, a normalized factor on three variables has one or two distinct edge labels. If the labels are $a,a,b$ in any order the cubic coefficient is $ab$, by the gate rule of [08](08-full-ternary.md). Conversely, using the $b$ edge as the lower gate realizes each such factor. The test lists them and groups unordered pairs of factors by their three unordered pairs of labels, requiring two different labels on each edge. On each triple of different products in the same group it expands the formal polynomials. The two differences from one of the products vanish on proper supports, but already have rank two in the coordinates $xyz,x^2yz,xy^2z$.
+
+There is also a count to check the enumeration. View the three unordered pairs of labels as a graph of three edges on the $s$ allowed labels. A product is an assignment of one endpoint of each edge to each of the two factors, up to exchanging them. Each factor needs a repeated endpoint among its choices.
+
+* When all three edges are equal, all four assignments up to exchange work, giving four triples per group.
+* When exactly two edges are equal, a factor that takes different labels there would force both endpoints of the third edge to lie on that same pair. Hence the first factor takes one label twice and there are only two assignments up to exchange.
+* When the three edges are distinct, both factors must repeat some endpoint. A star or a graph with at most one intersecting edge pair cannot do so. For a three-edge path there is one assignment up to exchange, since the middle edge must participate in both repetitions. For a triangle, exactly the cyclic orientation up to reversal gives no repeated endpoint. Three assignments remain, giving one triple.
+
+Thus the total number of triples is $4\binom{s}{2}+6\binom{s}{3}=s^2(s-1)$, the factor six accounting for all orders of triangle edges. With $q=3,4,5,7,8,9,11,13,16$ the test gave respectively 4, 18, 48, 180, 294, 448, 900, 1,584 and 3,150 triples on 2027-01-01 UTC. All passed.

@@ -27,3 +27,5 @@ The owner reran the header command at 23:09:09–23:09:22 UTC after adding the c
 ## Three-row attacks
 
 Resumed 2027-01-01 00:12:15 UTC from the prior 15 min 10 s of active work. The manuscript hash starts with `89d54648`. Aim to reduce the arbitrary-support case to bounded degrees, test compatible extensions of the small-field identities, and identify where these reductions cease to apply. The separate review of 06 proceeds independently.
+
+At 00:38:32 UTC the long finite-field run for [13](13-quartic-test.cpp) began, after the first eight field sizes. Earlier work in this segment produced [07](07-arbitrary-support.md), [08](08-full-ternary.md), [09](09-incident-graph.md), [10](10-affine-rigidity.md), [11](11-projective-rigidity.md) and [12](12-unequal-quartic.md). The root calculations are preliminary. The first test build caught a sign mistake in the mixed cubic–square low-simple-root formula in the test code. Coefficient comparison gives positive square divided by the leading coefficient. I fixed the test and reran it. The analytical note does not use that formula.

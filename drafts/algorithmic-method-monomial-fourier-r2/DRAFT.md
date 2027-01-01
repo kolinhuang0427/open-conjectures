@@ -3,9 +3,9 @@ slug: algorithmic-method-monomial-fourier-r2
 title: "Sharp weighted Fourier growth from the monomials of a binary polynomial"
 arena: algorithmic-method
 rung: Rung 2
-status: redteaming
+status: drafting
 owner: coordinator
-updated: "2026-12-31T21:36:16Z"
+updated: "2027-01-01T00:36:34Z"
 recalibrations: 0
 links_to: [algorithmic-method-poly6-fourier-r1]
 label: "conjecture, exact finite checks only, pending adversarial review and audit"
@@ -117,4 +117,4 @@ This argument permits overlapping monomials after expansion, such as a common fa
 
 ## Review record
 
-Scouting started at 21:13 UTC on 2026-12-31 and drafting at 21:25 UTC. The [Gate 1 receipt](PITCH.md) records internal entries, exact queries and coverage limits. The boxed refinement is equivalent to the screened statement by adjoining one variable. [Independent verification](CHECK.md) passed on finite tests. The [Gate 2 receipt, 21:27–21:32 UTC](../../watch/GATE2-monomial-fourier.md) gives queries, snapshots, comparisons and limitations. In particular, the prior uniform bound $1/(11d^2)$ and the quadratic-slice criterion leave a gap for sparse cubic supports like $123,345,561$ at $z_i=2^{1/3}-1$. At least two controls are needed to lower all three degrees by one, so the control criterion would test at least four factors. The conjecture tests three. This is a difference of hypotheses. Neither the bounded literature search nor the tests establish openness. Queued for a full adversarial pass. No verdict, audit or final novelty clearance yet.
+Scouting started at 21:13 UTC on 2026-12-31 and drafting at 21:25 UTC. The [Gate 1 receipt](PITCH.md) records internal entries, exact queries and coverage limits. The boxed refinement is equivalent to the screened statement by adjoining one variable. [Independent verification](CHECK.md) passed on finite tests. The [Gate 2 receipt, 21:27–21:32 UTC](../../watch/GATE2-monomial-fourier.md) gives queries, snapshots, comparisons and limitations. In particular, the prior uniform bound $1/(11d^2)$ and the quadratic-slice criterion leave a gap for sparse cubic supports like $123,345,561$ at $z_i=2^{1/3}-1$. At least two controls are needed to lower all three degrees by one, so the control criterion would test at least four factors. The conjecture tests three. This is a difference of hypotheses. Neither the bounded literature search nor the tests establish openness. The [supplemental scout](PITCH.md#supplemental-gate-1-screen--2027-01-01-utc) now returns this unchanged statement to [timed drafting](notes/drafting-log.md). Independent review of the additional probes is pending. No full adversarial verdict, audit or final novelty clearance yet.

@@ -22,7 +22,7 @@ Move from special gates and polynomial phases to algorithms for unrestricted cir
 - R1 · #10 [Linear-in-Degree Equidistribution of Indecomposable Polynomials Over Finite Fields](conjectures/algorithmic-method-small-field-prg-r1/CONJECTURE.md) (settled-elsewhere) · Related [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
 - R2 · #24 [Mod-2 Eisenstein Lattice Nuclear-Norm Lower Bound for F_4 Kronecker Powers](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md) (promoted) · Related [#3](conjectures/algorithmic-method-sm-heavy-quotient-r1/CONJECTURE.md), [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
 - R2 · #30 [Composite-Modulus MOD_6 Accepting-Set Lattice Nuclear Norm for IP_5](conjectures/algorithmic-method-mod6-ip5-nuc-r2/CONJECTURE.md) (promoted) · Related [#24](conjectures/algorithmic-method-f4-lattice-nuc-r2/CONJECTURE.md), [#26](conjectures/rigidity-tensors-f4-depthd-schatten-r2/CONJECTURE.md), [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
-- R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) (redteaming) · Related [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
+- R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) (drafting) · Related [#5](conjectures/algorithmic-method-poly6-fourier-r1/CONJECTURE.md)
 
 ## communication-krw
 

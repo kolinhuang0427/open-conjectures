@@ -5,7 +5,7 @@ arena: algorithmic-method
 rung: Rung 2
 status: pitched
 owner: coordinator
-updated: "2026-12-31T21:16:07Z"
+updated: "2027-01-01T00:36:34Z"
 recalibrations: 0
 links_to: [algorithmic-method-poly6-fourier-r1]
 label: null
@@ -47,3 +47,30 @@ Thus an arbitrarily large monomial on nearly unbiased coordinates need not dilut
 
 **Escalate for Rung 2.** Seek a bridge for nonuniform biases and attack overlapping cubic families at boundary prices.
 **Stop** on an exact weighted counterexample, an existing equivalent radius theorem or a direct reduction to a known inequality.
+
+## Supplemental Gate 1 screen · 2027-01-01 UTC
+
+The previous short scout did not establish a full scouting interval. The owner reopened the pitch to test dimension close to degree and the first asymmetric exception to the pair argument. The proposed conjecture and the conditional implications are unchanged.
+
+At 00:25 UTC I reran `tools/novelty_grep.py` on all numbered entries, drafts and watch leads with `Fourier growth`, `absolute Fourier`, `weighted Fourier`, `Bohr radius`, `Boolean radius`, `quadratic projections`, `2107.10797`, `2412.10842`, `2609.28839` and `TR26-251`. The other internal hits were #5, the four-party draft (Fourier mass of a line indicator), and watch leads, including a correlation estimate for Majority. None tests a separate product for every monomial. On cached ECCC 2026–27, arXiv cs.CC all and recent lists and `gh-*.md` snapshots I used the first five phrases. The hits concern TR26-251, compared above, and product-law approximation in weighted Fourier degree, a different norm and task.
+
+I queried the [arXiv API](https://export.arxiv.org/api/query) with two quoted `all:` terms joined by `AND` and a 50-result limit, at 00:25:24–00:25:51 and 00:33:14–00:33:40 UTC. Counts are returned records, before deduplication.
+
+| First phrase | Second phrases in order | Counts |
+| --- | --- | --- |
+| Fourier growth | polynomials, monomial, symmetric, bias-sensitive, level one, low-degree, monomials | 6, 0, 1, 0, 0, 0, 0 |
+| Fourier radius | Boolean | 0 |
+| Bohr radius | Boolean, hypercube | 1, 0 |
+| Boolean radius | cube, polynomial | 1, 0 |
+| absolute Fourier | Boolean polynomials | 0 |
+| weighted Fourier | binary polynomials, Boolean functions | 0, 0 |
+| Fourier spectrum | binary polynomial | 0 |
+
+The additional hits on quantum query complexity, noncommutative inequalities and Fourier degree of bounded functions concern other hypotheses. In particular [2107.06309v2, abstract](https://arxiv.org/abs/2107.06309v2) assumes ordinary real degree, which can be full even for binary parity. [Defant, Mastyło and Pérez, 1707.09186v1, Theorem 2.1](https://arxiv.org/abs/1707.09186v1) gives a radius in the ambient dimension. The [rank argument in Correia's manuscript](notes/near-full-degree.md#comparison-and-probes) already supplies the scalar first-level bound. The new probe uses its coordinate slices to bound the gap and then the entire absolute series in a restricted range. See also the [previous Gate 2 comparison](../../watch/GATE2-monomial-fourier.md). This supplement is limited to these phrases, abstract comparisons and the noted sources. It cannot certify priority of the probes or replace the later gates.
+
+The [three-degree test](notes/quadratic-projections.md), [stability estimate](notes/near-full-degree.md) and [single exceptional pair](notes/one-exception.md) leave the general problem open on this search. Each is owner work pending its own review. A mixed profile with two or more exceptional pairs and a light coordinate beyond their common center remains a useful test.
+
+**Probe close at 00:36:15 UTC.** The [two mixed profiles](notes/mixed-star.md) gave 805,306,368 shifted tests across all admitted truth tables. The only equalities for the prescribed budgets were zero and indicators of saturating coordinate subcubes under shifts on their fixed coordinates.
+
+**Advance to renewed drafting.** The general weighted claim survives these bounded probes. Keep the precise implication and the comparison with the stronger known coin coefficient.
+**Stop** on a counterexample, a prior theorem covering the whole region, or a reduction that eliminates the claimed advance.

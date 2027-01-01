@@ -1,0 +1,7 @@
+# Owner time and scope
+
+On 2027-01-01 UTC the owner returned to the scouting questions in [triage](triage.md). The 00:17:45–00:36:15 window covered [quadratic projections](quadratic-projections.md), [near-full degree](near-full-degree.md), [one light pair](one-exception.md), [several light pairs](mixed-star.md) and the [supplemental literature screen](../PITCH.md#supplemental-gate-1-screen--2027-01-01-utc). Credit 15 minutes of scouting, reserving 3 minutes 30 seconds for other coordinator tasks and interruptions. None of that interval counts as drafting.
+
+The earlier review queue is suspended. Preserve the earlier [check](../CHECK.md), [novelty comparison](../../../watch/GATE2-monomial-fourier.md) and [opening attack](attack-01.md) as historical records. The earlier checked conjecture statement has not changed. The later probes are outside the reviewed text. The owner reran the header verifier at 00:35 UTC and saw `PASS (finite exact checks only)`.
+
+Begin a full 60–90 minute authoring pass on resumption. Do not credit the first incomplete drafting interval or hours between sessions. Obtain fresh checks on the completed version and review of any new mathematics used. The main outstanding issue is sufficiency for genuinely overlapping supports at larger excess weight. No timed red-team verdict, audit, final novelty check or promotion.

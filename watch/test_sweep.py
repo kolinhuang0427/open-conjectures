@@ -28,6 +28,12 @@ class EcccYearTests(unittest.TestCase):
 
 
 class ReferenceTests(unittest.TestCase):
+    def test_numeric_search_term_linked_to_hexagon(self):
+        body = "[2612.11811](https://hexagonmath.org/2612.11811v1)"
+        self.assertEqual(list(identifiers(body)), ["hexagon:2612.11811"])
+        self.assertEqual(list(identifiers(body + " arXiv:2612.11811")),
+                         ["hexagon:2612.11811", "arxiv:2612.11811"])
+
     def test_legacy_arxiv_categories(self):
         body = ("arXiv:quant-ph/9808030v2 https://arxiv.org/abs/math/9702229 "
                 "arXiv:2611.05250v1 hexagon:2611.05250v1 somepathmath/9702229")

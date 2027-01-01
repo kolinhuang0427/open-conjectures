@@ -11,7 +11,7 @@ Debordering restricted sums still leaves general arithmetic circuits and the Boo
 - R2 · #6 [Cubic Chow Error-Degree Bound and Exact Homogeneous Depth-3 Debordering](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md) (promoted) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md)
 - R2 · #23 [Hardness of Representation for Sums of Bounded-Read Products of Read-Once Formulas](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md) · [calibration note](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CALIBRATION.md) (promoted) · Related [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md), [#20](conjectures/non-relativizing-abp-logseries-ord0-r2/CONJECTURE.md)
 - R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) (redteaming) · Related [#1](conjectures/algebraic-gct-waring-edeg-r1/CONJECTURE.md), [#6](conjectures/algebraic-gct-chow-edeg-r2/CONJECTURE.md)
-- R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) (redteaming) · Related [#23](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md)
+- R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) (recalibrating) · Related [#23](conjectures/algebraic-gct-sum-prod-rof-hor-r2/CONJECTURE.md)
 
 ## algorithmic-method
 

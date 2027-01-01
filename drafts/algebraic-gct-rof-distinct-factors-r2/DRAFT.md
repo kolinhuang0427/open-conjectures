@@ -3,13 +3,13 @@ slug: algebraic-gct-rof-distinct-factors-r2
 title: "Logarithmic dependence on distinct factors in sums of products of read-once formulas"
 arena: algebraic-gct
 rung: Rung 2
-status: redteaming
+status: recalibrating
 owner: scout_deborder
-updated: "2027-01-01T00:59:30Z"
+updated: "2027-01-01T02:13:22Z"
 recalibrations: 0
 links_to:
   - algebraic-gct-sum-prod-rof-hor-r2
-label: "conjecture, exact finite checks only, pending adversarial review and audit"
+label: "original bound refuted by exact counterexamples, recalibration under consideration"
 verify_cmd: ".venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/verify.py"
 identifiers:
   - "read-once formulas"
@@ -55,7 +55,7 @@ identifiers:
 
 # Logarithmic dependence on distinct factors in sums of products of read-once formulas
 
-> Unproved conjecture. Drafting began 2026-12-31 22:44:11 UTC.
+> **Refuted as stated.** The [adversarial review](REDTEAM.md) gives exact counterexamples at five summands. No replacement bound has been approved. Drafting began 2026-12-31 22:44:11 UTC.
 
 How many coordinate hyperplanes can a nonzero sum of products vanish on? The proposed bound counts the distinct factors containing a variable, even when each is raised to an arbitrarily large power. A proof would give polynomial-size hitting sets for constant sums of arbitrary powers of read-once formulas over every field, with the output degree as a parameter.
 
@@ -101,6 +101,8 @@ $$
 The bound is nondecreasing in both arguments. Concatenating tuples shows $R(m_1m_2,k)\ge R(m_1,k)+R(m_2,k)$. It is the least bound nondecreasing in $m$ that majorizes $T$ for $m\ge2$, is nonnegative at $m=1$, and has this concatenation property. Indeed, apply these requirements to any feasible tuple. This construction accounts for independent products of examples on disjoint variables. The simpler formula $R=T$ holds whenever $m\ge32$, as shown below.
 
 ## Conjecture
+
+**Refuted.** The original statement is retained below for reference.
 
 For every field $K$, all integers $n,m,k\ge1$, every nonzero $F\in\mathcal C_{m,k}(K,n)$, and every $I\subseteq[n]$,
 $$
@@ -275,7 +277,7 @@ Numbering refers to the indicated report, preprint or journal edition.
 * **[G]** Zeyu Guo, [Deterministic Depth-4 Polynomial Identity Testing I: Logarithmic Differentials and Residues](https://eccc.weizmann.ac.il/report/2026/377/download), ECCC TR26-377, 16 December 2026, §1, Theorem 1.2.
 * **[KI]** Valentine Kabanets and Russell Impagliazzo, [Derandomizing Polynomial Identity Tests Means Proving Circuit Lower Bounds](https://www.cs.sfu.ca/~kabanets/papers/poly_derand.pdf), *Computational Complexity* 13 (2004), pp. 1–46, §2.4 Definition 2.19 and §4.1 Theorem 4.1, pp. 15 and 22.
 
-This conjecture remains unproved and has not received external peer review.
+This statement has been refuted internally and has not received external peer review.
 
 ## Research record
 
@@ -283,6 +285,8 @@ The [Gate 1 receipt](PITCH.md#gate-1-receipt) records the UTC search on 2026-12-
 
 The [independent computational and citation check](CHECK.md) passed on the 22:52:10 UTC manuscript of 2026-12-31. The [Gate 2 watch record](../../watch/GATE2-rof-distinct.md) for the same version reports no duplicate or settlement in its bounded search begun at 23:00 UTC. Both records identify the reviewed file by SHA-256 beginning `2dd9065f`. The watch identified the binary antecedent and Kurt's comparison, now cited above. These editorial additions leave the conjecture, proofs and numerical thresholds unchanged.
 
-**Queued for adversarial review.** The [independent check addendum](CHECK.md#addendum-on-the-two-new-source-comparisons) and [Gate 2 revision screen](../../watch/GATE2-rof-revision.md) cover the 2026-12-31 23:09:45 UTC revision, SHA-256 beginning `89d54648`. The latter records a further special case and priority comparisons for the examples. These comparisons are outside the proof. They require separate citation checks before use in a public account. This handoff changes only the status, label, timestamp and research record. The [drafting ledger](notes/drafting-log.md) records 60 credited minutes through 2027-01-01 00:59:30 UTC. Adversarial review, independent audit, Gate 3 and the coordinator's final check remain outstanding.
+**Earlier handoff to adversarial review.** The [independent check addendum](CHECK.md#addendum-on-the-two-new-source-comparisons) and [Gate 2 revision screen](../../watch/GATE2-rof-revision.md) cover the 2026-12-31 23:09:45 UTC revision, SHA-256 beginning `89d54648`. The latter records a further special case and priority comparisons for the examples. These comparisons are outside the proof. They require separate citation checks before use in a public account. This handoff changes only the status, label, timestamp and research record. The [drafting ledger](notes/drafting-log.md) records 60 credited minutes through 2027-01-01 00:59:30 UTC. The earlier handoff preceded adversarial review.
+
+**Refutation and return to triage at 2027-01-01T02:13:22Z.** The [adversarial review](REDTEAM.md) of the handoff beginning `ccc46766` exhibits five-term sums with 30 dividing variables at $k=81$ and 36 at $k=243$. The stated limits are 29 and 35, respectively. I reran the [exact witness check](notes/redteam-parity.py) on 2027-01-01 at 02:13:09 UTC and reproduced both violations. The earlier finite checks and novelty searches did not rule out these constructions. The implication argument remains conditional on a false premise. Neither example excludes logarithmic growth in $k$ at fixed $m$. Triage is assessing possible repairs. The numerical statement and recalibration count remain unchanged pending authorization. No adversarial survival or audit is claimed.
 
 **Stop conditions.** Return any exact counterexample to triage. Stop the proposed route if a construction excludes logarithmic growth for fixed fan-in, a prior result preempts the statement, or the formal shift fails with arbitrary powers. Any numerical revision requires authorization and renewed checks. A correction to #23's calibration alone does not settle either statement.

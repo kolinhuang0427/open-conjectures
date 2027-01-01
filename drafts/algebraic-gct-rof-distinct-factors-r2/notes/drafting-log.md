@@ -54,3 +54,15 @@ At 00:57:14–00:57:31 UTC I reran the manuscript's verification command. It pri
 The credited portion of this segment runs from 00:12:15 to the accounting cutoff at 00:59:30 UTC on 2027-01-01. That interval spans 47 min 15 s. I excluded the 95 s from 00:50:30 through 00:52:05 covering the context transition and allowed a further 50 s in aggregate for job polling and tool overhead. No pause before this segment or later handoff activity counts. That leaves 44 min 50 s for this segment and 60 min 00 s with the prior 15 min 10 s.
 
 The handoff at 00:59:30 UTC changes only the header's status, update time and pending-review label, plus the Research record. The body through the bibliography and the stop conditions are byte-identical to the checked version. The handoff file's SHA-256 is `ccc467666974a12aa657dc8330c7917bd4152028c826493b4cca0a9204841c8c`. The conjecture is queued for independent adversarial review. No adversarial review time, survival, audit or promotion is claimed.
+
+## Refutation and preliminary stress test on 2027-01-01
+
+The first adversarial review [refuted the original bound](../REDTEAM.md). The original manuscript at handoff remains available in [the repository at f40d77b](https://github.com/kolinhuang0427/open-conjectures/blob/f40d77b/drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md). At 02:13:09 UTC I reran the witness check and at 02:13:22 UTC marked the original statement refuted, leaving its numerical formula intact. That checkpoint has SHA-256 `2fef6a0e9606265673ea62c61f6efe9f7ead4507806d4f5c12bfad99ffaccf53`.
+
+The owner stress test began at 02:13:02 UTC. [17](17-envelope.md) gives comparisons among candidate recurrences and an integer certificate. [18](18-tight-profiles.md) studies the ternary and quaternary mechanisms in the disjoint-block model. [19](19-degrees.md) treats the unequal totals issue in the [coordinator's argument](packet-elimination.md), and [20](20-grouped-cancellation.md) allows overlapping variables under a separate condition on each deletion. The [supplementary Gate 1 receipt](21-gate1-supplement.md) records the screen of the changed bound. These are preliminary results, with no drafting, independent review or survival credit for a revised submission.
+
+The stress-test cutoff was 02:28:35 UTC. The interval from 02:13:02 spans 15 min 33 s. Allowing 30 s for polling and overhead leaves 15 min 03 s of preliminary work. None counts toward drafting.
+
+## First recalibration
+
+[Triage](triage.md) approved use of the first recalibration. The revised drafting clock starts at 2027-01-01T02:28:49Z with zero transferred minutes. The header now records `drafting`, one recalibration and no checked label. The target is $J$ from 17. The [supplementary search](21-gate1-supplement.md) preceded the restart. The revised manuscript needs fresh independent verification, Gate 2 and all later gates.

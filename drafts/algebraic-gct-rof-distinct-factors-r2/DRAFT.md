@@ -3,13 +3,13 @@ slug: algebraic-gct-rof-distinct-factors-r2
 title: "Logarithmic dependence on distinct factors in sums of products of read-once formulas"
 arena: algebraic-gct
 rung: Rung 2
-status: recalibrating
+status: drafting
 owner: scout_deborder
-updated: "2027-01-01T02:13:22Z"
-recalibrations: 0
+updated: "2027-01-01T02:28:49Z"
+recalibrations: 1
 links_to:
   - algebraic-gct-sum-prod-rof-hor-r2
-label: "original bound refuted by exact counterexamples, recalibration under consideration"
+label: null
 verify_cmd: ".venv/bin/python drafts/algebraic-gct-rof-distinct-factors-r2/verify.py"
 identifiers:
   - "read-once formulas"
@@ -55,7 +55,7 @@ identifiers:
 
 # Logarithmic dependence on distinct factors in sums of products of read-once formulas
 
-> **Refuted as stated.** The [adversarial review](REDTEAM.md) gives exact counterexamples at five summands. No replacement bound has been approved. Drafting began 2026-12-31 22:44:11 UTC.
+> **Recalibration 1 in progress.** [Triage](notes/triage.md) authorized $J$ after the [first version](https://github.com/kolinhuang0427/open-conjectures/blob/f40d77b/drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) was [refuted](REDTEAM.md). Revised drafting started 2027-01-01T02:28:49Z. The old formulas below are being replaced. No new independent review yet.
 
 How many coordinate hyperplanes can a nonzero sum of products vanish on? The proposed bound counts the distinct factors containing a variable, even when each is raised to an arbitrarily large power. A proof would give polynomial-size hitting sets for constant sums of arbitrary powers of read-once formulas over every field, with the output degree as a parameter.
 

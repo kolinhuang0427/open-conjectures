@@ -5,7 +5,7 @@
 
 Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases. Stages include queued work. Checkpoints and opening attacks do not certify time spent. See triage notes for outstanding work before a full adversarial review.
 
-**2** drafting · **2** pitched · **25** promoted · **1** proved-trivial · **1** recalibrating · **3** redteaming · **1** refuted · **1** rejected · **7** settled-elsewhere
+**3** drafting · **2** pitched · **25** promoted · **1** proved-trivial · **3** redteaming · **1** refuted · **1** rejected · **7** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 ## In progress
 
 - redteaming · R2 · [Error degree for sums of powers, tangent forms and split products](drafts/algebraic-gct-mixed-profile-edeg-r2/DRAFT.md) · scout_algebraic · [check](drafts/algebraic-gct-mixed-profile-edeg-r2/CHECK.md) · [triage](drafts/algebraic-gct-mixed-profile-edeg-r2/notes/triage.md) · [Gate 2](watch/GATE2-mixed-profile.md) · [opening attack](drafts/algebraic-gct-mixed-profile-edeg-r2/notes/attack-01.md)
-- recalibrating · R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) · scout_deborder · [check](drafts/algebraic-gct-rof-distinct-factors-r2/CHECK.md) · [red team](drafts/algebraic-gct-rof-distinct-factors-r2/REDTEAM.md) · [triage](drafts/algebraic-gct-rof-distinct-factors-r2/notes/triage.md) · [drafting time](drafts/algebraic-gct-rof-distinct-factors-r2/notes/drafting-log.md) · [Gate 2](watch/GATE2-rof-distinct.md) · [Gate 2 revision](watch/GATE2-rof-revision.md)
+- drafting · R2 · [Logarithmic dependence on distinct factors in sums of products of read-once formulas](drafts/algebraic-gct-rof-distinct-factors-r2/DRAFT.md) · scout_deborder · [check](drafts/algebraic-gct-rof-distinct-factors-r2/CHECK.md) · [red team](drafts/algebraic-gct-rof-distinct-factors-r2/REDTEAM.md) · [triage](drafts/algebraic-gct-rof-distinct-factors-r2/notes/triage.md) · [drafting time](drafts/algebraic-gct-rof-distinct-factors-r2/notes/drafting-log.md) · [Gate 2](watch/GATE2-rof-distinct.md) · [Gate 2 revision](watch/GATE2-rof-revision.md)
 - drafting · R2 · [Sharp weighted Fourier growth from the monomials of a binary polynomial](drafts/algorithmic-method-monomial-fourier-r2/DRAFT.md) · coordinator · [check](drafts/algorithmic-method-monomial-fourier-r2/CHECK.md) · [triage](drafts/algorithmic-method-monomial-fourier-r2/notes/triage.md) · [drafting time](drafts/algorithmic-method-monomial-fourier-r2/notes/drafting-log.md) · [Gate 2](watch/GATE2-monomial-fourier.md) · [opening attack](drafts/algorithmic-method-monomial-fourier-r2/notes/attack-01.md)
 - redteaming · R2 · [Square-root loss for fractional rectangle covers of four-party cylinder intersections](drafts/communication-krw-bipartition-cover-r2/DRAFT.md) · coordinator · [check](drafts/communication-krw-bipartition-cover-r2/CHECK.md) · [triage](drafts/communication-krw-bipartition-cover-r2/notes/triage.md) · [Gate 2](watch/GATE2-bipartition-cover.md)
 - pitched · R3 · [Conditional expectations of formulas given balanced block labels](drafts/communication-krw-conditional-profiles-r3/PITCH.md) · scout_composition · [triage](drafts/communication-krw-conditional-profiles-r3/notes/triage.md)

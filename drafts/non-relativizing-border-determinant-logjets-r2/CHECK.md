@@ -139,3 +139,27 @@ PASS
 the contextual correction to [2] at line 330. I found no defect in the candidate
 statement, calibrations, or conditional implications. No recalibration of a
 parameter is indicated. These tests cannot certify the conjecture for all inputs.
+
+## Revised manuscript check
+
+On 2027-01-01 at 02:53:35 UTC I compared the original manuscript above with
+`DRAFT.md` SHA-256
+`b94ecfc863b00eb63b9bd415e8676f9dd30ac1b304b9a6bea25819394960aa2f`.
+Only lines 8, 330 and 366 changed. The timestamp and research record are
+administrative. The new comparison on line 330 accurately distinguishes the
+rank-one premise and printed conclusion of [2] §1 Theorem 1.1 from the rank
+upper bound justified by the outer products in §3.1. The size-one example
+correctly shows why a coefficient can vanish. This resolves the original hold.
+The conjecture, calibrations and implication proof are unchanged.
+
+At 02:53:37–02:53:48 UTC on the same date I reran
+`.venv/bin/python drafts/non-relativizing-border-determinant-logjets-r2/verify.py`.
+The verifier hash was unchanged. It exited 0 with the same output recorded
+above, ending in `PASS`. The revised manuscript hash matched before and after
+the run.
+
+**Independent check verdict for the revised hash — PASS.** No remaining
+check-lane concerns. The unrestricted cubic kernel is still inconclusive.
+This verdict covers the computations, source comparisons and mathematical
+checks described here. It gives no credit for novelty review, red-team work
+or audit.

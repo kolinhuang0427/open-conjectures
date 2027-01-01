@@ -45,4 +45,5 @@ See [status](STATUS.md) and [ladders](LADDER.md). Drafts are provisional.
 | — | [Logarithmic vanishing order for border determinants with prescribed coefficient ranks](drafts/non-relativizing-border-determinant-logjets-r2/PITCH.md) | non-relativizing | 2 | drafting |
 | — | [Degree of real sum-of-squares refutations of tensor rank equations](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) | proof-complexity | 2 | proved-trivial |
 | — | [Block parity as a unique maximizer with bounded mixed degree](drafts/proof-complexity-parity-argmax-r2/DRAFT.md) | proof-complexity | 2 | redteaming |
+| — | [Quadratic moment tests on a full-rank tensor section](drafts/proof-complexity-segre-moments-r2/PITCH.md) | proof-complexity | 2 | refuted |
 | — | [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) | rigidity-tensors | 2 | rejected |

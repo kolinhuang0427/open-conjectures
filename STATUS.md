@@ -5,7 +5,7 @@
 
 Rung counts include all numbered entries and drafts, counting each slug once. Published entries keep their numbers after resolution. Independent checks cover only the stated cases. Stages include queued work. Checkpoints and opening attacks do not certify time spent. See triage notes for outstanding work before a full adversarial review.
 
-**1** checking · **2** drafting · **1** pitched · **25** promoted · **1** proved-trivial · **3** redteaming · **1** rejected · **7** settled-elsewhere
+**1** checking · **2** drafting · **1** pitched · **25** promoted · **1** proved-trivial · **3** redteaming · **1** refuted · **1** rejected · **7** settled-elsewhere
 
 | Arena | Published | Drafts | R1 | R2 | R3 | R4 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -14,7 +14,7 @@ Rung counts include all numbered entries and drafts, counting each slug once. Pu
 | communication-krw | 5 | 1 | 3 | 3 | 0 | 0 |
 | magnification-meta | 3 | 1 | 1 | 3 | 0 | 0 |
 | non-relativizing | 7 | 1 | 2 | 3 | 3 | 0 |
-| proof-complexity | 5 | 2 | 4 | 3 | 0 | 0 |
+| proof-complexity | 5 | 3 | 4 | 4 | 0 | 0 |
 | rigidity-tensors | 4 | 1 | 2 | 3 | 0 | 0 |
 
 ## In progress
@@ -33,6 +33,7 @@ None recorded.
 
 ## Recent closures
 
+- refuted · R2 · [Quadratic moment tests on a full-rank tensor section](drafts/proof-complexity-segre-moments-r2/PITCH.md) · coordinator
 - proved-trivial · R2 · [Degree of real sum-of-squares refutations of tensor rank equations](drafts/proof-complexity-cp-sos-degree-r2/PITCH.md) · scout_projections
 - rejected · R2 · [Reciprocal weights in depth-two factorizations of Boolean matrices](drafts/rigidity-tensors-weighted-load-r2/DRAFT.md) · coordinator · [check](drafts/rigidity-tensors-weighted-load-r2/CHECK.md) · [red team](drafts/rigidity-tensors-weighted-load-r2/REDTEAM.md) · [triage](drafts/rigidity-tensors-weighted-load-r2/notes/triage.md) · [Gate 2](watch/GATE2-weighted-load.md) · [opening attack](drafts/rigidity-tensors-weighted-load-r2/notes/attack-01.md) · [attack 02](drafts/rigidity-tensors-weighted-load-r2/notes/attack-02.md)
 - #19 settled-elsewhere · R1 · [Chebyshev-Partition Sum-of-Squares Pseudoexpectation Positivity for Lossy(SoD)](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONJECTURE.md) · proof-complexity · [source](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/CONTESTED.md) · [audit](conjectures/proof-complexity-lossy-sod-cheb-sos-r1/AUDIT.md)
